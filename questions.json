@@ -1,0 +1,12 @@
+[
+ ["Q01","What is the Detective's attribute and class?","Gravitas, Hero.",["detective.profile"]],
+ ["Q02","What attribute does Rex use?","Fulmen.",["rex.profile"]],
+ ["Q03","Why did the Detective return to Silvernia?","To investigate a loved one's death.",["detective.profile"]],
+ ["Q04","Which school do Cordelia and Tinsley attend?","Both attend the Oz School of Metallurgy.",["cordelia.profile","tinsley.profile"]],
+ ["Q05","How much Gravity Overdrive does each tap of Raven Slayer grant the Detective?","10, 20 and 30 on successive strikes.",["detective.skill"]],
+ ["Q06","How long does Cinderella's Quenched State last after Carriage of Conflagration?","12 seconds unless ended early.",["cinderella.ultimate"]],
+ ["Q07","What triggers Occam's Razor for the Detective and how long does its ATK bonus last?","A Hold Skill hit triggers the bonus for 10 seconds.",["detective.passive"]],
+ ["Q08","How often can Sir Toast block a hit for Cynthia II?","Once every 10 seconds.",["cynthia-ii.passive"]],
+ ["Q09","Who gains more ATK per stack from their passive, Rex with Righteous Spirit or the Detective with Occam's Razor?","Both gain 6% ATK per stack.",["rex.passive","detective.passive"]],
+ ["Q10","How do the durations of the ATK boosts from Rex's Righteous Spirit and Gucia's Academite compare?","Rex gets 16 seconds and Gucia 10 seconds.",["rex.passive","gucia.passive"]]
+]
