@@ -1,50 +1,39 @@
 # ShouldIPullHer
 
-Tanya jawab tentang karakter Silver Palace menggunakan RAG. MiniLM dan FAISS mencari tiga potongan teks yang paling dekat dengan pertanyaan. Qwen4-35B-A3B menerima pertanyaan dan ketiga potongan tersebut melalui NVIDIA NIM, lalu menjawab dalam bahasa Inggris.
+ShouldIPullHer adalah asisten percakapan untuk pemain *Silver Palace* yang ingin membandingkan karakter sebelum *pull*. Rekomendasi akan mempertimbangkan siapa yang sudah ada di tim dan kemampuan apa yang kamu cari.
 
-## Menjalankan program
+Proyek ini masih dalam tahap perancangan. [Data awal](#data-karakter) mencakup 20 karakter.
 
-Gunakan Python 3.12 dan buka PowerShell di folder proyek. Buat virtual environment dan instal dependensi.
+## Contoh percakapan
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
+> **Pemain**<br>
+> Aku sudah punya Cordelia. Masih perlu *pull* Cinderella?
+>
+> **ShouldIPullHer**<br>
+> Apa yang kamu cari dari Cinderella?
+>
+> **Pemain**<br>
+> Kalau aku fokus menyerang satu musuh, aku mau musuh lain tetap kena *damage*.
+>
+> **ShouldIPullHer**<br>
+> Untuk gaya main itu, Cinderella layak kamu *pull*. *Ultimate* Cordelia menghasilkan *damage* Ignis dan memberi 80 *Chainsaw Speed*. Cinderella punya *Carriage of Conflagration* yang mengaktifkan *Quenched State* hingga 12 detik. Selama itu, semua musuh terkena *damage* Ignis setiap detik.
+>
+> **Pemain**<br>
+> Kalau aku langsung tekan *Ultimate* lagi, efeknya tetap jalan?
+>
+> **ShouldIPullHer**<br>
+> Kalau kamu menekan *Ultimate* lagi, Cinderella akan memakai *All to Ashes*. Begitu serangan itu selesai, *Quenched State* ikut berakhir. Kalau mau 12 detik penuh, cukup tekan *Ultimate* sekali. *All to Ashes* akan aktif otomatis saat durasinya habis.
+>
+> Sumber · [`cordelia.ultimate`](https://github.com/SebastianAbeSantoso/ShouldIPullHer/blob/6016633f9416ba0b83c372b75b1f7542a68ab2cb/data/characters.txt#L658-L659) · [`cinderella.ultimate`](https://github.com/SebastianAbeSantoso/ShouldIPullHer/blob/6016633f9416ba0b83c372b75b1f7542a68ab2cb/data/characters.txt#L166-L167) · [`cinderella.ultimate.2`](https://github.com/SebastianAbeSantoso/ShouldIPullHer/blob/6016633f9416ba0b83c372b75b1f7542a68ab2cb/data/characters.txt#L169-L170)
 
-Salin `.env.example` menjadi `.env` jika belum ada. Isi nilai `NVIDIA_API_KEY` di dalamnya. Kalau ingin menjalankan program tanpa menyimpan kunci, masukkan kunci saat diminta di terminal.
+## Cara kerja
 
-```powershell
-python SilverPalace.py
-```
+Pada pertanyaan terakhir, pemain hanya menyebut “efeknya”. Asisten akan menggunakan riwayat percakapan untuk mengaitkan kata itu dengan *Quenched State* milik Cinderella.
 
-Saat pertama kali dijalankan, program mengunduh MiniLM dan tokenizer ke folder `models/`. Pembuatan indeks dan pencarian berjalan di CPU. Koneksi internet tetap diperlukan untuk mengakses NVIDIA NIM.
+Dalam alur *retrieval-augmented generation* (RAG), sistem mencari deskripsi kemampuan sebelum model menyusun jawaban. Untuk menjawab pertanyaan tadi, model perlu membaca dua bagian. `cinderella.ultimate` memuat durasi 12 detik dan `cinderella.ultimate.2` menjelaskan syarat yang bisa mengakhirinya lebih awal. Pemain bisa memeriksa keduanya lewat tautan sumber di bawah jawaban.
 
-Coba masukkan pertanyaan berikut.
+Versi pertama belum mencakup simulasi rotasi, perhitungan *damage* akhir, atau peluang memperoleh karakter.
 
-> What triggers Occam's Razor for the Detective and how long does its ATK bonus last?
+## Data karakter
 
-`Top-3` menampilkan ketiga potongan yang ditemukan FAISS. `Sumber` hanya menampilkan ID yang dikutip dalam jawaban. Untuk membaca teks aslinya, cari ID tersebut di `data/characters.txt`. Jika informasi yang ditemukan kurang, model diminta menjawab “I don't know”. Ketik `exit` untuk keluar.
-
-## Pengujian dan evaluasi
-
-```powershell
-python SilverPalace.py --batch
-python SilverPalace.py --evaluate
-```
-
-`--batch` menjalankan 10 pertanyaan dari `questions.json` dan menyimpan jawaban beserta konteksnya di `results/responses.jsonl`. Jika folder `results/` sudah ada, program mengganti namanya menjadi `results-YYYYMMDD-HHMMSS/` sebelum memulai pengujian baru.
-
-`--evaluate` menggunakan jawaban yang sudah tersimpan. RAGAS memakai Nemotron 3 Ultra melalui NVIDIA NIM untuk menilai *faithfulness*, *answer relevancy*, dan *context relevance*. Program juga menghitung Recall@3 berdasarkan ID sumber acuan. Skor tiap pertanyaan tersedia di `results/evaluation.csv` dan keluaran model penilai di `results/judge.jsonl`.
-
-## Memperbarui data karakter
-
-Folder `data/` sudah berisi data 20 karakter dari [Silver Palace Database](https://silverpalace.life/database/skills/). Jalankan perintah berikut hanya jika ingin memperbarui data.
-
-```powershell
-python scrape.py
-```
-
-Skrip menulis ulang `data/characters.json` dan `data/characters.txt`. Halaman yang sudah diunduh pada hari yang sama dibaca dari `refresh/`. Untuk mengunduh ulang pada hari yang sama, gunakan `--cache` dengan folder kosong.
-
-Jika isi potongan teks berubah, periksa kembali ID acuan di `questions.json` dan jalankan `--batch` sebelum mengevaluasi ulang.
+Data diambil dari [Silver Palace Database](https://silverpalace.life/database/skills/) pada 16 Desember 2026. Profil dan daftar kemampuan tiap karakter tersedia di [`characters.json`](data/characters.json). Untuk memeriksa kutipan, cari ID seperti `[cinderella.ultimate]` di [`characters.txt`](data/characters.txt).
