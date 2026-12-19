@@ -1,0 +1,22 @@
+{
+  "snapshot": "2026-12-19",
+  "schema": 1,
+  "catalogs": {
+    "skills": {
+      "count": 100,
+      "sha256": "f298a4a77ecaac48327ef2670b1b65368e8f4978c7772ac060dfa627bf3d3c2a"
+    },
+    "characters": {
+      "count": 20,
+      "sha256": "32389b59686806444e696df99b4a89387d19a6924443272a141f885bc4edd7b5"
+    },
+    "psyche": {
+      "count": 120,
+      "sha256": "fd92b6175bb21544cecbd7088b25439f1669a987a47735f3e77dcac977f5ff4f"
+    },
+    "motives": {
+      "count": 71,
+      "sha256": "8794475f0ab40212a253148cbafc54b181422c3642d87f497287dbef516f1659"
+    }
+  }
+}
