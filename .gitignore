@@ -1,4 +1,5 @@
 models/
+indexes/
 .venv/
 .env
 __pycache__/

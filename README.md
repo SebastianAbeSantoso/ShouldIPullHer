@@ -1,12 +1,10 @@
 # ShouldIPullHer
 
-ShouldIPullHer adalah asisten percakapan untuk pemain *Silver Palace* yang ingin membandingkan karakter sebelum *pull*. Rekomendasi akan mempertimbangkan siapa yang sudah ada di tim dan kemampuan apa yang kamu cari.
+Cari tahu efek kemampuan, Psyche, dan Motive di *Silver Palace* sebelum memutuskan siapa yang ingin kamu *pull*. ShouldIPullHer menampilkan deskripsi asli beserta sumbernya lewat terminal. Kamu bisa mencari dengan pertanyaan seperti “Siapa yang dapat memperkuat serangan Ignis Cinderella?” atau menyaring Motive berdasarkan kelas dan jumlah bintang.
 
-Pengambilan dan validasi [data karakter](#data-karakter) sudah berjalan. Percakapan di bawah merupakan contoh rancangan. Pencarian, percakapan dan evaluasi RAGAS belum tersedia.
+## Mulai di Windows
 
-## Menyiapkan data
-
-Jalankan dari direktori utama dengan Python 3.12 dan PowerShell.
+Gunakan Python 3.12 dan PowerShell dari direktori utama proyek. Repositori sudah menyertakan [data 19 Desember 2026](#data-karakter).
 
 ```powershell
 py -3.12 -m venv .venv
@@ -15,104 +13,81 @@ python -m pip install -r requirements.txt
 python main.py verify --snapshot 2026-12-19
 ```
 
-Perintah `verify` memeriksa berkas lokal, jumlah entri, ID dan hubungan antarkatalog tanpa mengakses situs. Untuk mengambil data terbaru, jalankan `python main.py fetch`. Program memakai tanggal lokal sebagai nama versi dan menyimpan halaman di `refresh/<tanggal>/`. Jika unduhan terputus, ulangi perintah pada hari yang sama untuk melanjutkan.
+## Pencarian cepat
 
-Untuk mengolah ulang halaman yang sudah tersimpan, jalankan `python main.py fetch --offline --snapshot 2026-12-19` dengan tanggal yang sesuai. Program menolak menimpa versi yang isinya berbeda. Jalankan `python -m unittest discover -s tests -v` untuk menguji pengolahan data.
-
-## Contoh percakapan
-
-> **Pemain**<br>
-> Aku sudah punya Cordelia. Masih perlu *pull* Cinderella?
->
-> **ShouldIPullHer**<br>
-> Apa yang kamu cari dari Cinderella?
->
-> **Pemain**<br>
-> Kalau aku fokus menyerang satu musuh, aku mau musuh lain tetap kena *damage*.
->
-> **ShouldIPullHer**<br>
-> Untuk gaya main itu, Cinderella layak kamu *pull*. *Ultimate* Cordelia menghasilkan *damage* Ignis dan memberi 80 *Chainsaw Speed*. Cinderella punya *Carriage of Conflagration* yang mengaktifkan *Quenched State* hingga 12 detik. Selama itu, semua musuh terkena *damage* Ignis setiap detik.
->
-> **Pemain**<br>
-> Kalau aku langsung tekan *Ultimate* lagi, efeknya tetap jalan?
->
-> **ShouldIPullHer**<br>
-> Kalau kamu menekan *Ultimate* lagi, Cinderella akan memakai *All to Ashes*. Begitu serangan itu selesai, *Quenched State* ikut berakhir. Kalau mau 12 detik penuh, cukup tekan *Ultimate* sekali. *All to Ashes* akan aktif otomatis saat durasinya habis.
->
-> Sumber · [`cordelia.ultimate`](https://github.com/SebastianAbeSantoso/ShouldIPullHer/blob/6016633f9416ba0b83c372b75b1f7542a68ab2cb/data/characters.txt#L658-L659) · [`cinderella.ultimate`](https://github.com/SebastianAbeSantoso/ShouldIPullHer/blob/6016633f9416ba0b83c372b75b1f7542a68ab2cb/data/characters.txt#L166-L167) · [`cinderella.ultimate.2`](https://github.com/SebastianAbeSantoso/ShouldIPullHer/blob/6016633f9416ba0b83c372b75b1f7542a68ab2cb/data/characters.txt#L169-L170)
-
-## Rancangan sistem
-
-ShouldIPullHer akan memakai **GraphRAG dengan penelusuran yang diarahkan model bahasa**. Pencarian semantik menemukan deskripsi awal. Graf menghubungkan karakter, kemampuan, Psyche, Motive dan efeknya. Model perencana memilih hubungan yang perlu diperiksa sebelum asisten menyusun jawaban.
-
-Misalnya, pemain bertanya siapa yang bisa memperkuat serangan Ignis Cinderella. Deskripsi Ultimate Cinderella menjelaskan jenis kerusakannya. Pasif Red Rose menjelaskan bonus Ignis untuk seluruh tim saat ledakan *Rose Bloom* mengenai musuh. Kedua deskripsi mendukung rekomendasi itu. Karakter lain yang sekadar menghasilkan kerusakan Ignis belum tentu memberi bonus kepada Cinderella.
-
-```mermaid
-flowchart TD
-    Q["Pertanyaan dan riwayat"] --> S["Perjelas rujukan dan tujuan"]
-    S -->|Ambigu| C["Minta klarifikasi"]
-    S -->|Jelas| R["FAISS dan pencarian nama"]
-    R --> P["Perencana memilih tindakan"]
-    P -->|expand| G["Telusuri relasi di NetworkX"]
-    P -->|next_batch| N["Buka kandidat berikutnya"]
-    G --> P
-    N --> P
-    P -->|stop atau batas tercapai| E["Pilih bukti sesuai anggaran"]
-    E --> A["Susun jawaban dan periksa kutipan"]
+```powershell
+python main.py build --snapshot 2026-12-19
+python main.py search --snapshot 2026-12-19 "How much Rage does Rex gain from Dashing Cleave?" --top-k 1 --full
 ```
 
-### Cara kerja penelusuran
+Pada penggunaan pertama, `build` mengunduh [MiniLM dan tokenizer](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9) ke `models/` dan memeriksa SHA-256 kedua berkas. Setelah itu, `search` dan `graph` berjalan di CPU tanpa internet atau kunci API. Tambahkan `--offline` pada `build` untuk memakai model yang sudah tersimpan.
 
-1. Aplikasi menyimpan informasi yang diberikan pemain selama sesi. Jika pemain menyebut Rex P2, asisten mengetahui tingkat Psyche Rex. Untuk menjelaskan efeknya, asisten tetap perlu membaca sumber.
-2. MiniLM mengubah kueri dan teks menjadi vektor 384 dimensi. Setelah normalisasi, FAISS `IndexFlatIP` mengurutkan sepuluh kandidat menurut kemiripan kosinus. Perencana menerima lima kandidat pertama dan ID entitas yang dikenali.
-3. Perencana dapat meminta `expand` untuk mengikuti relasi, `next_batch` untuk membuka sisa peringkat, atau `stop` untuk mengakhiri pencarian. Python memeriksa ID dan relasi, menjalankan tindakan, lalu mengirim hasilnya ke perencana. Batas awalnya lima keputusan.
-4. Program menggabungkan ID yang sama dan memilih bukti yang melengkapi fakta yang dibutuhkan. Anggaran awal **2.048 token** mencakup teks dan ID sumber. Jika bukti kurang, asisten menjelaskan batas jawabannya.
+## Contoh pencarian
 
-Jumlah kandidat, batas putaran dan anggaran token akan diuji pada soal pengembangan. Versi pertama belum mencakup simulasi rotasi, perhitungan kerusakan akhir atau peluang memperoleh karakter.
+### Berapa Rage yang didapat Rex dari Dashing Cleave?
 
-### Model yang direncanakan
+```powershell
+python main.py search --snapshot 2026-12-19 "How much Rage does Rex gain from Dashing Cleave?" --top-k 1 --full
+```
 
-| Peran | Model | Tugas |
-| --- | --- | --- |
-| Representasi teks | [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | Membentuk vektor di CPU melalui ONNX Runtime. |
-| Perencana | [Gemma 3 4B IT](https://huggingface.co/google/gemma-3-4b-it) | Memilih tindakan yang tersedia berdasarkan hasil pencarian. |
-| Pembangkit jawaban | [Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF) | Menjawab pertanyaan pemain dengan kutipan. |
-| Penilai | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Menilai hasil tersimpan melalui RAGAS. |
+Pada data 19 Desember, deskripsi menyebut **16 Rage saat serangan mengenai musuh**.
 
-## Teknologi dan dasar metode
+- `--top-k` membatasi jumlah hasil. Nilai bawaannya 10.
+- `--full` menampilkan teks dan URL sumber agar kamu bisa memeriksa syarat efek.
 
-Pengolahan data sudah berjalan. Tahap lain di tabel ini masih berupa rancangan.
+### Siapa yang bisa memperkuat serangan Ignis Cinderella?
 
-| Tahap | Penerapan dalam ShouldIPullHer | Rujukan |
-| --- | --- | --- |
-| Pengolahan data | Pydantic memeriksa setiap entri. pandas memeriksa ID ganda, hubungan pemilik dan kelengkapan katalog. | [McKinney (2010)](https://proceedings.scipy.org/articles/proceedings-2010.pdf#page=63) |
-| Ekstraksi relasi | Kenali pemicu, penerima dan durasi efek dari pola frasa. Simpan teks sumber setiap relasi. | [Valenzuela-Escárcega dkk. (2020)](https://aclanthology.org/2020.lrec-1.267/) |
-| Percakapan | Perbarui keadaan sesi, ubah pertanyaan lanjutan menjadi kueri mandiri dan klarifikasi rujukan ambigu. | [Hu dkk. (2022)](https://aclanthology.org/2022.findings-emnlp.193/), [Elgohary dkk. (2019)](https://aclanthology.org/D19-1605/), [J. Xu dkk. (2019)](https://aclanthology.org/D19-1172/) |
-| Pencarian | Cocokkan nama dan alias dengan ID, lalu gunakan kemiripan vektor untuk mencari deskripsi terkait. | [Hebert dkk. (2022)](https://aclanthology.org/2022.wnut-1.8/), [Reimers dan Gurevych (2019)](https://aclanthology.org/D19-1410/), [Douze dkk. (2024)](https://arxiv.org/abs/2401.08281) |
-| Perluasan graf | Hubungkan hasil awal dengan bukti lain melalui entitas dan relasi. | [KG²RAG](https://aclanthology.org/2025.naacl-long.449/) |
-| Keputusan perencana | Pilih satu tindakan, amati hasil dan tentukan apakah bukti sudah cukup. | [Think-on-Graph](https://arxiv.org/abs/2307.07697), [ReAct](https://arxiv.org/abs/2210.03629) |
-| Pemilihan bukti | Utamakan cakupan fakta, kurangi pengulangan dan perhitungkan token tambahan. | [Lin dan Bilmes (2010)](https://aclanthology.org/N10-1134/), [Carbonell dan Goldstein (1998)](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf), [S. Xu dkk. (2026)](https://aclanthology.org/2026.findings-acl.1052/) |
-| Rekomendasi | Saring syarat wajib, misalnya Motive bintang empat untuk kelas Hero, lalu pertimbangkan tujuan pemain. | [Felfernig dan Burke (2008)](https://doi.org/10.1145/1409540.1409544), [Uta dkk. (2024)](https://doi.org/10.3389/fdata.2024.1304439) |
-| Jawaban dan kutipan | Sertakan teks sumber bersama pertanyaan dan periksa dukungan untuk klaim mekanik. | [Lewis dkk. (2020)](https://arxiv.org/abs/2005.11401), [Gao dkk. (2023)](https://aclanthology.org/2023.emnlp-main.398/) |
-| Evaluasi | Nilai jawaban melalui RAGAS dan periksa sampel secara manual. | [Es dkk. (2024)](https://aclanthology.org/2024.eacl-demo.16/), [Saad-Falcon dkk. (2024)](https://aclanthology.org/2024.naacl-long.20/) |
+Cari deskripsi yang relevan, lalu periksa efek Ultimate Cinderella dan bonus Ignis yang berlaku untuk tim.
 
-Proyek ini mengadaptasi perluasan bukti dari KG²RAG dan pemilihan jalur dari Think-on-Graph. Perencana memilih satu tindakan per putaran. Penyusunan konteks memakai cakupan fakta dan biaya token. Algoritma pohon rentang maksimum KG²RAG, pencarian paralel beberapa jalur pada Think-on-Graph, dan rumus MMR lengkap berada di luar rancangan ini.
+```powershell
+python main.py search --snapshot 2026-12-19 "Siapa yang dapat memperkuat serangan Ignis Cinderella?"
+python main.py graph --snapshot 2026-12-19 --node skill:cinderella.ultimate --relation HAS_EFFECT --full
+python main.py graph --snapshot 2026-12-19 --node damage:ignis --incoming --relation BOOSTS --target team --full
+```
 
-## Evaluasi
+Relasi `DEALS` menunjukkan jenis kerusakan yang dihasilkan Cinderella. Untuk mencari pemberi bonus, ikuti relasi `BOOSTS` yang masuk ke `damage:ignis` dan batasi penerimanya dengan `--target team`.
 
-RAGAS akan mengukur relevansi konteks, dukungan bukti terhadap jawaban (*faithfulness*) dan relevansi jawaban. Hasil akan dirangkum per kategori soal, disertai jumlah skor valid dan kegagalan. Klarifikasi dan penolakan akan diperiksa terpisah.
+Salah satu contohnya adalah [pasif Red Rose](https://silverpalace.life/database/skills/#skill-15045). Saat ledakan *Rose Bloom* mengenai musuh, seluruh tim memperoleh bonus kerusakan Ignis sebesar **2% per lapis selama 50 detik**, maksimal lima lapis.
 
-Untuk contoh *Quenched State*, pemeriksa perlu memastikan bahwa sumber menjelaskan kapan serangan kedua dipicu dan kapan status berakhir. Untuk rekomendasi tim, pemeriksa juga perlu memastikan bahwa bonus berlaku bagi karakter yang dituju. ID yang valid saja belum membuktikan bahwa isi kutipan mendukung klaim.
+### Motive bintang empat apa saja yang cocok dengan kelas Rex?
+
+```powershell
+python main.py graph --snapshot 2026-12-19 --node char:rex --relation HAS_CLASS
+python main.py graph --snapshot 2026-12-19 --node class:hero --incoming --relation HAS_CLASS --kind motive --rarity 4 --full
+```
+
+Rex termasuk kelas Hero. Pada data 19 Desember, enam Motive memenuhi kedua syarat. Bandingkan pemicu efek dan tingkat *Attunement* masing-masing sebelum memilih.
 
 ## Data karakter
 
-Versi [19 Desember 2026](data/2026-12-19/) memuat empat katalog dari SilverPalace.life. Setiap baris JSONL menyimpan satu entri beserta ID dan tautan sumber.
+Versi [19 Desember 2026](data/2026-12-19/) memuat empat katalog dari [SilverPalace.life](https://silverpalace.life/). Setiap baris JSONL menyimpan satu entri beserta ID dan URL sumber.
 
 | Katalog | Entri | Isi |
 | --- | ---: | --- |
-| [Karakter](data/2026-12-19/characters.jsonl) | 20 | Profil, kelas, elemen dan kelangkaan |
-| [Kemampuan](data/2026-12-19/skills.jsonl) | 100 | Jenis, nama dan deskripsi utuh |
+| [Karakter](data/2026-12-19/characters.jsonl) | 20 | Profil, kelas, elemen, dan kelangkaan |
+| [Kemampuan](data/2026-12-19/skills.jsonl) | 100 | Jenis, nama, dan deskripsi utuh |
 | [Psyche](data/2026-12-19/psyche.jsonl) | 120 | Enam simpul per karakter beserta efeknya |
-| [Motive](data/2026-12-19/motives.jsonl) | 71 | Kelas, kelangkaan, statistik dan efek untuk lima tingkat Attunement |
+| [Motive](data/2026-12-19/motives.jsonl) | 71 | Kelas, kelangkaan, statistik, dan efek untuk lima tingkat Attunement |
 
-Contoh percakapan masih merujuk ke [potongan teks 16 Desember](https://github.com/SebastianAbeSantoso/ShouldIPullHer/blob/6016633f9416ba0b83c372b75b1f7542a68ab2cb/data/characters.txt). Pada data baru, kedua potongan Ultimate Cinderella berada dalam satu entri `cinderella.ultimate`.
+Jalankan `python main.py fetch` untuk mengambil data terbaru. Program memakai tanggal lokal sebagai nama versi dan menyimpan halaman di `refresh/<tanggal>/`. Jika unduhan terputus, ulangi perintah pada hari yang sama. Untuk mengolah halaman yang sudah tersimpan, gunakan `python main.py fetch --offline --snapshot 2026-12-19` dengan tanggal yang sesuai.
+
+`verify` memeriksa berkas, jumlah entri, ID, dan hubungan antarkatalog tanpa mengakses situs. Program menolak menimpa versi data dengan isi yang berbeda. Setelah mengambil data baru, gunakan tanggal tersebut pada `--snapshot` saat menjalankan `build`, `search`, dan `graph`.
+
+## Teknologi dan dasar metode
+
+| Fungsi | Cara kerja | Rujukan |
+| --- | --- | --- |
+| Validasi data | Pydantic memeriksa setiap entri. pandas memeriksa ID ganda, hubungan pemilik, dan kelengkapan katalog. | [McKinney (2010)](https://proceedings.scipy.org/articles/proceedings-2010.pdf#page=63) |
+| Pencarian semantik | [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) berjalan melalui ONNX Runtime. FAISS `IndexFlatIP` mengurutkan vektor 384 dimensi yang telah dinormalisasi berdasarkan kemiripan kosinus. | [Sentence-BERT](https://aclanthology.org/D19-1410/), [The Faiss Library](https://arxiv.org/abs/2401.08281) |
+| Penelusuran graf | Pola frasa menautkan efek dari deskripsi utuh ke potongan sumber. NetworkX menyimpan relasi antarkarakter, kemampuan, efek dan bukti. | [Odinson](https://aclanthology.org/2020.lrec-1.267/), [KG²RAG](https://aclanthology.org/2025.naacl-long.449/) |
+
+### Membaca hasil indeks
+
+Indeks 19 Desember memuat 311 entri dan 327 potongan. Di `indexes/<tanggal>/`, buka `review.jsonl` untuk melihat entri yang belum diproses, kalimat yang belum terpetakan, dan keluaran yang gagal diperiksa. Gunakan `--full` untuk memeriksa penerima, durasi, dan pemicu efek pada sumber asli. Program bisa salah mengaitkan angka dengan efek meskipun angka tersebut ada di dalam teks.
+
+| Berkas | Isi |
+| --- | --- |
+| `evidence.jsonl` | ID, judul, teks, posisi dalam deskripsi, dan URL sumber tiap potongan |
+| `vectors.faiss` dan `row_ids.json` | Vektor dan pemetaan nomor baris ke ID bukti |
+| `graph.json` | Simpul dan relasi beserta ID bukti pendukung |
+| `manifest.json` | Versi data, konfigurasi model, jumlah entri yang diproses, dan sidik berkas |
