@@ -1,10 +1,8 @@
 import re
 from collections import defaultdict
-from dataclasses import asdict
 
 import networkx as nx
 
-from .effects import STACK, clauses, facts, trigger
 from .evidence import descriptions
 from .schema import Character, Motive, Psyche, Skill
 
@@ -36,47 +34,40 @@ def register(graph, record, ids):
         graph.add_edge("char:" + record.character_id, node, relation=relation, evidence=ids)
 
 
-def extract(graph, record, body, pieces, review):
+def attach(graph, record, body, pieces, result, review):
+    def supporting(start, end):
+        return [p.id for p in pieces if p.start < end and p.end > start]
+
+    if result is None:
+        review.append(dict(record_id=record.id, start=0, end=len(body), text=body,
+                           evidence=supporting(0, len(body)), status="pending"))
+        return
+    for start, end, reason in result.review:
+        review.append(dict(record_id=record.id, start=start, end=end, text=body[start:end],
+                           evidence=supporting(start, end), status="needs_review", reason=reason))
+
     owner = getattr(record, "character_id", record.id)
-    previous = ""
-    for start, end, sentence in clauses(body):
-        clause_start = start
-        named = re.match(r"(.+?): Increases ", sentence)
-        target = None
-        if named:
-            target = "unknown"
-            if named[1] in previous:
-                start = body.rfind(previous, 0, start)
-                if "grant all characters in the team" in previous:
-                    target = "team"
-                elif "to that teammate" in previous:
-                    target = "teammate"
-                elif "gaining " in previous:
-                    target = "self"
-        previous = sentence
-        ids = [x.id for x in pieces if x.start < end and x.end > start]
-        raw = body[start:end].strip()
-        found = list(dict.fromkeys(facts(sentence, owner, isinstance(record, Motive), target)))
-        if not found or any(fact.target == "unknown" for fact in found):
-            review.append(dict(record_id=record.id, start=start, end=end, text=raw,
-                               evidence=ids, status="needs_review"))
-        stack = STACK.search(raw)
-        single_bonus = sum(f.relation == "BOOSTS" for f in found) == 1
-        for i, fact in enumerate(found):
-            key = f"effect:{record.id}:{clause_start}:{i}"
-            count = int(stack[1]) if stack and single_bonus and fact.relation == "BOOSTS" else None
-            graph.add_node(
-                key, kind="effect", record_id=record.id, text=raw, start=start, end=end,
-                trigger=trigger(sentence), max_stacks=count, **asdict(fact),
-            )
-            graph.add_node(fact.concept, kind=fact.concept.split(":")[0])
-            graph.add_edge(entity(record), key, relation="HAS_EFFECT", evidence=ids)
-            graph.add_edge(key, fact.concept, relation=fact.relation, evidence=ids)
-            for item in ids:
-                graph.add_edge(key, "evidence:" + item, relation="SUPPORTED_BY", evidence=[item])
+    for i, (fact, start, end) in enumerate(result.effects):
+        concept = fact.concept
+        kind, name = concept.split(":")
+        if kind == "state":
+            name = name.removesuffix("-state")
+        if kind in ("state", "action"):
+            concept = f"{kind}:{owner}:{name}"
+        key = f"effect:{record.id}:{i}"
+        ids = supporting(start, end)
+        graph.add_node(
+            key, kind="effect", record_id=record.id, text=body[start:end], start=start, end=end,
+            concept=concept, **fact.model_dump(exclude={"concept"}),
+        )
+        graph.add_node(concept, kind=kind)
+        graph.add_edge(entity(record), key, relation="HAS_EFFECT", evidence=ids)
+        graph.add_edge(key, concept, relation=fact.relation, evidence=ids)
+        for item in ids:
+            graph.add_edge(key, "evidence:" + item, relation="SUPPORTED_BY", evidence=[item])
 
 
-def build_graph(tables, evidence):
+def build_graph(tables, evidence, extractions):
     graph = nx.MultiDiGraph()
     pieces = defaultdict(list)
     review = []
@@ -89,7 +80,7 @@ def build_graph(tables, evidence):
             raise ValueError(f"Bukti tidak lengkap: {record.id}")
         register(graph, record, [c.id for c in chunks])
         if not isinstance(record, Character):
-            extract(graph, record, body, chunks, review)
+            attach(graph, record, body, chunks, extractions.get(record.id), review)
     return graph, review
 
 

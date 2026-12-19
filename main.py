@@ -10,11 +10,20 @@ def inspect_index(args):
     if args.command == "search":
         names = character_ids(index.graph, args.query)
         print("Entitas:", ", ".join(names) or "—")
-        for score, item in index.search(MiniLM(offline=True), args.query, args.top_k):
+        model = MiniLM(offline=True)
+        if args.parent:
+            for score, child, parent in index.search_parents(model, args.query, args.top_k):
+                print(f"{score:.4f} [{parent.id}] via [{child.id}] {parent.title}")
+                if args.full:
+                    print(parent.text, parent.source, sep="\n")
+            return
+        for score, item in index.search(model, args.query, args.top_k):
             print(f"{score:.4f} [{item.id}] {item.title}")
             if args.full:
                 print(item.text, item.source, sep="\n")
     else:
+        if index.extraction["pending"]:
+            print(f"Graf parsial. {index.extraction['pending']} entri belum diproses.")
         for src, relation, dst, ids in neighbors(
             index.graph, args.node, args.relation, args.incoming,
             kind=args.kind, target=args.target, rarity=args.rarity,
@@ -40,11 +49,16 @@ def main():
     fetcher.add_argument("--offline", action="store_true", help="Hanya gunakan cache lokal")
     verifier = commands.add_parser("verify", help="Periksa versi data lokal tanpa internet")
     verifier.add_argument("--snapshot", required=True, help="Versi data (YYYY-MM-DD)")
+    extractor = commands.add_parser("extract", help="Ekstrak efek dengan model bahasa")
+    extractor.add_argument("--record", action="append", help="ID entri, boleh diulang")
+    extractor.add_argument("--refresh", action="store_true", help="Abaikan hasil ekstraksi lama")
     builder = commands.add_parser("build", help="Bangun indeks FAISS dan graf")
     builder.add_argument("--offline", action="store_true", help="Gunakan model lokal")
+    builder.add_argument("--allow-partial", action="store_true", help="Izinkan graf yang belum lengkap")
     search = commands.add_parser("search", help="Cari bukti dengan MiniLM dan FAISS")
     search.add_argument("query")
     search.add_argument("--top-k", type=int, default=10)
+    search.add_argument("--parent", action="store_true", help="Tampilkan induk unik dari potongan terbaik")
     graph = commands.add_parser("graph", help="Periksa relasi satu simpul graf")
     graph.add_argument("--node", required=True)
     graph.add_argument("--relation", type=str.upper)
@@ -52,7 +66,7 @@ def main():
     graph.add_argument("--kind", help="Jenis simpul tetangga, misalnya motive")
     graph.add_argument("--rarity", type=int, help="Jumlah bintang")
     graph.add_argument("--target", help="Penerima efek, misalnya team atau self")
-    for command in (builder, search, graph):
+    for command in (extractor, builder, search, graph):
         command.add_argument("--snapshot", required=True, help="Versi data (YYYY-MM-DD)")
     for command in (search, graph):
         command.add_argument("--full", action="store_true", help="Tampilkan teks bukti")
@@ -65,10 +79,14 @@ def main():
             counts = fetch(args.snapshot, args.offline)
         elif args.command == "verify":
             counts = {key: len(rows) for key, rows in read_snapshot(args.snapshot).items()}
+        elif args.command == "extract":
+            from app.effects import extract
+
+            counts = extract(args.snapshot, args.record, args.refresh)
         elif args.command == "build":
             from app.index import build
 
-            counts = build(args.snapshot, args.offline)
+            counts = build(args.snapshot, args.offline, args.allow_partial)
         else:
             return inspect_index(args)
     except (OSError, ValueError, KeyError, RequestException) as error:

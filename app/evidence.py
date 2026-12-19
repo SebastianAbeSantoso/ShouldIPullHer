@@ -1,4 +1,5 @@
 import re
+from collections import defaultdict
 from dataclasses import dataclass
 
 from .embeddings import LIMIT
@@ -17,6 +18,34 @@ class Evidence:
     @property
     def passage(self):
         return f"{self.title}\n{self.text}"
+
+
+@dataclass(frozen=True)
+class Parent:
+    id: str
+    title: str
+    text: str
+    source: str
+    child_ids: tuple[str, ...]
+
+
+def parents(items):
+    groups = defaultdict(list)
+    for item in items:
+        groups[item.record_id].append(item)
+    result = {}
+    for key, parts in groups.items():
+        parts.sort(key=lambda p: p.start)
+        first = parts[0]
+        offset = 0
+        for part in parts:
+            if (part.start != offset or part.end != offset + len(part.text)
+                    or part.title != first.title or part.source != first.source):
+                raise ValueError(f"Potongan tidak konsisten: {key}")
+            offset = part.end
+        result[key] = Parent(key, first.title, "".join(p.text for p in parts), first.source,
+                             tuple(p.id for p in parts))
+    return result
 
 
 def descriptions(tables):

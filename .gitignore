@@ -1,4 +1,5 @@
 models/
+cache/effects/
 indexes/
 .venv/
 .env
