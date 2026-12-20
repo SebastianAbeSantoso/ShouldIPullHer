@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 from .embeddings import LIMIT
 
+SENTENCE_BREAK = re.compile(r"(?<=[.!?])(?<!\bLv\.)\s+", re.I)
+
 
 @dataclass(frozen=True)
 class Evidence:
@@ -79,9 +81,9 @@ def spans(tokenizer, title, body, limit=LIMIT):
             end = len(body)
         else:
             edge = offsets[stop][0]
-            sentences = list(re.finditer(r"[.!?]\s+", body[start:edge]))
+            sentences = list(SENTENCE_BREAK.finditer(body, start, edge))
             if sentences:
-                end = start + sentences[-1].end()
+                end = sentences[-1].end()
             else:
                 end = body.rfind(" ", start + 1, edge) + 1
                 if end <= start:

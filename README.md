@@ -36,9 +36,9 @@ Dengan `--allow-partial`, seluruh teks dapat dicari meskipun Gemma belum mempros
 
 ### Ekstraksi di Colab
 
-1. Buka [ShouldIPullHer-Colab.ipynb](ShouldIPullHer-Colab.ipynb) di Google Colab, pilih GPU T4 atau L4, lalu jalankan semua sel.
+1. Buka [extractl.ipynb](extractl.ipynb) di Google Colab, pilih GPU T4 atau L4, lalu jalankan semua sel.
 2. Hubungkan Google Drive saat diminta. Notebook menjalankan [Gemma 4 E4B IT](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF) dengan llama.cpp untuk membaca 100 kemampuan, 120 Psyche, dan 71 Motive. Jika sesi terputus, jalankan ulang dengan Drive yang sama untuk melanjutkan.
-3. Unduh ZIP dari `MyDrive/ShouldIPullHer/2026-12-19/`. Ekstrak ke direktori utama proyek dengan versi data yang sama. Arsip berisi indeks, hasil ekstraksi, dan MiniLM. Kamu bisa langsung menjalankan `search` dan `graph`.
+3. Unduh ZIP dari `MyDrive/ShouldIPullHer/2026-12-19/menu-v3/`. Folder ini memisahkan hasil baru dari ekstraksi lama. Periksa `extraction-summary.json` untuk melihat cakupan dan entri yang belum memiliki efek. Arsip juga berisi indeks, hasil ekstraksi, dan MiniLM. Cadangkan indeks lokal sebelum mengekstrak ke direktori utama proyek dengan versi data yang sama.
 
 Untuk membangun ulang indeks dari hasil Colab, atur `EFFECTS_MODEL=gemma-4-E4B-it-Q4_K_M` di `.env` dan gunakan alamat server bawaan.
 
@@ -64,7 +64,21 @@ python main.py extract --snapshot 2026-12-19
 python main.py build --snapshot 2026-12-19
 ```
 
-`extract` menyimpan hasil per entri di `cache/effects/`. Program memakai kembali hasil jika model, alamat server, instruksi, skema, dan teks sumber cocok. Gunakan `--refresh` bersama `--record` untuk mengulang satu entri. Jalankan `build` kembali agar perubahan muncul di graf.
+Untuk melihat pilihan yang diterima Gemma tanpa memuat model, jalankan perintah berikut.
+
+```powershell
+python main.py extract --snapshot 2026-12-19 --record red-rose.passive --preview
+```
+
+Program menyusun menu dari istilah pada deskripsi. Contohnya, pasif Red Rose menyediakan `DEALS damage:ignis` dan `BOOSTS damage:ignis`. Gemma memilih satu pasangan per efek. Pada server llama.cpp lokal, skema JSON membatasi pilihan, nomor kalimat, penerima dan nilai yang tersedia. Program memeriksa kembali setiap pilihan terhadap kalimat yang dikutip. Efek yang tidak didukung masuk ke `review.jsonl`. Periksa sumber untuk memastikan arti pemicu dan penerima.
+
+Notebook meminta satu respons per entri dengan `--single-pass`. Jika dijalankan ulang, entri yang sudah tersimpan akan dilewati. Angka pada `Lv. 3` atau urutan serangan menunjukkan kondisi. Batas sumber daya dan petunjuk tombol tersimpan di atribut `context` pada simpul sumber bersama ID bukti. Kalimat yang juga menjelaskan perubahan tetap diperiksa untuk ekstraksi efek. Periksa usulan yang belum lolos di `review.jsonl`.
+
+Daftar istilah, variasi ejaan dan pasangan relasi ada di `app/choices.py`. Misalnya, `BOOSTS stat:skill-dmg` menunjukkan peningkatan kerusakan Skill, sedangkan `GAINS resource:rage` menunjukkan perolehan Rage. Jika mekanik baru belum ada dalam menu, tambahkan istilahnya dan periksa hasil `--preview` sebelum mengekstrak ulang.
+
+`extract` menyimpan hasil per entri di `cache/effects/`. Hasil digunakan kembali jika model, alamat server, prompt, skema dan teks sumber cocok. Gunakan `--refresh` bersama `--record` untuk mengulang satu entri. Jalankan `build` kembali agar perubahan muncul di graf.
+
+`build --offline` dapat memvalidasi ulang cache lama yang sesuai dengan instruksi awal tanpa menjalankan Gemma. Jika kedua versi tersedia, program mengutamakan hasil dengan menu. Jumlah entri lama tercatat pada `extraction.legacy_records` dalam manifest indeks. Perintah `extract` memakai menu baru dan dapat memicu inferensi ulang meskipun cache lama tersedia.
 
 Untuk server lain yang mendukung Chat Completions, salin [.env.example](.env.example) ke `.env` dan sesuaikan `EFFECTS_BASE_URL`, `EFFECTS_MODEL`, serta `EFFECTS_API_KEY` jika diperlukan. Alamat bawaan adalah `http://127.0.0.1:19875/v1`. Program hanya memakai `NVIDIA_API_KEY` untuk `https://integrate.api.nvidia.com/v1`.
 

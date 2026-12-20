@@ -42,6 +42,10 @@ def attach(graph, record, body, pieces, result, review):
         review.append(dict(record_id=record.id, start=0, end=len(body), text=body,
                            evidence=supporting(0, len(body)), status="pending"))
         return
+    graph.nodes[entity(record)]["context"] = [
+        {**note, "evidence": supporting(note["start"], note["end"])}
+        for note in result.context
+    ]
     for start, end, reason in result.review:
         review.append(dict(record_id=record.id, start=start, end=end, text=body[start:end],
                            evidence=supporting(start, end), status="needs_review", reason=reason))

@@ -52,6 +52,8 @@ def main():
     extractor = commands.add_parser("extract", help="Ekstrak efek dengan model bahasa")
     extractor.add_argument("--record", action="append", help="ID entri, boleh diulang")
     extractor.add_argument("--refresh", action="store_true", help="Abaikan hasil ekstraksi lama")
+    extractor.add_argument("--single-pass", action="store_true", help="Satu respons per entri tanpa koreksi kedua")
+    extractor.add_argument("--preview", action="store_true", help="Tampilkan prompt dan pilihan efek tanpa memanggil model")
     builder = commands.add_parser("build", help="Bangun indeks FAISS dan graf")
     builder.add_argument("--offline", action="store_true", help="Gunakan model lokal")
     builder.add_argument("--allow-partial", action="store_true", help="Izinkan graf yang belum lengkap")
@@ -82,7 +84,7 @@ def main():
         elif args.command == "extract":
             from app.effects import extract
 
-            counts = extract(args.snapshot, args.record, args.refresh)
+            counts = extract(args.snapshot, args.record, args.refresh, args.preview, args.single_pass)
         elif args.command == "build":
             from app.index import build
 
