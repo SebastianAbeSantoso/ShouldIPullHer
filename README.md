@@ -84,6 +84,19 @@ Untuk server lain yang mendukung Chat Completions, salin [.env.example](.env.exa
 
 ## Contoh pencarian
 
+### Penelusuran dengan perencana
+
+Perintah `retrieve` menyusun bukti untuk satu pertanyaan. Contoh berikut memutar ulang tindakan tanpa server model. Gunakan indeks yang memuat efek Cinderella dan Red Rose.
+
+```powershell
+python main.py retrieve --snapshot 2026-12-19 "Siapa yang dapat memperkuat serangan Ignis Cinderella?" --top-k 3 --action "expand char:cinderella DEALS>BOOSTS" --json
+python main.py retrieve --snapshot 2026-12-19 "Motive bintang 4 untuk Rex P2" --action "expand char:rex HAS_CLASS"
+```
+
+Tanpa `--action`, model pada `PLANNER_BASE_URL` memilih tindakan dari menu. Atur `PLANNER_MODEL` dan, bila diperlukan, `PLANNER_API_KEY` di `.env`. Konfigurasi ini terpisah dari ekstraksi. Opsi `--json` menampilkan tindakan, ID, sumber, jalur graf dan alasan berhenti. Periksa `reason` dan `partial` sebelum memakai hasil. Keluaran berupa teks sumber yang masih perlu ditafsirkan.
+
+FAISS menghitung peringkat sekali. Lima hasil pertama tersedia di awal. `next_batch` membuka sisanya hingga sepuluh hasil. `expand` mengambil bukti terkait dari karakter atau hasil pencarian yang sudah dibuka. `stop` mengakhiri penelusuran. Batasnya lima keputusan. Gunakan `--budget` untuk mengubah batas 2.048 token bukti yang dihitung dengan tokenizer MiniLM. Setelah perluasan, program mengutamakan kelompok bukti dari jalur yang dipilih dan menjaga pasangan serangan dan bonus tetap bersama.
+
 ### Berapa Rage yang didapat Rex dari Dashing Cleave?
 
 ```powershell

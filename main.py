@@ -1,4 +1,27 @@
 import argparse
+import json
+
+
+def retrieve(args):
+    from app.embeddings import MiniLM
+    from app.index import load
+    from app.planner import Planner, Replay
+    from app.retrieval import Retrieval
+
+    index = load(args.snapshot)
+    model = MiniLM(offline=True)
+    planner = Replay(args.action) if args.action else Planner()
+    result = Retrieval(index, model, args.query, top_k=args.top_k, budget=args.budget).run(planner)
+    result.update(snapshot=args.snapshot, extraction=index.extraction,
+                  planner="replay" if args.action else planner.client.model)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        for item in result["actions"]:
+            print(">", item["action"] or item.get("error"))
+        print(f'{result["reason"]} | {result["tokens"]}/{args.budget} token MiniLM')
+        print(result["context"])
+    return result
 
 
 def inspect_index(args):
@@ -58,6 +81,12 @@ def main():
     builder.add_argument("--offline", action="store_true", help="Gunakan model lokal")
     builder.add_argument("--allow-partial", action="store_true", help="Izinkan graf yang belum lengkap")
     search = commands.add_parser("search", help="Cari bukti dengan MiniLM dan FAISS")
+    retrieval = commands.add_parser("retrieve", help="Telusuri bukti dengan perencana atau urutan tindakan")
+    retrieval.add_argument("query")
+    retrieval.add_argument("--top-k", type=int, default=10)
+    retrieval.add_argument("--budget", type=int, default=2048)
+    retrieval.add_argument("--action", action="append", help="Putar ulang tindakan tanpa model, boleh diulang")
+    retrieval.add_argument("--json", action="store_true", help="Tampilkan jejak dan sumber bukti")
     search.add_argument("query")
     search.add_argument("--top-k", type=int, default=10)
     search.add_argument("--parent", action="store_true", help="Tampilkan induk unik dari potongan terbaik")
@@ -68,7 +97,7 @@ def main():
     graph.add_argument("--kind", help="Jenis simpul tetangga, misalnya motive")
     graph.add_argument("--rarity", type=int, help="Jumlah bintang")
     graph.add_argument("--target", help="Penerima efek, misalnya team atau self")
-    for command in (extractor, builder, search, graph):
+    for command in (extractor, builder, search, graph, retrieval):
         command.add_argument("--snapshot", required=True, help="Versi data (YYYY-MM-DD)")
     for command in (search, graph):
         command.add_argument("--full", action="store_true", help="Tampilkan teks bukti")
@@ -77,6 +106,8 @@ def main():
     from requests import RequestException
 
     try:
+        if args.command == "retrieve":
+            return retrieve(args)
         if args.command == "fetch":
             counts = fetch(args.snapshot, args.offline)
         elif args.command == "verify":

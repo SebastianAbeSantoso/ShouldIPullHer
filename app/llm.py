@@ -19,6 +19,14 @@ class ChatClient:
     key: str = field(repr=False)
 
     @classmethod
+    def for_planner(cls):
+        env = {**dotenv_values(ROOT / ".env", encoding="utf-8-sig"), **os.environ}
+        url = (env.get("PLANNER_BASE_URL") or LOCAL).rstrip("/")
+        model = env.get("PLANNER_MODEL") or GEMMA
+        name = "NVIDIA_API_KEY" if url == NIM else "PLANNER_API_KEY"
+        return cls(url, model, env.get(name) or "")
+
+    @classmethod
     def for_effects(cls):
         env = {**dotenv_values(ROOT / ".env", encoding="utf-8-sig"), **os.environ}
         url = (env.get("EFFECTS_BASE_URL") or LOCAL).rstrip("/")
@@ -26,18 +34,18 @@ class ChatClient:
         name = "NVIDIA_API_KEY" if url == NIM else "EFFECTS_API_KEY"
         return cls(url, model, env.get(name) or "")
 
-    def complete(self, prompt, schema=None):
+    def complete(self, prompt, schema=None, *, max_tokens=2048, schema_name="effects"):
         if self.url == NIM and not self.key:
             raise ValueError("Isi NVIDIA_API_KEY di .env atau variabel lingkungan")
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
         payload = {
             "model": self.model,
             "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.0, "max_tokens": 2048, "stream": False,
+            "temperature": 0.0, "max_tokens": max_tokens, "stream": False,
         }
         if schema and self.url == LOCAL:
             payload["response_format"] = {
-                "type": "json_schema", "json_schema": {"name": "effects", "schema": schema},
+                "type": "json_schema", "json_schema": {"name": schema_name, "schema": schema},
             }
         for attempt in range(3):
             try:
