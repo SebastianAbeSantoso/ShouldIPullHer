@@ -37,4 +37,16 @@ Six additional D01 answers tested team rules separately. Neither model passed in
 
 The router matched 21/21 development questions and 14/20 subsequent wording probes. These numbers measure route selection. The table above measures answer quality with saved evidence.
 
-Manual review rejected materially false additions even when the opening sentence was correct. Citation checks only verified that the answer cited at least one available passage and used valid IDs. Six reformatted Qwen decisions lacked citations and one used an invalid label. RAGAS scores were unavailable because the judge returned authorization errors and context relevance returned non-finite values.
+Manual review rejected materially false additions even when the opening sentence was correct. Citation checks only verified that the answer cited at least one available passage and used valid IDs. Six reformatted Qwen decisions lacked citations and one used an invalid label.
+
+## RAGAS on the original answers
+
+The first scoring attempt failed with authorization errors and non-finite context relevance scores. We [rescored](ragas.ipynb) the 16 saved reference answers and their passages from run `8945a2f2fd` with RAGAS 0.2.15 and `nvidia/nemotron-3.5-super-vl-120b-a12b`. All [48 scores](ragas.csv) were finite. The five decision questions and subsequent prompt comparisons were graded separately.
+
+| Metric | Mean |
+| --- | ---: |
+| Context relevance | 0.9688 |
+| Faithfulness | 0.9514 |
+| Answer relevancy | 0.7899 |
+
+For F04, P04, T01, T03 and T04, context relevance covered only the first 7,000 characters. Faithfulness used the full saved passages. On T04 the judge found support for 19 of 45 statements, giving a faithfulness score of 0.4222.

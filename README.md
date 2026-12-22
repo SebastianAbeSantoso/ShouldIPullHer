@@ -39,7 +39,11 @@ The [question set](evaluation/questions.json) contains 16 reference questions an
 
 The evaluation ZIP includes the planner's decisions in `planner.csv`, evidence changes in `actions.csv`, and answer text and scores in `review.csv`. A valid citation ID means the passage was available to the model. You still need to check whether it supports the claim.
 
-Optional RAGAS scoring measures context relevance, faithfulness and answer relevancy. To enable it, add `JUDGE_API_KEY` in Colab secrets, allow the notebook to access it and set `score_with_api` to true. The default judge is GPT-4.1. This sends evaluation text to OpenAI and may incur charges. The app uses local inference in the runtime.
+[RAGAS scores](evaluation/ragas.csv) for the 16 saved reference answers averaged 0.9688 for context relevance, 0.9514 for faithfulness and 0.7899 for answer relevancy. The five decision questions were graded manually.
+
+To reproduce the scoring, open [ragas.ipynb](evaluation/ragas.ipynb) in Colab on CPU, add `NVIDIA_API_KEY` to Colab Secrets and run all cells. The notebook sends the saved questions, answers and passages to Nemotron 3.5 Super 120B through NVIDIA NIM. It skips retrieval and generation.
+
+For new runs, `evaluate.ipynb` offers separate optional scoring through OpenAI. Set `score_with_api` to true and grant access to `JUDGE_API_KEY` in Colab Secrets. The default judge is GPT-4.1 and charges may apply.
 
 ## Local use
 
