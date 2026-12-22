@@ -50,6 +50,8 @@ class MiniLM:
         import onnxruntime as ort
         from tokenizers import Tokenizer
 
+        if offline:
+            ort.disable_telemetry_events()
         self.tokenizer = Tokenizer.from_file(str(asset("tokenizer.json", offline)))
         self.tokenizer.no_truncation()
         self.tokenizer.no_padding()

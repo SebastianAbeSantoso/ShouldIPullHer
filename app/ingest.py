@@ -13,7 +13,8 @@ from urllib3.util.retry import Retry
 
 from .sources import characters, motives, psyche, skills
 from .sources.common import check_count
-from .schema import Character, Motive, Psyche, Skill
+from .sources import catalog
+from .schema import Document, Character, Motive, Psyche, Skill
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {"characters": Character, "skills": Skill, "psyche": Psyche, "motives": Motive}
@@ -29,10 +30,13 @@ def version_name(snapshot):
 def read_snapshot(snapshot):
     folder = ROOT / "data" / version_name(snapshot)
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
-    if manifest["schema"] != 1 or manifest["snapshot"] != folder.name:
+    if manifest["schema"] not in (1, 2) or manifest["snapshot"] != folder.name:
         raise ValueError("Versi data atau skema tidak cocok")
     tables = {}
-    for name, model in MODELS.items():
+    models = MODELS if manifest["schema"] == 1 else {**MODELS, "documents": Document}
+    if set(manifest["catalogs"]) != set(models):
+        raise ValueError("Unexpected catalog set")
+    for name, model in models.items():
         raw = (folder / f"{name}.jsonl").read_bytes()
         info = manifest["catalogs"][name]
         if sha256(raw).hexdigest() != info["sha256"]:
@@ -46,6 +50,18 @@ def read_snapshot(snapshot):
 
 
 def validate(tables):
+    all_ids = [r.id for rows in tables.values() for r in rows]
+    if len(all_ids) != len(set(all_ids)):
+        raise ValueError("Duplicate record ID")
+    ids = set(all_ids)
+    for doc in tables.get("documents", []):
+        for edge in doc.links:
+            if edge.target not in ids and not edge.target.startswith(("element:", "group:", "piece:", "currency:", "topic:", "event:")):
+                raise ValueError(f"Dangling link from {doc.id} to {edge.target}")
+            if edge.relation.startswith("ELIGIBLE_"):
+                group = {"ELIGIBLE_MOTIVE": "motives", "ELIGIBLE_CHARACTER": "characters"}[edge.relation]
+                if not any(x.id == edge.target and x.rarity == 5 for x in tables[group]):
+                    raise ValueError(f"Invalid selector member {edge.target}")
     frames = {}
     for name, records in tables.items():
         if not records:
@@ -110,8 +126,9 @@ def collect(cache, offline=False):
 
 
 def publish(tables, destination):
+    validate(tables)
     destination.parent.mkdir(exist_ok=True, parents=True)
-    manifest = {"snapshot": destination.name, "schema": 1, "catalogs": {}}
+    manifest = {"snapshot": destination.name, "schema": 2 if "documents" in tables else 1, "catalogs": {}}
     with TemporaryDirectory(dir=destination.parent) as temp:
         folder = Path(temp) / "snapshot"
         folder.mkdir()
@@ -131,8 +148,14 @@ def publish(tables, destination):
             folder.rename(destination)
 
 
+def consolidate(tables, version):
+    base = {key: tables[key] for key in MODELS}
+    tables = {**base, "documents": catalog.read(ROOT / "data" / "curated", base)}
+    publish(tables, ROOT / "data" / version_name(version))
+    return {name: len(records) for name, records in tables.items()}
+
+
 def fetch(snapshot=None, offline=False):
     version = version_name(snapshot)
     tables = collect(ROOT / "refresh" / version, offline)
-    publish(tables, ROOT / "data" / version)
-    return {name: len(records) for name, records in tables.items()}
+    return consolidate(tables, version)

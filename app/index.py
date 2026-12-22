@@ -8,7 +8,7 @@ import networkx as nx
 import numpy as np
 
 from .embeddings import DIM, LIMIT, MODEL, REVISION, MiniLM, digest
-from .effects import load_extractions
+from .relations import VERSION
 from .evidence import Evidence, Parent, make_evidence, parents
 from .graph import build_graph
 from .ingest import ROOT, read_snapshot, version_name
@@ -18,7 +18,7 @@ FILES = ("evidence.jsonl", "row_ids.json", "vectors.faiss", "graph.json", "revie
 
 def settings(version):
     return {
-        "schema": 2,
+        "schema": 5,
         "snapshot": version,
         "data_sha256": digest(ROOT / "data" / version / "manifest.json"),
         "model": MODEL,
@@ -64,13 +64,6 @@ class Index:
         actual = {key for key, node in self.graph.nodes(data=True) if node["kind"] == "evidence"}
         if expected != actual:
             raise ValueError("Bukti graf berbeda dari bukti FAISS")
-        for key, node in self.graph.nodes(data=True):
-            if node["kind"] != "effect":
-                continue
-            facts = [(d["relation"], dst) for _, dst, d in self.graph.out_edges(key, data=True)
-                     if d["relation"] != "SUPPORTED_BY"]
-            if self.graph.in_degree(key) != 1 or facts != [(node["relation"], node["concept"])]:
-                raise ValueError(f"Relasi efek tidak konsisten: {key}")
         for _, _, edge in self.graph.edges(data=True):
             if not edge["evidence"] or not all(key in self.evidence for key in edge["evidence"]):
                 raise ValueError(f"Sumber relasi tidak valid: {edge}")
@@ -105,13 +98,15 @@ class Index:
         return []
 
 
-def build(snapshot, offline=False, allow_partial=False):
+def build(snapshot, offline=False):
     version = version_name(snapshot)
     tables = read_snapshot(version)
-    results, extraction = load_extractions(tables, allow_partial)
+    extraction = dict(model=VERSION, pending=0,
+                      processed=sum(len(tables[k]) for k in ("skills", "psyche", "motives")))
     model = MiniLM(offline)
     items = make_evidence(tables, model.tokenizer)
-    graph, review = build_graph(tables, items, results)
+    graph, review = build_graph(tables, items)
+    extraction["audit"] = len(review)
     vectors = faiss.IndexFlatIP(DIM)
     vectors.add(model.encode([item.passage for item in items]))
     row_ids = [item.id for item in items]
@@ -138,7 +133,8 @@ def build(snapshot, offline=False, allow_partial=False):
         "extractor": extraction["model"], "processed": extraction["processed"],
         "pending": extraction["pending"],
         "nodes": graph.number_of_nodes(), "edges": graph.number_of_edges(),
-        "effects": sum(n["kind"] == "effect" for _, n in graph.nodes(data=True)),
+        "deals": sum(d["relation"] == "DEALS" for _, _, d in graph.edges(data=True)),
+        "boosts_team": sum(d["relation"] == "BOOSTS_TEAM" for _, _, d in graph.edges(data=True)),
         "needs_review": len(review) - extraction["pending"],
     }
 

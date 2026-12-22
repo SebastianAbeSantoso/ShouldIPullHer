@@ -61,9 +61,11 @@ def descriptions(tables):
     for m in tables["motives"]:
         title = (
             f"{m.name} | {m.rarity} stars | {m.character_class} Motive | {m.passive} | "
-            f"Level {m.stat_level}: HP {m.hp}, ATK {m.atk} | {m.substat} | Attunement 1-5"
+            f"Reference stats at item level {m.stat_level} (no equip requirement implied): HP {m.hp}, ATK {m.atk} | {m.substat} | Attunement 1-5"
         )
         yield m, title, m.effect
+    for doc in tables.get("documents", []):
+        yield doc, f"{doc.category.title()} | {doc.name}", doc.text
 
 
 def spans(tokenizer, title, body, limit=LIMIT):

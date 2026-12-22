@@ -2,6 +2,42 @@ import argparse
 import json
 
 
+def ask(args):
+    from app.answer import Conversation
+    from app.embeddings import MiniLM
+    from app.index import load
+    from app.planner import Planner
+
+    chat = Conversation(load(args.snapshot), MiniLM(offline=True), args.snapshot, args.budget,
+                        Planner() if args.planner else None)
+    query = args.query
+    while True:
+        if query is None:
+            try:
+                query = input("> ").strip()
+            except EOFError:
+                return
+            if query == "/exit":
+                return
+            if query == "/reset":
+                chat.reset()
+                query = None
+                continue
+        if query:
+            result = chat.ask(query, args.preview)
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            elif args.preview:
+                print(result["context"])
+            else:
+                print(result["answer"])
+                for key, url in result["citations"].items():
+                    print(f"[{key}] {url}")
+        if args.query is not None:
+            return
+        query = None
+
+
 def retrieve(args):
     from app.embeddings import MiniLM
     from app.index import load
@@ -45,21 +81,14 @@ def inspect_index(args):
             if args.full:
                 print(item.text, item.source, sep="\n")
     else:
-        if index.extraction["pending"]:
-            print(f"Graf parsial. {index.extraction['pending']} entri belum diproses.")
         for src, relation, dst, ids in neighbors(
             index.graph, args.node, args.relation, args.incoming,
             kind=args.kind, target=args.target, rarity=args.rarity,
         ):
-            other = index.graph.nodes[src if args.incoming else dst]
             print(f"{src} --{relation}--> {dst} [{', '.join(ids)}]")
             if args.full:
-                if other["kind"] == "effect":
-                    print(f"{other['relation']} {other['concept']} ({other['target']})")
-                    print(other["text"])
-                else:
-                    for key in ids:
-                        print(index.evidence[key].passage)
+                for key in ids:
+                    print(index.evidence[key].passage)
                 for source in dict.fromkeys(index.evidence[key].source for key in ids):
                     print(source)
 
@@ -70,18 +99,21 @@ def main():
     fetcher = commands.add_parser("fetch", help="Ambil dan periksa data Silver Palace")
     fetcher.add_argument("--snapshot", help="Versi data (YYYY-MM-DD)")
     fetcher.add_argument("--offline", action="store_true", help="Hanya gunakan cache lokal")
+    merger = commands.add_parser("consolidate", help="Combine a base snapshot with reviewed catalogs")
+    merger.add_argument("--base", required=True)
+    merger.add_argument("--snapshot", required=True)
     verifier = commands.add_parser("verify", help="Periksa versi data lokal tanpa internet")
     verifier.add_argument("--snapshot", required=True, help="Versi data (YYYY-MM-DD)")
-    extractor = commands.add_parser("extract", help="Ekstrak efek dengan model bahasa")
-    extractor.add_argument("--record", action="append", help="ID entri, boleh diulang")
-    extractor.add_argument("--refresh", action="store_true", help="Abaikan hasil ekstraksi lama")
-    extractor.add_argument("--single-pass", action="store_true", help="Satu respons per entri tanpa koreksi kedua")
-    extractor.add_argument("--preview", action="store_true", help="Tampilkan prompt dan pilihan efek tanpa memanggil model")
     builder = commands.add_parser("build", help="Bangun indeks FAISS dan graf")
     builder.add_argument("--offline", action="store_true", help="Gunakan model lokal")
-    builder.add_argument("--allow-partial", action="store_true", help="Izinkan graf yang belum lengkap")
     search = commands.add_parser("search", help="Cari bukti dengan MiniLM dan FAISS")
     retrieval = commands.add_parser("retrieve", help="Telusuri bukti dengan perencana atau urutan tindakan")
+    question = commands.add_parser("ask", help="Jawab pertanyaan atau buka sesi percakapan")
+    question.add_argument("query", nargs="?")
+    question.add_argument("--budget", type=int, default=2048)
+    question.add_argument("--preview", action="store_true", help="Tampilkan bukti tanpa generator")
+    question.add_argument("--planner", action="store_true", help="Pakai server perencana untuk memilih tindakan")
+    question.add_argument("--json", action="store_true")
     retrieval.add_argument("query")
     retrieval.add_argument("--top-k", type=int, default=10)
     retrieval.add_argument("--budget", type=int, default=2048)
@@ -97,7 +129,7 @@ def main():
     graph.add_argument("--kind", help="Jenis simpul tetangga, misalnya motive")
     graph.add_argument("--rarity", type=int, help="Jumlah bintang")
     graph.add_argument("--target", help="Penerima efek, misalnya team atau self")
-    for command in (extractor, builder, search, graph, retrieval):
+    for command in (builder, search, graph, retrieval, question):
         command.add_argument("--snapshot", required=True, help="Versi data (YYYY-MM-DD)")
     for command in (search, graph):
         command.add_argument("--full", action="store_true", help="Tampilkan teks bukti")
@@ -106,20 +138,21 @@ def main():
     from requests import RequestException
 
     try:
+        if args.command == "ask":
+            return ask(args)
         if args.command == "retrieve":
             return retrieve(args)
-        if args.command == "fetch":
+        if args.command == "consolidate":
+            from app.ingest import consolidate
+            counts = consolidate(read_snapshot(args.base), args.snapshot)
+        elif args.command == "fetch":
             counts = fetch(args.snapshot, args.offline)
         elif args.command == "verify":
             counts = {key: len(rows) for key, rows in read_snapshot(args.snapshot).items()}
-        elif args.command == "extract":
-            from app.effects import extract
-
-            counts = extract(args.snapshot, args.record, args.refresh, args.preview, args.single_pass)
         elif args.command == "build":
             from app.index import build
 
-            counts = build(args.snapshot, args.offline, args.allow_partial)
+            counts = build(args.snapshot, args.offline)
         else:
             return inspect_index(args)
     except (OSError, ValueError, KeyError, RequestException) as error:
