@@ -4,7 +4,7 @@ Ask questions about Silver Palace teams, skills, Psyche upgrades, equipment and 
 
 ## Run in Google Colab
 
-Open [presentation.ipynb](https://colab.research.google.com/github/SebastianAbeSantoso/ShouldIPullHer/blob/UAS/notebooks/presentation.ipynb), select a GPU runtime and run both cells. The Gradio interface opens inside Colab. It loads the shared code from the `UAS` branch.
+Open [presentation.ipynb](https://colab.research.google.com/github/SebastianAbeSantoso/ShouldIPullHer/blob/main/notebooks/presentation.ipynb), select a GPU runtime and run both cells. The Gradio interface opens inside Colab. It loads the shared code from the `main` branch.
 
 **Chat** starts with the [22 December 2026 catalog](data/2026-12-22/). Choose **Prepare models** under **Pipeline** before presenting to download MiniLM, llama.cpp, Gemma and Qwen. The models take turns on the GPU. Each answer includes citations, retrieved passages and planner actions.
 
