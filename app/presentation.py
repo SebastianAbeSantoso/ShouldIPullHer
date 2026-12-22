@@ -12,8 +12,6 @@ from .demo import CSS, EXAMPLES, inspect_turn
 from .pipeline import DATA, SAVED, Pipeline
 
 CSS += """
-#mast {padding: 13px 22px}
-#mast h1 {font-size: 29px}
 .flow {display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:7px}
 .flow span {border:1px solid #7d939980; border-radius:6px; padding:5px 11px; font-size:13px}
 .flow .seen {background:#d7e9e6;color:#174944}
@@ -21,9 +19,7 @@ CSS += """
 .flow .failed {background:#8c3030;color:white}
 .live {padding:12px 16px;border:1px solid #7d939960;border-radius:10px}
 .live small {opacity:.85;letter-spacing:.04em}
-.live details {font-size:12px;margin-top:6px}
-.live summary {cursor:pointer}
-.live ol {max-height:150px;overflow:auto}
+.execution-log {max-height:175px; font-size:13px; line-height:1.65}
 """
 
 STAGES = (
@@ -55,7 +51,7 @@ def diagram(events, elapsed=0, state="Ready"):
     nodes[6:8] = [" &#8644; ".join(nodes[6:8])]
     flow = " &#8594; ".join(nodes)
     detail = "Ask a question or choose a step in Pipeline."
-    log = ""
+    log = "No steps yet."
     if events:
         _, _, message, location = events[-1]
         detail = f"{escape(message)}<br><small>{escape(location)}</small>"
@@ -63,8 +59,8 @@ def diagram(events, elapsed=0, state="Ready"):
             f"<li>{t:.1f}s · {stage} · {escape(msg)} · {escape(loc)}</li>"
             for t, stage, msg, loc in reversed(events[-60:])
         )
-        log = f"<details><summary>Recent execution steps</summary><ol>{items}</ol></details>"
-    return f'<div class="live"><div class="flow">{flow}</div><b>{state} · {elapsed:.0f}s</b> &nbsp; {detail}{log}</div>'
+        log = f'<ol class="execution-log" tabindex="0">{items}</ol>'
+    return f'<div class="live"><div class="flow">{flow}</div><b>{state} · {elapsed:.0f}s</b> &nbsp; {detail}</div>', log
 
 
 def stream(job):
@@ -89,7 +85,7 @@ def stream(job):
             try:
                 event = queue.get(timeout=1)
             except Empty:
-                yield diagram(events, monotonic() - start, "Running"), None
+                yield (diagram(events, monotonic() - start, "Running")[0], gr.skip()), None
                 continue
             if event is None:
                 break
@@ -154,7 +150,7 @@ def presentation(revision, get_key):
 
         for panel, result in stream(answer):
             if result is None:
-                yield (panel,) + (gr.skip(),) * 7
+                yield (*panel, *[gr.skip()] * len(chat_outputs))
             else:
                 chat, turn = result
                 messages = [
@@ -163,23 +159,40 @@ def presentation(revision, get_key):
                     {"role": "assistant", "content": turn["answer"]},
                 ]
                 status = f"{pipe.snapshot} · {turn['tokens']:,} evidence tokens · {len(turn['sources'])} passages"
-                yield panel, "", messages, chat, status, *inspect_turn(turn)
+                ready = bool(turn.get("retrieved_contexts")) and not turn.get("clarification")
+                sample = {k: turn[k] for k in ("question", "answer", "retrieved_contexts")} if ready else None
+                yield (
+                    *panel, "", messages, chat, status, *inspect_turn(turn, chat.index.graph),
+                    sample, gr.update(visible=ready, interactive=True),
+                    "Scoring sends this question, answer and passages to NVIDIA NIM." if ready else "",
+                )
+
+    def score_answer(sample):
+        for panel, values in stream(lambda: pipe.score_chat(sample)):
+            if values is None:
+                yield *panel, gr.skip(), gr.skip()
+                continue
+            result = "  \n".join(
+                f"**{metric.replace('_', ' ').title()}** {value:.4f}"
+                for metric, value in values.items()
+            )
+            yield *panel, gr.update(interactive=False), "### RAGAS for this answer\n" + result
 
     def run(action, mode, number):
         old = pipe.active
         yield (
-            diagram([], state="Running"),
+            *diagram([], state="Running"),
             gr.skip(),
             None,
             gr.Dataframe(visible=False),
-            *([gr.skip()] * 7),
+            *([gr.skip()] * len(chat_outputs)),
         )
         for panel, result in stream(lambda: (execute(pipe, action, mode, number),)):
             reset = old is not pipe.active
             old = pipe.active
-            chat_values = clear() if reset else (gr.skip(),) * 7
+            chat_values = clear() if reset else (gr.skip(),) * len(chat_outputs)
             if not result:
-                yield panel, f"**Active catalog** · {pipe.snapshot}", None, gr.skip(), *chat_values
+                yield *panel, f"**Active catalog** · {pipe.snapshot}", None, gr.skip(), *chat_values
                 continue
             file = result[0]
             table = None
@@ -194,7 +207,7 @@ def presentation(revision, get_key):
                         ["id", "status", "citation_status", "tokens", "source_coverage"]
                     ]
             yield (
-                panel,
+                *panel,
                 label,
                 str(file) if file else None,
                 gr.Dataframe(value=table, visible=table is not None),
@@ -209,14 +222,18 @@ def presentation(revision, get_key):
             f"{pipe.snapshot} · Gemma 4 E4B · Qwen3.5 9B",
             "Citations appear here.",
             "",
-            {},
+            "",
+            None,
+            gr.update(visible=False),
+            "",
         )
 
     with gr.Blocks(title="Should I Pull Her?", analytics_enabled=False) as demo:
-        gr.HTML(
-            '<header id="mast"><small>SILVER PALACE &nbsp; / &nbsp; FIELD GUIDE</small><h1>Should I Pull Her?</h1></header>'
-        )
-        panel = gr.HTML(diagram([]))
+        gr.Markdown("# Should I Pull Her?")
+        initial, steps = diagram([])
+        panel = gr.HTML(initial)
+        with gr.Accordion("Recent execution steps", open=False):
+            log = gr.HTML(steps)
         with gr.Tab("Chat"):
             session = gr.State(None)
             with gr.Row():
@@ -237,12 +254,13 @@ def presentation(revision, get_key):
                     status = gr.Markdown(clear()[3], elem_id="notes")
                     sources = gr.Markdown(clear()[4])
                     with gr.Accordion("Retrieved passages", open=False):
-                        evidence = gr.Textbox(
-                            show_label=False, interactive=False, lines=7, max_lines=14
-                        )
-                    with gr.Accordion("Planner actions and graph paths", open=False):
-                        trace = gr.JSON(show_label=False)
+                        evidence = gr.HTML()
+                    latest = gr.State(None)
+                    score = gr.Button("Score this answer with RAGAS", visible=False)
+                    metrics = gr.Markdown()
                     reset = gr.Button("New conversation")
+            with gr.Accordion("Planner actions and graph paths", open=False):
+                trace = gr.HTML()
         with gr.Tab("Pipeline"):
             label = gr.Markdown(f"**Active catalog** · {SAVED}")
             with gr.Row():
@@ -276,18 +294,19 @@ def presentation(revision, get_key):
             buttons.append(gr.Button("Score graded"))
             gr.Markdown("New scores and downloads appear under Pipeline.")
             gr.Dataframe(value=pd.read_csv(DATA / "ragas.csv").round(4), interactive=False)
-        chat_outputs = [question, history, session, status, sources, evidence, trace]
+        chat_outputs = [question, history, session, status, sources, evidence, trace, latest, score, metrics]
         config = dict(concurrency_id="pipeline", concurrency_limit=1, show_progress="hidden")
         gr.on(
             [question.submit, send.click],
             ask,
             [question, history, session],
-            [panel, *chat_outputs],
+            [panel, log, *chat_outputs],
             **config,
         )
-        reset.click(clear, outputs=chat_outputs, **config)
+        score.click(score_answer, [latest], [panel, log, score, metrics], **config)
+        gr.on([reset.click, history.clear], clear, outputs=chat_outputs, **config)
         for button in buttons:
             button.click(
-                run, [button, mode, number], [panel, label, download, table, *chat_outputs], **config
+                run, [button, mode, number], [panel, log, label, download, table, *chat_outputs], **config
             )
     return demo

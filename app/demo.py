@@ -1,12 +1,29 @@
+from html import escape
+
 import gradio as gr
 import requests
 
+from .trace import trace_view
+
 CSS = """
 .gradio-container { max-width: 1160px !important; margin: auto; }
-#mast { background: linear-gradient(112deg,#142131,#243c4b); padding: 21px 28px;
-        border-bottom: 3px solid #c7a36a; border-radius: 12px; }
-#mast h1 { color: #fff9ec; font: 34px Georgia,serif; margin: 5px 0 0; }
-#mast small { color: #edd09c; font: 600 11px system-ui; letter-spacing: .17em; }
+.passages, .routes, .steps, .execution-log {
+    overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+}
+.passages {max-height: 390px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55}
+.trace-view {font-size:14px; min-width:0; overflow-wrap:anywhere}
+.trace-view small {display:block; opacity:.8; font-size:12px}
+.steps, .path {display:flex; align-items:center; gap:10px; padding:8px 0}
+.steps {max-width:100%; padding-bottom:14px}
+.step, .vertex {border:1px solid #7d939980; border-radius:8px; padding:8px 12px}
+.step {flex:0 0 200px}
+.step .vertex {display:inline-block; padding:3px 6px; max-width:145px; vertical-align:middle}
+.vertex {background:#5caaa018; flex-shrink:0; max-width:220px}
+.routes {max-height:420px}
+.route {width:fit-content; min-width:100%; border-bottom:1px solid #7d939945; padding:6px 0 12px}
+.route small {max-width:70vw}
+.link-label {text-align:center; font-size:12px; white-space:nowrap}
+.link-label b {display:block; font-size:22px; line-height:1}
 #send { background: #244859; color: white; border: 0; }
 #notes { border-left: 3px solid #c7a36a; padding-left: 14px; }
 """
@@ -18,18 +35,13 @@ EXAMPLES = [
 ]
 
 
-def inspect_turn(turn):
+def inspect_turn(turn, graph):
     sources = [
         f"- [{key}]({url})" if url.startswith("https://") else f"- {key}"
         for key, url in turn["citations"].items()
     ]
-    details = {
-        "intent": turn.get("plan", {}).get("intent"),
-        "stop": turn.get("planner_stop", "clarification"),
-        "actions": turn["trace"],
-        "paths": turn.get("evidence_paths", {}),
-    }
-    return "\n".join(sources) or "No sources cited.", turn["context"], details
+    passages = f'<div class="passages" role="region" aria-label="Retrieved passages" tabindex="0">{escape(turn["context"])}</div>'
+    return "\n".join(sources) or "No sources cited.", passages, trace_view(turn, graph)
 
 
 def interface(conversation, snapshot):
@@ -54,13 +66,11 @@ def interface(conversation, snapshot):
             {"role": "assistant", "content": turn["answer"]},
         ]
         status = f"{turn['tokens']:,} evidence tokens · {len(turn['sources'])} passages"
-        return "", messages, chat, status, *inspect_turn(turn)
+        return "", messages, chat, status, *inspect_turn(turn, chat.index.graph)
 
     with gr.Blocks(title="Should I Pull Her?", analytics_enabled=False) as demo:
         session = gr.State(None)
-        gr.HTML(
-            f'<header id="mast"><small>SILVER PALACE &nbsp; / &nbsp; {snapshot}</small><h1>Should I Pull Her?</h1></header>'
-        )
+        gr.Markdown("# Should I Pull Her?")
         with gr.Row():
             with gr.Column(scale=7):
                 history = gr.Chatbot(
@@ -80,10 +90,10 @@ def interface(conversation, snapshot):
                 status = gr.Markdown("Gemma 4 E4B · Qwen3.5 9B", elem_id="notes")
                 sources = gr.Markdown("Cited sources will appear here.")
                 with gr.Accordion("Retrieved passages", open=False):
-                    evidence = gr.Textbox(show_label=False, interactive=False, lines=8, max_lines=14)
-                with gr.Accordion("Planner actions and graph paths", open=False):
-                    trace = gr.JSON(show_label=False)
+                    evidence = gr.HTML()
                 reset = gr.Button("New conversation")
+        with gr.Accordion("Planner actions and graph paths", open=False):
+            trace = gr.HTML()
         outputs = [question, history, session, status, sources, evidence, trace]
         gr.on(
             [question.submit, send.click],
@@ -102,7 +112,7 @@ def interface(conversation, snapshot):
                 "Gemma 4 E4B · Qwen3.5 9B",
                 "Cited sources will appear here.",
                 "",
-                {},
+                "",
             ),
             outputs=outputs,
             concurrency_id="models",

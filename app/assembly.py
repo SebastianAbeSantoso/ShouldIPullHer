@@ -120,8 +120,9 @@ def assemble(r, plan):
                             owner = data.get("character_id")
                             if not owner or "char:" + owner in chars or not r.allowed(donor):
                                 continue
+                            target = element if typ == element else f"{element} (umum) {typ}"
                             add(donor, (11 if data["kind"] == "skill" else 8) + int(typ == element),
-                                f"{skill} DEALS {element} <- BOOSTS_TEAM {donor}")
+                                f"{skill} DEALS {target} <- BOOSTS_TEAM {donor}")
                             if "role:" + owner in graph:
                                 add("role:" + owner, 3)
         gear(motives, chars)

@@ -4,7 +4,7 @@ import re
 import time
 from hashlib import sha256
 from pathlib import Path
-from tempfile import mkdtemp
+from tempfile import TemporaryDirectory, mkdtemp
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import pandas as pd
@@ -241,9 +241,30 @@ class Pipeline:
         samples = report.read(out / "samples.json")
         if not samples:
             raise ValueError("No completed reference answers to score.")
-        emit("RAGAS", f"Preparing RAGAS 0.2.15 for {len(samples)} reference answers")
+        self.score_samples(out, samples, key)
+        return report.archive(out, out.name + "-ragas.zip")
+
+    def score_chat(self, turn):
+        if not turn or turn.get("clarification") or not turn.get("retrieved_contexts"):
+            raise ValueError("Ask a question with retrieved passages first.")
+        key = self.get_key()
+        if not key:
+            raise ValueError("Set NVIDIA_API_KEY in Colab Secrets and grant notebook access.")
+        sample = dict(
+            user_input=turn["question"],
+            response=re.sub(r"\s*\[[^\[\]\n]+\]", "", turn["answer"]).strip(),
+            retrieved_contexts=turn["retrieved_contexts"],
+        )
+        with TemporaryDirectory(dir=self.folder) as folder:
+            out = Path(folder)
+            samples = [dict(id="chat", sample=sample)]
+            report.save(out / "samples.json", samples)
+            return self.score_samples(out, samples, key).loc["chat"]
+
+    def score_samples(self, out, samples, key):
+        emit("RAGAS", f"Preparing RAGAS 0.2.15 for {len(samples)} answer(s)")
         python = report.install(out)
-        emit("RAGAS", "Sending reference answers to Nemotron 3.5 Super 120B")
+        emit("RAGAS", "Scoring with Nemotron 3.5 Super 120B")
         report.score(python, out, JUDGE, key, lambda k, m, v: emit("RAGAS", f"{k} · {m} = {v}"))
         scores = report.read(out / "scores.json")
         rows = []
@@ -271,4 +292,4 @@ class Pipeline:
         df.to_csv(out / "ragas.csv")
         values.agg(["mean", "count"]).T.assign(missing=0).to_csv(out / "ragas-summary.csv")
         emit("RAGAS", " · ".join(f"{m.replace('_', ' ')} {v:.4f}" for m, v in values.mean().items()))
-        return report.archive(out, out.name + "-ragas.zip")
+        return values
