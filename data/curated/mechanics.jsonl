@@ -1,0 +1,34 @@
+{"id":"phase-transition","source":"resonances","rule":"Three distinct Reactor attributes in the team give all members a 42.7% Final DMG bonus."}
+{"id":"tactical-assault","source":"tutorials","rule":"Switching at full Reactor Energy consumes the outgoing character’s energy. The incoming character performs their Tactical Assault and is invulnerable during it."}
+{"id":"stun","source":"tutorials","rule":"Damage builds Stun. A full meter disables the enemy temporarily. Continued attacks on a stunned enemy extend the stun."}
+{"id":"vulnerability","source":"tutorials","rule":"Break Exploit speeds Vulnerability buildup. Vulnerability reduces enemy DEF and accelerates Resonance accumulation."}
+{"id":"motive-identity","source":"progression","rule":"A character may equip one Motive. HP, ATK and the sub-attribute apply across Identities. Its skill requires matching Identity."}
+{"id":"catalyst-capacity","source":"catalysts","rule":"Up to three Catalysts per character cost 1, 2 and 4 Reactor Power respectively. Each Catalyst is unique within a team. The team budget depends on Crisis Level."}
+{"id":"catalyst-trigger","source":"catalysts","rule":"Tactical Assault activates equipped Catalysts. Repeated activation by that character refreshes duration instead of stacking the buff."}
+{"id":"limited-counter","source":"pity","rule":"A standard five-star on a limited character banner does not reset its limited guarantee. Getting the limited character resets it. Progress transfers between limited character banners, separately from Motive banners."}
+{"id":"striker","source":"tutorials","rule":"Strikers specialize in damage output, including Executions."}
+{"id":"breaker","source":"tutorials","rule":"Breakers build Stun quickly and excel at damaging enemies before Stun."}
+{"id":"support","source":"tutorials","rule":"Supports improve team damage through buffs on allies or debuffs on enemies."}
+{"id":"healer","source":"tutorials","rule":"Healers sustain the team with healing or shields. Check the individual kit for the available method."}
+{"id":"skill-style","source":"combat_roles","rule":"Skill Strikers and Skill Breakers specialize in Skill damage. Skill Supports enhance skill performance."}
+{"id":"resonance-style","source":"combat_roles","rule":"Resonance Strikers specialize in Resonance effects. Resonance Breakers combine Resonance with Stun buildup. Resonance Supports enhance Resonance performance."}
+{"id":"basic-charged","source":"combat_system","rule":"Repeated attack presses progress the Basic Attack sequence. Holding attack initiates a Charged Attack."}
+{"id":"switch-chain","source":"tutorials","rule":"A switch can chain actions during a long animation. Exhaustion or other restrictions can prevent the incoming character from switching in."}
+{"id":"reactor-energy","source":"tutorials","rule":"Landing hits builds Reactor Energy for character switching and Tactical Assault."}
+{"id":"ultimate-charge","source":"battle","rule":"Attacking builds the Ultimate gauge. A full gauge enables the Ultimate."}
+{"id":"ultimate-efficiency","source":"stat_guide","rule":"Ultimate Charge Efficiency speeds Ultimate charging."}
+{"id":"execution","source":"tutorials","rule":"Stun enables Execution. Higher Vulnerability increases Execution damage."}
+{"id":"resonance-meter","source":"combat_system","rule":"Characters dealing the same element contribute to the same Resonance buildup on the target."}
+{"id":"atk","source":"stat_guide","rule":"ATK contributes to attack damage. A higher ATK value alone does not establish higher damage over a rotation."}
+{"id":"def-ignore","source":"stat_guide","rule":"DEF Ignore bypasses part of the target’s defense when resolving damage."}
+{"id":"element-bonus","source":"stat_guide","rule":"An elemental DMG bonus applies to damage of its named element."}
+{"id":"move-bonus","source":"stat_guide","rule":"Basic Attack, Skill and Ultimate DMG bonuses each require the matching attack category."}
+{"id":"critical-hit","source":"stat_guide","rule":"CRIT Rate describes the probability of a critical hit. CRIT DMG describes the additional damage on that hit."}
+{"id":"resonance-critical","source":"stat_guide","rule":"Resonance CRIT governs the critical chance of Resonance effects. Resonance CRIT Multiplier controls their critical damage. Track both separately from ordinary CRIT stats."}
+{"id":"red-flash","source":"battle","rule":"Red attacks cannot be parried. A timed dodge consumes Stamina and can lead to a Dodge Counter."}
+{"id":"yellow-flash","source":"battle","rule":"A timed parry against a yellow attack costs Stamina. A successful parry enables a Parry Counter through Basic Attack."}
+{"id":"blue-flash","source":"battle","rule":"Blue signals an interruptible attack. A sufficiently powerful attack can interrupt it."}
+{"id":"epiphany-slot","source":"epiphany_guide","rule":"Equip one Epiphany per character. Its main stats and passive depend on the item. Random Addenda can differ between copies."}
+{"id":"team-capacity","source":"epic_guide","rule":"A team can contain up to four characters. Four is a maximum, not a required count."}
+{"id":"separate-teams","source":"tutorials","rule":"Some Thought Experiment hypotheses have two Black Boxes and call for two separate teams."}
+{"id":"split-room-reuse","source":"split_guide","rule":"A beta guide reports that a character cannot participate on both sides of a split Thought Experiment room. Current restrictions and other modes require confirmation."}

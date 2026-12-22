@@ -1,0 +1,21 @@
+{"name":"Tiger's Eye","group":"CRIT Bonus","effect":"For 20s after Tactical Assault, Skill hits grant 0.72% Charged Attack CRIT DMG each, up to 20 stacks."}
+{"name":"Limestone","group":"CRIT Bonus","effect":"For 20s after Tactical Assault, lose 10% ATK and gain 17.2% Skill DMG. After eight Skill uses the bonus shifts to Ultimate DMG, retaining the ATK penalty."}
+{"name":"Hexogen","group":"CRIT Bonus","effect":"Tactical Assault grants 7.2% CRIT Rate for 20s. Falling below 80% HP replaces this bonus with a 15% DEF penalty."}
+{"name":"Heavy Black Lead","group":"CRIT Bonus","effect":"In the 20s after Tactical Assault, each successful parry adds one stack. First reaching six grants 14.4% team CRIT DMG for 50s."}
+{"name":"Concentrated Nitric Acid","group":"Resonance Effect","effect":"Tactical Assault grants 7.2% Resonance CRIT for 20s. Falling below 80% HP replaces this bonus with a 15% DEF penalty."}
+{"name":"Galena","group":"Resonance Effect","effect":"In the 20s after Tactical Assault, each successful dodge adds one stack. First reaching six grants 14.4% team Resonance CRIT Multiplier for 50s."}
+{"name":"Nightshine Pearl","group":"Resonance Effect","effect":"Tactical Assault starts a 20s cycle. Skill, Basic Attack and Charged Basic Attack each have one charge of 7.2% Resonance CRIT Multiplier for that action. Spending all three restores one of each."}
+{"name":"Wolframite","group":"Bleed","effect":"Tactical Assault applies Bleed for 10s. Each second costs 1% HP and gives one Devotion. Leaving the field grants 0.3% team ATK per Devotion for 50s."}
+{"name":"Green Vitriol","group":"Bleed","effect":"Converts Bleed into Blood Sacrifice. The team loses 2% HP per second and the wearer gains one extra Devotion whenever gaining Devotion."}
+{"name":"Lotus Agate","group":"Bleed","effect":"Tactical Assault grants team Baptism for 50s. Bleed and Blood Sacrifice heal instead of draining HP. Devotion gains one extra stack per application."}
+{"name":"Titanite","group":"Jovian","effect":"With Jupiter, generate one extra Stardust per second. Triggering at twelve Stardust restores one Jupiter afterward."}
+{"name":"Starbrite","group":"Jovian","effect":"After Tactical Assault, for the rest of combat a teammate triggering Comet Impact at twelve Stardust grants 3% team DMG for 50s."}
+{"name":"Golden Topaz","group":"Jovian","effect":"Tactical Assault grants Jupiter for 12s and one Stardust per second. Being attacked or reaching twelve stacks ends Jupiter early. On expiry Comet Impact spends all stacks for 1% Gravitas DMG per stack for 10s."}
+{"name":"Tourmaline","group":"Thundercall","effect":"Tactical Assault activates Thundercall for 20s. Basic hits grant one Conductivity per second at most. Sixteen stacks are spent on Lightning Strike for 12% Fulmen DMG for 10s."}
+{"name":"Refined Tourmaline","group":"Thundercall","effect":"With Thundercall, Lightning Strike needs half as many Conductivity stacks and refreshes Thundercall."}
+{"name":"Aurum Sand","group":"Thundercall","effect":"After Tactical Assault, for the rest of combat any team member triggering Lightning Strike grants 3% team DMG for 50s."}
+{"name":"Galmei","group":"Scorch","effect":"With Scorch, gain Anticipation twice as fast. Flame Burst refreshes Scorch."}
+{"name":"Rhodonite","group":"Scorch","effect":"After Tactical Assault, for the rest of combat any team member triggering Flame Burst grants 3% team DMG for 50s."}
+{"name":"Blaze Salts","group":"Scorch","effect":"Tactical Assault activates Scorch for 20s. Successful parries or dodges add one Anticipation each. First reaching eight spends eight on Flame Burst for 12% Ignis DMG for 10s."}
+{"name":"Asphaltnium","group":"Trauma","effect":"Landing Tactical Assault applies Trauma. The target takes 3% more damage for 20s."}
+{"name":"Fluorescent Uranium","group":"Trauma","effect":"With Trauma, extend its duration to 50s."}
