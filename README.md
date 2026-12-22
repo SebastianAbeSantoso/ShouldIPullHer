@@ -4,12 +4,26 @@ Ask questions about Silver Palace teams, skills, Psyche upgrades, equipment and 
 
 ## Run in Google Colab
 
-Open either notebook in Colab and select a GPU runtime. Cell 2 downloads a pinned revision of the application and the [22 December 2026 catalog](data/2026-12-22/). The first run downloads MiniLM, a prebuilt CUDA version of llama.cpp and two quantized models. The notebook checks the downloads and loads one language model at a time.
+Open [presentation.ipynb](https://colab.research.google.com/github/SebastianAbeSantoso/ShouldIPullHer/blob/UAS/notebooks/presentation.ipynb), select a GPU runtime and run both cells. The Gradio interface opens inside Colab. It loads the shared code from the `UAS` branch.
 
-| Notebook | How to use it |
-| --- | --- |
-| [ShouldIPullHer.ipynb](ShouldIPullHer.ipynb) | Run all cells, then edit and rerun cell 6. Enable `show_evidence` to inspect sources and planner actions. Enter `/reset` for a new conversation. |
-| [evaluate.ipynb](evaluate.ipynb) | Choose `hard` for six cases or `full` for all 21. Run through cell 5 to inspect the planner in `planner.csv`. Continue for answers and save the results ZIP. Rerun an interrupted cell within the same runtime to resume. |
+**Chat** starts with the [22 December 2026 catalog](data/2026-12-22/). Choose **Prepare models** under **Pipeline** before presenting to download MiniLM, llama.cpp, Gemma and Qwen. The models take turns on the GPU. Each answer includes citations, retrieved passages and planner actions.
+
+**Pipeline** lets you collect data, merge reviewed rules, build the graph and FAISS index, evaluate answers and run RAGAS. The diagram highlights the current operation and shows its Python function. **Run all** performs a fresh extraction through scoring. Repeating a run number resumes saved cases for that catalog and mode. Increase it for a new run. **Use saved catalog** switches back to the evaluation snapshot.
+
+**Report results** shows the saved metrics. **Score graded** uses the 16 graded answers and their original evidence. **Score latest** uses the most recent evaluation of the active catalog. Scoring sends reference questions, passages and answers to Nemotron on NVIDIA NIM. Grant access to `NVIDIA_API_KEY` in Colab Secrets before launch to enable it. Chat needs no key.
+
+## Experiment notebooks
+
+The [separate notebooks](notebooks/experiments/) preserve the individual steps used for evaluation. They are independent of the presentation launcher.
+
+| Notebook | Runtime | Purpose |
+| --- | --- | --- |
+| [01_extract.ipynb](notebooks/experiments/01_extract.ipynb) | CPU | Collect the English records and download `extracted.json`. |
+| [02_transform.ipynb](notebooks/experiments/02_transform.ipynb) | CPU | Combine the saved base or uploaded extraction with reviewed data. Download `catalog.json`. |
+| [03_index.ipynb](notebooks/experiments/03_index.ipynb) | CPU | Build FAISS and the graph, inspect a query and export the index. |
+| [04_evaluate.ipynb](notebooks/experiments/04_evaluate.ipynb) | GPU | Run six cases in `hard` mode or 21 in `full` mode. Rerun an interrupted cell to resume. |
+| [05_ragas.ipynb](notebooks/experiments/05_ragas.ipynb) | CPU | Score the 16 manually graded reference answers with NVIDIA NIM. |
+| [06_demo.ipynb](notebooks/experiments/06_demo.ipynb) | GPU | Chat with the saved catalog. Run this notebook on its own. |
 
 Try asking “How does Red Rose's passive help Cinderella's Thermal Contact?” or “Which four-star Motive fits P2 Rex?” For pull advice, include your roster, goal, available pulls and what the banner counter says.
 
@@ -39,28 +53,15 @@ The [question set](evaluation/questions.json) contains 16 reference questions an
 
 The evaluation ZIP includes the planner's decisions in `planner.csv`, evidence changes in `actions.csv`, and answer text and scores in `review.csv`. A valid citation ID means the passage was available to the model. You still need to check whether it supports the claim.
 
-[RAGAS scores](evaluation/ragas.csv) for the 16 saved reference answers averaged 0.9688 for context relevance, 0.9514 for faithfulness and 0.7899 for answer relevancy. The five decision questions were graded manually.
+On the same 16 graded answers (original instructions, seed 17), [RAGAS](evaluation/ragas.csv) averaged 0.9063 for context relevance, 0.9792 for faithfulness and 0.7639 for answer relevancy. The five decision questions use separate manual rubrics.
 
-To reproduce the scoring, open [ragas.ipynb](evaluation/ragas.ipynb) in Colab on CPU, add `NVIDIA_API_KEY` to Colab Secrets and run all cells. The notebook sends the saved questions, answers and passages to Nemotron 3.5 Super 120B through NVIDIA NIM. It skips retrieval and generation.
+The [scoring notebook](notebooks/experiments/05_ragas.ipynb) joins [graded answers](evaluation/results.csv) to [saved passages](evaluation/contexts.json) by question ID. It verifies the inputs before sending them to Nemotron 3.5 Super 120B through NVIDIA NIM. It skips retrieval and generation.
 
-For new runs, `evaluate.ipynb` offers separate optional scoring through OpenAI. Set `score_with_api` to true and grant access to `JUDGE_API_KEY` in Colab Secrets. The default judge is GPT-4.1 and charges may apply.
+For scoring, add `NVIDIA_API_KEY` to Colab Secrets and grant the notebook access. To score a fresh run in notebook 04, set `score_with_api` to true.
 
-## Local use
+## Refresh the catalog
 
-Use Python 3.12. The first build downloads MiniLM and its tokenizer. Subsequent builds can use `--offline`.
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-py -m pip install -r requirements.txt
-py main.py verify --snapshot 2026-12-22
-py main.py build --snapshot 2026-12-22
-py main.py ask --snapshot 2026-12-22 --preview "What does P2 Rex do?"
-```
-
-Preview shows initial evidence without calling a language model. For a conversation, configure the two Chat Completions endpoints in [.env.example](.env.example) using a local `.env` file. The defaults expect Gemma on port 19875 and Qwen on port 19876. Run `py main.py ask --snapshot 2026-12-22`. Use `/exit` to quit.
-
-Use the saved 2026-12-22 snapshot to reproduce the evaluation. The [reviewed tables](data/curated/) now include three additional team rules. To include them, run `py main.py consolidate --base 2026-12-19 --snapshot YYYY-MM-DD` with a fresh date and update the dataset snapshot. After publishing changes, update the pinned revision in cell 2 of both notebooks.
+Notebook 02 defaults to the [saved base](data/2026-12-19/). The [reviewed tables](data/curated/) include three additional team rules that were added after the evaluation. To index new records, enable uploads in notebooks 02 and 03 and use a separate snapshot date. The demo and evaluation continue to use the saved snapshot so the original results remain reproducible.
 
 ## Research behind the implementation
 

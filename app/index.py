@@ -7,11 +7,12 @@ import faiss
 import networkx as nx
 import numpy as np
 
+from .activity import emit
 from .embeddings import DIM, LIMIT, MODEL, REVISION, MiniLM, digest
-from .relations import VERSION
 from .evidence import Evidence, Parent, make_evidence, parents
 from .graph import build_graph
 from .ingest import ROOT, read_snapshot, version_name
+from .relations import VERSION
 
 FILES = ("evidence.jsonl", "row_ids.json", "vectors.faiss", "graph.json", "review.jsonl")
 
@@ -103,11 +104,14 @@ def build(snapshot, offline=False):
     tables = read_snapshot(version)
     extraction = dict(model=VERSION, pending=0,
                       processed=sum(len(tables[k]) for k in ("skills", "psyche", "motives")))
+    emit("Tokenize", "Loading MiniLM and tokenizing records")
     model = MiniLM(offline)
     items = make_evidence(tables, model.tokenizer)
+    emit("Graph", f"Linking {len(items)} passages to entities and damage relations")
     graph, review = build_graph(tables, items)
     extraction["audit"] = len(review)
     vectors = faiss.IndexFlatIP(DIM)
+    emit("Index", f"Embedding {len(items)} passages and adding vectors to FAISS")
     vectors.add(model.encode([item.passage for item in items]))
     row_ids = [item.id for item in items]
     index = Index(vectors, row_ids, {item.id: item for item in items}, graph, extraction)

@@ -1,5 +1,5 @@
 models/
-cache/effects/
+cache/
 indexes/
 .venv/
 .env
@@ -7,3 +7,4 @@ __pycache__/
 refresh/
 results*/
 ~$*
+.ipynb_checkpoints/

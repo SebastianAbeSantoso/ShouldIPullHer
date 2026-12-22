@@ -4,9 +4,10 @@ from time import perf_counter
 
 from requests import RequestException
 
+from .activity import emit
 from .graph import character_ids, neighbors
-from .planner import Decision
 from .objectives import Objectives, coverage
+from .planner import Decision
 
 MIN_ACTIONS = 3
 MAX_ACTIONS = 12
@@ -376,6 +377,7 @@ class Retrieval:
                                              for row in progress],
                          previous=[h["action"] for h in self.history])
             try:
+                emit("Plan", f"Choosing search action {step + 1}")
                 decision = planner.decide(state)
                 if isinstance(decision, Decision):
                     action, actions = decision.action, decision.options
@@ -392,6 +394,7 @@ class Retrieval:
                 reason = "invalid_response"
                 self.history.append(dict(action=None, error=str(exc)))
                 break
+            emit("Retrieve", f"Graph search action {step + 1}: {action}")
             self.history.append(dict(action=action, options=actions, visible=list(state["evidence"]),
                                      search_targets=targets, evidence_notes=notes,
                                      objectives=progress, objective_coverage=coverage(progress),

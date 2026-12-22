@@ -1,4 +1,5 @@
 import json
+import re
 import time
 from datetime import date
 from hashlib import sha256
@@ -11,16 +12,18 @@ from lxml import html
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from .sources import characters, motives, psyche, skills
+from .activity import emit
+from .schema import Character, Document, Motive, Psyche, Skill
+from .sources import catalog, characters, motives, psyche, skills
 from .sources.common import check_count
-from .sources import catalog
-from .schema import Document, Character, Motive, Psyche, Skill
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {"characters": Character, "skills": Skill, "psyche": Psyche, "motives": Motive}
 
 
 def version_name(snapshot):
+    if snapshot and re.fullmatch(r"refresh-[0-9a-f]{16}", snapshot):
+        return snapshot
     version = snapshot or date.today().isoformat()
     if date.fromisoformat(version).isoformat() != version:
         raise ValueError("Gunakan YYYY-MM-DD")
@@ -99,6 +102,7 @@ def collect(cache, offline=False):
         session.mount("https://", HTTPAdapter(max_retries=retry))
 
         def load(name, url):
+            emit("Extract", f"Reading {name}.html")
             path = cache / f"{name}.html"
             if not path.exists():
                 if offline:
@@ -148,14 +152,25 @@ def publish(tables, destination):
             folder.rename(destination)
 
 
-def consolidate(tables, version):
+def transform(tables):
     base = {key: tables[key] for key in MODELS}
+    emit("Transform", "Joining reviewed rules, equipment, roles and progression")
     tables = {**base, "documents": catalog.read(ROOT / "data" / "curated", base)}
-    publish(tables, ROOT / "data" / version_name(version))
-    return {name: len(records) for name, records in tables.items()}
+    emit("Transform", "Checking IDs, class compatibility, skills and Psyche ranks")
+    validate(tables)
+    return tables
 
 
-def fetch(snapshot=None, offline=False):
-    version = version_name(snapshot)
-    tables = collect(ROOT / "refresh" / version, offline)
-    return consolidate(tables, version)
+def export_tables(tables, path):
+    data = {name: [row.model_dump(mode="json") for row in rows] for name, rows in tables.items()}
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def import_tables(path, *, transformed=False):
+    models = {**MODELS, "documents": Document} if transformed else MODELS
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if set(data) != set(models):
+        raise ValueError("Unexpected catalog set")
+    tables = {name: [model.model_validate(row) for row in data[name]] for name, model in models.items()}
+    validate(tables)
+    return tables

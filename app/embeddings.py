@@ -29,7 +29,7 @@ def asset(name, offline):
             raise ValueError(f"Checksum model tidak cocok: {path}")
         return path
     if offline:
-        raise FileNotFoundError(f"Model belum tersedia: {path}. Jalankan build tanpa --offline.")
+        raise FileNotFoundError(f"Model belum tersedia: {path}. Jalankan sel pembuatan indeks.")
     path.parent.mkdir(exist_ok=True)
     url = f"https://huggingface.co/{MODEL}/resolve/{REVISION}/{name}"
     with TemporaryDirectory(dir=path.parent) as folder:
