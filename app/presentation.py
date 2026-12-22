@@ -6,10 +6,13 @@ from zipfile import ZipFile
 
 import gradio as gr
 import pandas as pd
+import requests
 
 from .activity import emit, listener
 from .demo import CSS, EXAMPLES, inspect_turn
-from .pipeline import DATA, SAVED, Pipeline
+from .llm import nim_models
+from .pipeline import JUDGE, LOCAL_MODELS, SAVED, ModelChoiceError, Pipeline
+from .saved_results import saved_results
 
 CSS += """
 .flow {display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:7px}
@@ -19,6 +22,15 @@ CSS += """
 .flow .failed {background:#8c3030;color:white}
 .live {padding:12px 16px;border:1px solid #7d939960;border-radius:10px}
 .live small {opacity:.85;letter-spacing:.04em}
+.results-grid {overflow:auto; font-size:14px; font-variant-numeric:tabular-nums}
+.results-grid table {width:100%; min-width:760px; border-collapse:collapse}
+.results-grid :is(th,td) {padding:10px; text-align:center; border-bottom:1px solid #81949b55}
+.results-grid :is(th,td):nth-child(2) {text-align:left; width:49%}
+.results-grid th {background:#78989d20}
+.results-grid summary {cursor:pointer; font-weight:500}
+.results-grid details[open] summary {font-weight:700}
+.results-grid p {white-space:pre-wrap; overflow-wrap:anywhere; margin:12px 0}
+.results-grid tr:has(details[open]) td {vertical-align:top; background:#78989d0d}
 .execution-log {max-height:175px; font-size:13px; line-height:1.65}
 """
 
@@ -133,39 +145,84 @@ def execute(pipe, action, mode, number):
 def presentation(revision, get_key):
     pipe = Pipeline(revision, get_key)
 
-    def ask(q, history, session):
+    def load_nim():
+        key = get_key()
+        if not key:
+            return gr.skip(), gr.skip(), "Enable NVIDIA_API_KEY in Colab Secrets and relaunch."
+        try:
+            models = nim_models(key)
+        except (requests.RequestException, KeyError, ValueError, TypeError):
+            return gr.skip(), gr.skip(), "Could not list NIM models. Enter a chat model ID manually."
+        choices = [*LOCAL_MODELS, *models]
+        return gr.update(choices=choices), gr.update(choices=choices), (
+            f"Found {len(models)} NIM entries. Choose a chat model. Some entries may not support planning."
+        )
+
+    def ask(q, history, session, planner, generator):
         q = q.strip()
         if not q:
             raise gr.Error("Enter a question.")
 
         def answer():
-            chat = session if session and session.index is pipe.active else pipe.conversation()
-            earlier = chat.topic, chat.levels, chat.pending
+            chat = session if session and session.index is pipe.active else None
+            choices = (planner, generator)
             try:
-                turn = chat.ask(q)
-            except Exception:
-                chat.topic, chat.levels, chat.pending = earlier
-                raise
-            return chat, turn
+                if chat is None or chat.choices != choices:
+                    fresh = pipe.conversation(*choices)
+                    fresh.choices = choices
+                    if chat:
+                        fresh.topic, fresh.levels, fresh.pending = chat.topic, chat.levels, chat.pending
+                    chat = fresh
+                earlier = chat.topic, chat.levels, chat.pending
+                try:
+                    turn = chat.ask(q)
+                except Exception:
+                    chat.topic, chat.levels, chat.pending = earlier
+                    raise
+                return chat, turn, ""
+            except ModelChoiceError as exc:
+                message = str(exc)
+            except requests.RequestException as exc:
+                code = exc.response.status_code if exc.response is not None else None
+                message = "I couldn't reach the selected service. Try again or switch models."
+                if code:
+                    message = f"The model request failed (HTTP {code}). Check model access or switch models."
+            except ValueError:
+                message = "I couldn't verify an answer from the available evidence. Try a more specific question or another model."
+            except Exception as exc:
+                emit("Models", f"Chat unavailable ({type(exc).__name__})")
+                message = "I couldn't complete this request. Check the catalog and models, then try again."
+            emit("Check", message)
+            return chat, None, message
 
         for panel, result in stream(answer):
             if result is None:
                 yield (*panel, *[gr.skip()] * len(chat_outputs))
-            else:
-                chat, turn = result
-                messages = [
-                    *(history if chat is session else []),
-                    {"role": "user", "content": q},
-                    {"role": "assistant", "content": turn["answer"]},
-                ]
-                status = f"{pipe.snapshot} · {turn['tokens']:,} evidence tokens · {len(turn['sources'])} passages"
-                ready = bool(turn.get("retrieved_contexts")) and not turn.get("clarification")
-                sample = {k: turn[k] for k in ("question", "answer", "retrieved_contexts")} if ready else None
-                yield (
-                    *panel, "", messages, chat, status, *inspect_turn(turn, chat.index.graph),
-                    sample, gr.update(visible=ready, interactive=True),
-                    "Scoring sends this question, answer and passages to NVIDIA NIM." if ready else "",
-                )
+                continue
+            chat, turn, message = result
+            messages = [
+                *history,
+                {"role": "user", "content": q},
+                {"role": "assistant", "content": turn["answer"] if turn else message},
+            ]
+            if turn is None:
+                yield (*panel, "", messages, chat, "No verified answer.", "", "", "", None,
+                       gr.update(visible=False), "")
+                continue
+            status = (
+                f"{pipe.snapshot} / {turn['tokens']:,} evidence tokens / {len(turn['sources'])} passages  "
+                f"\nPlanner: {planner}  \nGenerator: {generator}"
+            )
+            if turn.get("fallback"):
+                status += "  \nCitation check failed. Unverified answer withheld."
+            ready = (turn.get("retrieved_contexts") and not turn.get("fallback")
+                     and not turn.get("clarification") and turn.get("citation_status") != "uncited_question")
+            sample = {k: turn[k] for k in ("question", "answer", "retrieved_contexts")} if ready else None
+            yield (
+                *panel, "", messages, chat, status, *inspect_turn(turn, chat.index.graph),
+                sample, gr.update(visible=bool(ready), interactive=True),
+                "Scoring sends this question, answer and passages to NVIDIA NIM." if ready else "",
+            )
 
     def score_answer(sample):
         for panel, values in stream(lambda: pipe.score_chat(sample)):
@@ -219,7 +276,7 @@ def presentation(revision, get_key):
             "",
             [],
             None,
-            f"{pipe.snapshot} · Gemma 4 E4B · Qwen3.5 9B",
+            f"Active catalog: {pipe.snapshot}",
             "Citations appear here.",
             "",
             "",
@@ -236,6 +293,22 @@ def presentation(revision, get_key):
             log = gr.HTML(steps)
         with gr.Tab("Chat"):
             session = gr.State(None)
+            with gr.Accordion("Chat models", open=False):
+                gr.Markdown(
+                    "Choose independently for the next message. Enter a NIM model ID as provider/model "
+                    "or load the catalog. NIM receives the question and relevant context using your "
+                    "Colab NVIDIA_API_KEY. Anyone with the share link can use this quota."
+                )
+                choices = [*LOCAL_MODELS, JUDGE]
+                with gr.Row():
+                    planner = gr.Dropdown(choices, value=LOCAL_MODELS[0], label="Planner", allow_custom_value=True)
+                    generator = gr.Dropdown(choices, value=LOCAL_MODELS[1], label="Generator", allow_custom_value=True)
+                with gr.Row():
+                    catalog = gr.Button("Load NIM models")
+                    defaults = gr.Button("Restore local defaults")
+                availability = gr.Markdown()
+                gr.Markdown("Prepare models and Pipeline evaluation still use local Gemma and Qwen.")
+
             with gr.Row():
                 with gr.Column(scale=7):
                     history = gr.Chatbot(
@@ -288,21 +361,47 @@ def presentation(revision, get_key):
             download = gr.File(label="Latest output", interactive=False)
             table = gr.Dataframe(interactive=False, visible=False)
         with gr.Tab("Report results"):
-            gr.Markdown(
-                "### Saved Qwen results · 22 December 2026\n15 of 16 reference answers passed manual review. The five decision questions were graded separately. Score graded sends these same 16 reference answers to NVIDIA NIM."
-            )
+            facts, decisions = saved_results()
+            gr.Markdown("""
+### Saved evaluation / 22 December 2026
+Qwen3.5-9B Q8_0 used the original prompt with thinking off. Expand a question to see the answer and manual review.
+
+### 16 factual questions
+**15 of 16 passed manual review.** RAGAS 0.2.15 scored the same answers from seed 17 using Nemotron 3.5 Super 120B through NVIDIA NIM. Numeric citations were removed before scoring.
+
+* **Context relevance** measures how well the passages address the question. For F04, P04, T01, T03 and T04, the judge saw only the first 7,000 characters for this metric.
+* **Faithfulness** measures the share of answer claims supported by the full passages. It can miss omitted conditions.
+* **Answer relevancy** measures how closely three questions generated from the answer match the original question using MiniLM embeddings.
+""")
+            gr.HTML(facts)
+            gr.Markdown("""
+**T04 failed with high faithfulness.** The judge found support for 11 of 12 claims. Qwen left out two P5 requirements and described Crimson Bloom as Ignis-specific.
+
+**M03 passed with faithfulness of 0.7500.** The judge accepted three claims. The source says extra stacks refresh the duration. It does not explicitly say the damage percentage stays fixed.
+
+**P03 passed with answer relevancy of 0.4120.** Qwen named both skills and the refund interval. The three reconstructed questions omitted the interval.
+""")
             buttons.append(gr.Button("Score graded"))
-            gr.Markdown("New scores and downloads appear under Pipeline.")
-            gr.Dataframe(value=pd.read_csv(DATA / "ragas.csv").round(4), interactive=False)
+            gr.Markdown("Score graded sends the 16 saved factual answers and passages to NVIDIA NIM. New results appear under Pipeline.")
+            gr.Markdown("""
+### 5 decision questions
+**1 of 15 answers passed the manual rubric.** Each question used the same evidence across three seeds. These are repeated attempts at five questions.
+
+Several recommendations can be valid. The three RAGAS metrics do not directly check ownership, rank requirements or stated assumptions, so these answers were graded manually. Expand a question to compare all three attempts.
+""")
+            gr.HTML(decisions)
+            gr.Markdown("All 15 attempts used valid citation IDs. Only H01 at seed 17 passed. A valid ID confirms that the passage exists. The reviewer checks whether it supports the recommendation.")
         chat_outputs = [question, history, session, status, sources, evidence, trace, latest, score, metrics]
         config = dict(concurrency_id="pipeline", concurrency_limit=1, show_progress="hidden")
         gr.on(
             [question.submit, send.click],
             ask,
-            [question, history, session],
+            [question, history, session, planner, generator],
             [panel, log, *chat_outputs],
             **config,
         )
+        catalog.click(load_nim, outputs=[planner, generator, availability], show_progress="minimal")
+        defaults.click(lambda: LOCAL_MODELS, outputs=[planner, generator], queue=False)
         score.click(score_answer, [latest], [panel, log, score, metrics], **config)
         gr.on([reset.click, history.clear], clear, outputs=chat_outputs, **config)
         for button in buttons:

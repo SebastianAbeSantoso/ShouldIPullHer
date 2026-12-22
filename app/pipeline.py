@@ -14,11 +14,17 @@ from evaluation import report
 from . import index, ingest, runtime
 from .activity import case, emit
 from .answer import Conversation
+from .llm import ChatClient, NIM, nim_model_id
 from .planner import Planner
 
 SAVED = "2026-12-22"
+LOCAL_MODELS = ("Local Gemma 4 E4B", "Local Qwen3.5-9B")
 JUDGE = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 DATA = report.ROOT / "evaluation"
+
+
+class ModelChoiceError(ValueError):
+    pass
 
 
 def graded_samples():
@@ -111,16 +117,25 @@ class Pipeline:
             self.weights = runtime.prepare_models()
         return self.weights
 
-    def conversation(self):
-        planner, generator = self.prepare()
-        return Conversation(
-            self.active,
-            self.encoder,
-            self.snapshot,
-            2048,
-            Planner(runtime.LocalClient(planner, 19875)),
-            runtime.LocalClient(generator, 19876),
-        )
+    def conversation(self, planner=LOCAL_MODELS[0], generator=LOCAL_MODELS[1]):
+        choices = (planner, generator)
+        remote = set(choices).difference(LOCAL_MODELS)
+        if any(not name or not nim_model_id(name) for name in remote):
+            raise ModelChoiceError("Choose a local model or enter a NIM model ID in provider/model format.")
+        key = self.get_key() if remote else ""
+        if remote and not key:
+            raise ModelChoiceError("Enable NVIDIA_API_KEY in Colab Secrets and relaunch, or choose local models.")
+        if self.active is None:
+            self.build(saved=True)
+        clients = {}
+        for name in dict.fromkeys(choices):
+            if name in remote:
+                clients[name] = ChatClient(NIM, name, key)
+            else:
+                i = LOCAL_MODELS.index(name)
+                clients[name] = runtime.LocalClient(self.prepare()[i], 19875 + i)
+        return Conversation(self.active, self.encoder, self.snapshot, 2048,
+                            Planner(clients[planner]), clients[generator])
 
     def evaluate(self, mode, number):
         dataset = report.read(DATA / "questions.json")

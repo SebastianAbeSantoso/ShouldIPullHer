@@ -1,4 +1,6 @@
-from dataclasses import dataclass
+import json
+import re
+from dataclasses import dataclass, field
 from time import sleep
 
 import requests
@@ -6,6 +8,21 @@ import requests
 from .activity import emit
 
 LOCAL = "http://127.0.0.1:19875/v1"
+LOCAL_QWEN = "http://127.0.0.1:19876/v1"
+NIM = "https://integrate.api.nvidia.com/v1"
+
+
+def nim_model_id(name):
+    return bool(re.fullmatch(r"[\w.-]+/[\w.-]+", name, re.ASCII))
+
+
+def nim_models(key):
+    response = requests.get(
+        NIM + "/models", headers={"Authorization": f"Bearer {key}"},
+        timeout=(5, 15), allow_redirects=False,
+    )
+    response.raise_for_status()
+    return sorted({m["id"] for m in response.json()["data"] if nim_model_id(m["id"])})
 
 
 class ContextOverflow(ValueError):
@@ -33,10 +50,11 @@ def check_context(response):
 class ChatClient:
     url: str
     model: str
+    api_key: str = field(default="", repr=False)
 
     @classmethod
     def for_generator(cls):
-        return cls("http://127.0.0.1:19876/v1", "Qwen3.5-9B-Q8_0")
+        return cls(LOCAL_QWEN, "Qwen3.5-9B-Q8_0")
 
     @classmethod
     def for_planner(cls):
@@ -57,13 +75,17 @@ class ChatClient:
                 "type": "json_schema",
                 "json_schema": {"name": schema_name, "schema": schema},
             }
-        stage = "Plan" if self.url == LOCAL else "Answer"
+        headers = {}
+        if self.url == NIM:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        stage = "Plan" if schema else "Answer"
         emit(stage, f"{self.model} is processing the {schema_name} request")
         for attempt in range(3):
             try:
                 response = requests.post(
                     self.url + "/chat/completions",
                     json=payload,
+                    headers=headers,
                     timeout=(10, 240),
                     allow_redirects=False,
                 )
@@ -72,12 +94,21 @@ class ChatClient:
                     raise
             else:
                 if response.status_code not in (429, 500, 502, 503, 504) or attempt == 2:
-                    if schema_name == "planner":
+                    if schema:
                         check_context(response)
+                    if self.url == NIM and schema and response.status_code in (400, 422) and attempt < 2:
+                        if payload.get("response_format", {}).get("type") == "json_schema":
+                            payload["response_format"] = {"type": "json_object"}
+                            payload["messages"][-1]["content"] += (
+                                "\nReturn only JSON matching this schema: " + json.dumps(schema)
+                            )
+                        else:
+                            payload.pop("response_format", None)
+                        continue
                     if (
                         schema_name == "planner"
                         and response.status_code in (400, 422)
-                        and self.url == LOCAL
+                        and self.url in (LOCAL, LOCAL_QWEN)
                     ):
                         return self.native_action(prompt, system, schema)
                     response.raise_for_status()
@@ -91,7 +122,7 @@ class ChatClient:
                 or not answer.strip()
                 or choice.get("finish_reason") == "length"
             ):
-                if schema_name == "planner" and self.url == LOCAL:
+                if schema_name == "planner" and self.url in (LOCAL, LOCAL_QWEN):
                     return self.native_action(prompt, system, schema)
                 raise ValueError("Keluaran model kosong atau terpotong")
             return answer
@@ -99,8 +130,6 @@ class ChatClient:
             raise ValueError("Respons Chat Completions tidak sesuai") from exc
 
     def native_action(self, prompt, system, schema):
-        import json
-
         choices = schema["properties"]["action"]["enum"]
         grammar = "root ::= " + " | ".join(json.dumps(json.dumps({"action": n})) for n in choices)
         r = requests.post(

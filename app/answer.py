@@ -97,7 +97,7 @@ class Conversation:
         retrieval = Retrieval(self.index, self.model, standalone, budget=self.budget, levels=levels)
         planner = self.planner or (Replay([]) if preview else Planner())
         if isinstance(planner, Planner):
-            emit("Plan", "Gemma is identifying the request and player state")
+            emit("Plan", "Identifying the request and player state")
         plan = classify(planner.client, graph, standalone) if isinstance(planner, Planner) else None
         if plan:
             emit("Retrieve", f"Matching graph evidence for {plan.intent}")
@@ -200,10 +200,15 @@ class Conversation:
             emit("Check", "Checking citation IDs against the selected passages")
             refs = citations(answer, sources)
         except ValueError as exc:
-            if not evaluate:
-                raise
             refs = {k: sources[k] for k in re.findall(r"\[([^\[\]\n]+)\]", answer) if k in sources}
             info.update(citation_status="invalid" if "[" in answer else "missing", citation_error=str(exc))
+            if not evaluate:
+                refs = {}
+                answer = ("Saya belum bisa memverifikasi jawaban dari sumber yang ditemukan."
+                          if language.startswith("Jawab") else
+                          "I couldn't verify an answer from the retrieved passages. You can review them under Retrieved passages.")
+                info["fallback"] = True
+                emit("Check", "The answer had missing or invalid citations. Showing a fallback.")
         else:
             info["citation_status"] = "valid" if refs else "uncited_question"
         info.update(answer=answer, citations=refs, model=self.client.model)
