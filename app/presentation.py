@@ -8,6 +8,9 @@ import gradio as gr
 import pandas as pd
 import requests
 
+from evaluation import report
+
+from . import runtime
 from .activity import emit, listener
 from .demo import CSS, EXAMPLES, inspect_turn
 from .llm import nim_models
@@ -113,10 +116,13 @@ def stream(job):
             yield diagram(events, monotonic() - start, "Done"), task.result()
 
 
-def execute(pipe, action, mode, number):
-    if mode not in ("hard", "full") or not number or int(number) < 1:
+def execute(pipe, action, mode, number, judge=JUDGE):
+    if mode not in ("fact", "decision", "full") or not number or int(number) < 1:
         raise ValueError("Select a mode and a positive run number.")
-    if action in ("Run all", "Score latest", "Score graded"):
+    if action == "Score latest" and pipe.latest and not report.read(pipe.latest / "samples.json"):
+        emit("Check", "No factual answers to score. Use the manual rubric in review.csv.")
+        return report.archive(pipe.latest, pipe.latest.name + ".zip", False)
+    if action in ("Score latest", "Score graded") or (action == "Run all" and mode != "decision"):
         key = pipe.get_key()
         if not key:
             raise ValueError("Set NVIDIA_API_KEY in Colab Secrets and grant notebook access.")
@@ -124,16 +130,12 @@ def execute(pipe, action, mode, number):
         pipe.extract()
         pipe.transform()
         pipe.build()
-        pipe.evaluate(mode, number)
-        return pipe.score(False, key)
+        archive = pipe.evaluate(mode, number)
+        return archive if mode == "decision" else pipe.score(False, key, judge)
     if action == "Score latest" or action == "Score graded":
-        return pipe.score(action == "Score graded", key)
+        return pipe.score(action == "Score graded", key, judge)
     if action == "Evaluate":
         return pipe.evaluate(mode, number)
-    if action == "Prepare models":
-        pipe.prepare()
-        emit("Models", "Weights verified. The models load in turn when needed.")
-        return None
     return {
         "Extract": pipe.extract,
         "Transform": pipe.transform,
@@ -145,17 +147,23 @@ def execute(pipe, action, mode, number):
 def presentation(revision, get_key):
     pipe = Pipeline(revision, get_key)
 
+    def retry_models():
+        runtime.start_preparation(retry=True)
+        return runtime.preparation_status()
+
     def load_nim():
         key = get_key()
         if not key:
-            return gr.skip(), gr.skip(), "Enable NVIDIA_API_KEY in Colab Secrets and relaunch."
+            return gr.skip(), gr.skip(), gr.skip(), "Enable NVIDIA_API_KEY in Colab Secrets and relaunch."
         try:
             models = nim_models(key)
         except (requests.RequestException, KeyError, ValueError, TypeError):
-            return gr.skip(), gr.skip(), "Could not list NIM models. Enter a chat model ID manually."
+            return gr.skip(), gr.skip(), gr.skip(), "Could not list NIM models. Enter a chat model ID manually."
+        count = len(models)
+        models = sorted(set(models) | {JUDGE})
         choices = [*LOCAL_MODELS, *models]
-        return gr.update(choices=choices), gr.update(choices=choices), (
-            f"Found {len(models)} NIM entries. Choose a chat model. Some entries may not support planning."
+        return gr.update(choices=choices), gr.update(choices=choices), gr.update(choices=models), (
+            f"Found {count} NIM entries. Choose chat models. Planning and judging require structured output."
         )
 
     def ask(q, history, session, planner, generator):
@@ -224,8 +232,8 @@ def presentation(revision, get_key):
                 "Scoring sends this question, answer and passages to NVIDIA NIM." if ready else "",
             )
 
-    def score_answer(sample):
-        for panel, values in stream(lambda: pipe.score_chat(sample)):
+    def score_answer(sample, judge):
+        for panel, values in stream(lambda: pipe.score_chat(sample, judge)):
             if values is None:
                 yield *panel, gr.skip(), gr.skip()
                 continue
@@ -233,9 +241,9 @@ def presentation(revision, get_key):
                 f"**{metric.replace('_', ' ').title()}** {value:.4f}"
                 for metric, value in values.items()
             )
-            yield *panel, gr.update(interactive=False), "### RAGAS for this answer\n" + result
+            yield *panel, gr.update(interactive=True), f"### RAGAS for this answer / {judge}\n" + result
 
-    def run(action, mode, number):
+    def run(action, mode, number, judge):
         old = pipe.active
         yield (
             *diagram([], state="Running"),
@@ -244,7 +252,7 @@ def presentation(revision, get_key):
             gr.Dataframe(visible=False),
             *([gr.skip()] * len(chat_outputs)),
         )
-        for panel, result in stream(lambda: (execute(pipe, action, mode, number),)):
+        for panel, result in stream(lambda: (execute(pipe, action, mode, number, judge),)):
             reset = old is not pipe.active
             old = pipe.active
             chat_values = clear() if reset else (gr.skip(),) * len(chat_outputs)
@@ -256,13 +264,17 @@ def presentation(revision, get_key):
             label = f"**Active catalog** · {pipe.snapshot}"
             if file:
                 label += f" · {file.name}"
-                if action.startswith("Score") or action == "Run all":
-                    with ZipFile(file) as z:
+                with ZipFile(file) as z:
+                    if "ragas.csv" in z.namelist():
+                        label += f" / Judge: {judge}"
                         table = pd.read_csv(z.open("ragas.csv")).round(4)
-                elif action == "Evaluate":
-                    table = pd.read_csv(pipe.latest / "review.csv")[
-                        ["id", "status", "citation_status", "tokens", "source_coverage"]
-                    ]
+                    elif "review.csv" in z.namelist():
+                        review = pd.read_csv(z.open("review.csv"))
+                        columns = ["id", "status", "citation_status", "tokens", "source_coverage"]
+                        if (review.group == "manual").all():
+                            columns = ["id", "status", "question", "answer", "reference", "citation_status"]
+                            label += " / Manual review only"
+                        table = review[columns]
             yield (
                 *panel,
                 label,
@@ -291,24 +303,28 @@ def presentation(revision, get_key):
         panel = gr.HTML(initial)
         with gr.Accordion("Recent execution steps", open=False):
             log = gr.HTML(steps)
+        model_status = gr.Markdown(runtime.preparation_status())
+        timer = gr.Timer(3)
+        timer.tick(runtime.preparation_status, outputs=model_status, queue=False, show_progress="hidden")
+        with gr.Accordion("Chat models and RAGAS judge", open=False):
+            gr.Markdown(
+                "Choose independently for the next message. Enter a NIM model ID as provider/model "
+                "or load the catalog. NIM receives the question and relevant context using your "
+                "Colab NVIDIA_API_KEY. Anyone with the share link can use this quota."
+            )
+            choices = [*LOCAL_MODELS, JUDGE]
+            with gr.Row():
+                planner = gr.Dropdown(choices, value=LOCAL_MODELS[0], label="Planner", allow_custom_value=True)
+                generator = gr.Dropdown(choices, value=LOCAL_MODELS[1], label="Generator", allow_custom_value=True)
+                judge = gr.Dropdown([JUDGE], value=JUDGE, label="RAGAS judge (NIM)", allow_custom_value=True)
+            with gr.Row():
+                catalog = gr.Button("Load NIM models")
+                defaults = gr.Button("Restore defaults")
+            availability = gr.Markdown()
+            gr.Markdown("Pipeline uses local Gemma and Qwen. The selected NIM judge applies to new scores only.")
+
         with gr.Tab("Chat"):
             session = gr.State(None)
-            with gr.Accordion("Chat models", open=False):
-                gr.Markdown(
-                    "Choose independently for the next message. Enter a NIM model ID as provider/model "
-                    "or load the catalog. NIM receives the question and relevant context using your "
-                    "Colab NVIDIA_API_KEY. Anyone with the share link can use this quota."
-                )
-                choices = [*LOCAL_MODELS, JUDGE]
-                with gr.Row():
-                    planner = gr.Dropdown(choices, value=LOCAL_MODELS[0], label="Planner", allow_custom_value=True)
-                    generator = gr.Dropdown(choices, value=LOCAL_MODELS[1], label="Generator", allow_custom_value=True)
-                with gr.Row():
-                    catalog = gr.Button("Load NIM models")
-                    defaults = gr.Button("Restore local defaults")
-                availability = gr.Markdown()
-                gr.Markdown("Prepare models and Pipeline evaluation still use local Gemma and Qwen.")
-
             with gr.Row():
                 with gr.Column(scale=7):
                     history = gr.Chatbot(
@@ -343,20 +359,24 @@ def presentation(revision, get_key):
                         buttons = [
                             gr.Button(a, min_width=100) for a in ["Extract", "Transform", "Build index"]
                         ]
-                    buttons.extend([gr.Button("Use saved catalog"), gr.Button("Prepare models")])
+                    buttons.append(gr.Button("Use saved catalog"))
+                    prepare = gr.Button("Prepare models")
                     gr.Markdown(
                         "Transform uses the last extraction or the saved base. Building an index switches the chat and evaluation to that catalog."
                     )
                 with gr.Column(scale=4):
                     gr.Markdown("### Evaluation")
                     with gr.Row():
-                        mode = gr.Radio(["full", "hard"], value="full", label="Full (21) or hard (6)")
+                        mode = gr.Radio(
+                            [("Full (21)", "full"), ("Fact (16)", "fact"), ("No correct answer (5)", "decision")],
+                            value="full", label="Question set",
+                        )
                         number = gr.Number(value=1, minimum=1, precision=0, label="Run number")
                     with gr.Row():
                         buttons.extend([gr.Button("Evaluate"), gr.Button("Score latest")])
                     buttons.append(gr.Button("Run all", variant="primary"))
                     gr.Markdown(
-                        "Run all collects fresh data, builds the graph and index, evaluates the selected cases and scores reference answers. Scoring sends questions, answers and passages to NVIDIA NIM."
+                        "Run all collects fresh data, builds the graph and index, evaluates the selected cases and scores reference answers. No correct answer covers five open-ended questions with manual rubrics. Scoring sends factual answers and evidence to NVIDIA NIM."
                     )
             download = gr.File(label="Latest output", interactive=False)
             table = gr.Dataframe(interactive=False, visible=False)
@@ -400,12 +420,13 @@ Several recommendations can be valid. The three RAGAS metrics do not directly ch
             [panel, log, *chat_outputs],
             **config,
         )
-        catalog.click(load_nim, outputs=[planner, generator, availability], show_progress="minimal")
-        defaults.click(lambda: LOCAL_MODELS, outputs=[planner, generator], queue=False)
-        score.click(score_answer, [latest], [panel, log, score, metrics], **config)
+        prepare.click(retry_models, outputs=model_status, queue=False)
+        catalog.click(load_nim, outputs=[planner, generator, judge, availability], show_progress="minimal")
+        defaults.click(lambda: (*LOCAL_MODELS, JUDGE), outputs=[planner, generator, judge], queue=False)
+        score.click(score_answer, [latest, judge], [panel, log, score, metrics], **config)
         gr.on([reset.click, history.clear], clear, outputs=chat_outputs, **config)
         for button in buttons:
             button.click(
-                run, [button, mode, number], [panel, log, label, download, table, *chat_outputs], **config
+                run, [button, mode, number, judge], [panel, log, label, download, table, *chat_outputs], **config
             )
     return demo

@@ -227,6 +227,11 @@ def review(out, rows, judge):
     for name in metrics:
         df[name] = pd.to_numeric(df.get(name, float("nan")), errors="coerce")
     auto = df[df.group != "manual"]
+    if auto.empty:
+        summary = df.groupby(["group", "status"]).size().reset_index(name="count")
+        summary.to_csv(out / "summary.csv", index=False)
+        df.to_csv(out / "review.csv", index=False)
+        return df, summary
 
     summary = []
     for group, block in [("all", auto), *auto.groupby("group")]:

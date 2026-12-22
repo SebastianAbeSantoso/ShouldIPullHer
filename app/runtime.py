@@ -3,19 +3,55 @@ import os
 import subprocess
 import tarfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 
 import requests
 from tqdm.auto import tqdm
 
 from app.llm import ChatClient
 
-from .activity import emit
+from .activity import emit, listener
 
 work = Path("/content/shouldipullher")
 servers = {}
 server = work / "cuda-12.8/llama-b13504/llama-server"
 release = "https://github.com/ggml-org/llama.cpp/releases/download/b13504/"
+_downloads = ThreadPoolExecutor(max_workers=1)
+_lock = Lock()
+_job = None
+_progress = "Waiting to prepare Gemma and Qwen"
+
+
+def preparation_status():
+    job = _job
+    if job is None or not job.done():
+        return _progress
+    if job.exception():
+        return f"Local preparation failed ({type(job.exception()).__name__}). Check the GPU and retry Prepare models."
+    return "Gemma and Qwen verified. Models load on demand."
+
+
+def start_preparation(retry=False):
+    global _job
+
+    def update(stage, message, *location):
+        global _progress
+        _progress = message
+
+    def prepare():
+        token = listener.set(update)
+        try:
+            return prepare_models()
+        finally:
+            listener.reset(token)
+
+    with _lock:
+        if _job is None or (retry and _job.done() and _job.exception()):
+            update("Models", "Preparing Gemma and Qwen")
+            _job = _downloads.submit(prepare)
+        return _job
 
 
 def stop_models():

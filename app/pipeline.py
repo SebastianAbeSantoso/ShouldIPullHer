@@ -1,6 +1,7 @@
 import csv
 import json
 import re
+import shutil
 import time
 from hashlib import sha256
 from pathlib import Path
@@ -25,6 +26,13 @@ DATA = report.ROOT / "evaluation"
 
 class ModelChoiceError(ValueError):
     pass
+
+
+def evaluation_cases(dataset, mode):
+    if mode not in ("full", "fact", "decision"):
+        raise ValueError("Unknown evaluation set.")
+    return [c for c in dataset["cases"] if mode == "full" or
+            (c["group"] == "manual") == (mode == "decision")]
 
 
 def graded_samples():
@@ -110,11 +118,14 @@ class Pipeline:
         return path
 
     def prepare(self):
+        job = runtime.start_preparation()
+        if not job.done():
+            raise ModelChoiceError("Local models are preparing. Choose NIM for both roles or wait for preparation to finish.")
+        if job.exception():
+            raise ModelChoiceError("Local preparation failed. Retry Prepare models or use NIM for both roles.")
         if self.active is None:
             self.build(saved=True)
-        if self.weights is None:
-            emit("Models", "Checking llama.cpp and model weights")
-            self.weights = runtime.prepare_models()
+        self.weights = job.result()
         return self.weights
 
     def conversation(self, planner=LOCAL_MODELS[0], generator=LOCAL_MODELS[1]):
@@ -125,7 +136,9 @@ class Pipeline:
         key = self.get_key() if remote else ""
         if remote and not key:
             raise ModelChoiceError("Enable NVIDIA_API_KEY in Colab Secrets and relaunch, or choose local models.")
-        if self.active is None:
+        if any(name in LOCAL_MODELS for name in choices):
+            self.prepare()
+        elif self.active is None:
             self.build(saved=True)
         clients = {}
         for name in dict.fromkeys(choices):
@@ -133,15 +146,13 @@ class Pipeline:
                 clients[name] = ChatClient(NIM, name, key)
             else:
                 i = LOCAL_MODELS.index(name)
-                clients[name] = runtime.LocalClient(self.prepare()[i], 19875 + i)
+                clients[name] = runtime.LocalClient(self.weights[i], 19875 + i)
         return Conversation(self.active, self.encoder, self.snapshot, 2048,
                             Planner(clients[planner]), clients[generator])
 
     def evaluate(self, mode, number):
         dataset = report.read(DATA / "questions.json")
-        cases = [
-            c for c in dataset["cases"] if mode == "full" or c["group"] == "manual" or c["id"] == "T01"
-        ]
+        cases = evaluation_cases(dataset, mode)
         planner, generator = self.prepare()
         for c in cases:
             for group in c.get("source_groups", []):
@@ -244,7 +255,7 @@ class Pipeline:
         emit("Check", f"{len(answers)} cases · {len(samples)} reference answers ready for scoring")
         return report.archive(out, out.name + ".zip", False)
 
-    def score(self, graded, key):
+    def score(self, graded, key, judge=JUDGE):
         if graded:
             out = self.folder / "graded-d7e40b28085b"
             out.mkdir(exist_ok=True)
@@ -256,10 +267,19 @@ class Pipeline:
         samples = report.read(out / "samples.json")
         if not samples:
             raise ValueError("No completed reference answers to score.")
-        self.score_samples(out, samples, key)
-        return report.archive(out, out.name + "-ragas.zip")
+        if not judge or not nim_model_id(judge):
+            raise ValueError("Choose a NIM judge in provider/model format.")
+        identity = sha256(judge.encode() + (out / "samples.json").read_bytes()).hexdigest()[:12]
+        scored = self.folder / f"{out.name}-ragas-{identity}"
+        scored.mkdir(exist_ok=True)
+        for file in out.iterdir():
+            if file.name in {"samples.json", "run.json", "dataset.json", "plans.json", "answers.json",
+                             "summary.csv", "review.csv", "planner.csv", "actions.csv"}:
+                shutil.copyfile(file, scored / file.name)
+        self.score_samples(scored, samples, key, judge)
+        return report.archive(scored, scored.name + ".zip")
 
-    def score_chat(self, turn):
+    def score_chat(self, turn, judge=JUDGE):
         if not turn or turn.get("clarification") or not turn.get("retrieved_contexts"):
             raise ValueError("Ask a question with retrieved passages first.")
         key = self.get_key()
@@ -274,13 +294,15 @@ class Pipeline:
             out = Path(folder)
             samples = [dict(id="chat", sample=sample)]
             report.save(out / "samples.json", samples)
-            return self.score_samples(out, samples, key).loc["chat"]
+            return self.score_samples(out, samples, key, judge).loc["chat"]
 
-    def score_samples(self, out, samples, key):
+    def score_samples(self, out, samples, key, judge):
+        if not judge or not nim_model_id(judge):
+            raise ValueError("Choose a NIM judge in provider/model format.")
         emit("RAGAS", f"Preparing RAGAS 0.2.15 for {len(samples)} answer(s)")
         python = report.install(out)
-        emit("RAGAS", "Scoring with Nemotron 3.5 Super 120B")
-        report.score(python, out, JUDGE, key, lambda k, m, v: emit("RAGAS", f"{k} · {m} = {v}"))
+        emit("RAGAS", f"Scoring with {judge}")
+        report.score(python, out, judge, key, lambda k, m, v: emit("RAGAS", f"{k} · {m} = {v}"))
         scores = report.read(out / "scores.json")
         rows = []
         for item in samples:
