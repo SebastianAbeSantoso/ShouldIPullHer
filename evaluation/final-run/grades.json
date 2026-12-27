@@ -1,0 +1,2864 @@
+[
+ {
+  "label": "S005",
+  "question": "Z204",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Says no other Radiatio character heals the team; Firtho does.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S012",
+  "question": "Z204",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Firtho and 12 seconds; extra: Captain Kaboom being Radiatio without a heal is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S016",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Defeating an enemy, up to 5 stacks, 20s all correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S021",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Trigger and 5 stacks correct; extra: claim that no other listed Motive has this trigger is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S029",
+  "question": "Z303",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes the Motive's own effect instead of the Cogs of the City second bonus.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S035",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Trigger, 5 stacks and duration correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S038",
+  "question": "Z303",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "500 Break Exploit and 8.4% Break DMG correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S043",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "ignored",
+  "why": "Says nobody can raise Bentham's Glacies DMG; misses Argos.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S048",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2,
+   3
+  ],
+  "cause": "ignored",
+  "why": "Picks Argos but only on the 8% team buff, wrongly called Glacies DMG; no Glacies DMG taken debuff, and Grimm's Fulmen limit is not given.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S049",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "misread",
+  "why": "Picks Grimm.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S050",
+  "question": "Z303",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "500 Break Exploit and 8.4% Break DMG correct; extra: the Motive giving Break DMG by Attunement is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S057",
+  "question": "Z204",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Says Firtho gives no team healing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S060",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Trigger, 5 stacks and duration correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S061",
+  "question": "Z303",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "500 Break Exploit and 8.4% Break DMG correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S070",
+  "question": "Z204",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Firtho and 12 seconds; extra: Captain Kaboom being Radiatio without a heal is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S085",
+  "question": "Z204",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Firtho and 12 seconds; extra: Captain Kaboom being Radiatio without a heal is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S092",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Says nobody helps and that Argos only buffs Radiatio or Fulmen.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S099",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "comparing",
+  "why": "Picks Grimm and misses Argos's Glacies debuff.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S104",
+  "question": "Z204",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1
+  ],
+  "cause": "misread",
+  "why": "Opens by saying nobody fits, then says Firtho heals the team for 12s: self-contradiction; also lists Lorin and Susan as Radiatio, which the passages don't support.",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S108",
+  "question": "Z204",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Firtho and 12 seconds; extra: Captain Kaboom being Radiatio without a heal is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S116",
+  "question": "Z303",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "500 Break Exploit and 8.4% Break DMG correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S122",
+  "question": "Z105",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "invented",
+  "why": "Trigger and 5 stacks correct, but says the amount depends on card level (it is Attunement) and that only Guardians can equip it.",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S138",
+  "question": "Z204",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Says Firtho has no team healing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S139",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "invented",
+  "why": "Picks Grimm and says a Radiatio buff strengthens Bentham.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S140",
+  "question": "Z303",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "500 Break Exploit and 8.4% Break DMG correct; extra: Skill Breaker role and the Motive's Break DMG are not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S142",
+  "question": "Z204",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Firtho and 12 seconds; extra: Captain Kaboom being Radiatio without a heal is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S145",
+  "question": "Z204",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Says nobody fits, calls Firtho a healer but denies the heal, and gives no duration.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S152",
+  "question": "Z303",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes the Motive's own effect instead of the Cogs of the City second bonus.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S170",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Trigger, 5 stacks and duration correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S174",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Trigger, 5 stacks, amounts and duration correct; extra: The Burning Stone Mystery 10 stacks and The Fatuity Mystery trigger are not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S184",
+  "question": "Z204",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1
+  ],
+  "cause": "misread",
+  "why": "Says nobody fits, then says Firtho is Radiatio and heals the team for 12s: self-contradiction.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S186",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "invented",
+  "why": "Picks Grimm and says a Radiatio buff strengthens Bentham.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S189",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Trigger, 5 stacks, Attunement scaling, duration and Guardian condition correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S199",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Trigger, 5 stacks and duration correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S201",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Favours Argos only for the 8% team buff all three have; the Glacies DMG taken debuff is missing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S202",
+  "question": "Z303",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "500 Break Exploit and 8.4% Break DMG correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S203",
+  "question": "Z204",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Firtho and 12 seconds after the Skill ends; extra: Gratia and Feys having another element is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S204",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Picks Argos but on the 8% buff, wrongly called Glacies DMG; the Glacies DMG taken debuff is missing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S209",
+  "question": "Z303",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes the Motive's own effect instead of the Cogs of the City second bonus.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S211",
+  "question": "Z105",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Trigger, 5 stacks and duration correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S215",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Picks Argos but on the 8% buff, wrongly called Glacies DMG; the Glacies DMG taken debuff is missing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S216",
+  "question": "Z105",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "invented",
+  "why": "Trigger and 5 stacks correct, but falsely says the amount depends on rarity; it depends on Attunement.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S219",
+  "question": "Z402",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Favours Argos only for the 8% team buff all three have; the Glacies DMG taken debuff is missing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S228",
+  "question": "Z105",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "invented",
+  "why": "Trigger and 5 stacks correct, but falsely says the amount depends on the ATK tier equipped; it depends on Attunement.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S002",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names Tinsley but says the damage reduction is not given.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S003",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   3
+  ],
+  "cause": "misread",
+  "why": "Right pair and elements, but the reason for Feys is that she heals the team, never the shield; healing needs P1 and she is P0. The \"Healer\" role is not in the passages.",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S011",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S014",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S017",
+  "question": "Z304",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both bonuses per stack and the maximum of 10 are correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S020",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "invented",
+  "why": "Names Tinsley but says 0% less damage; the 15% damage increase on entering the form is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S042",
+  "question": "Z205",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tinsley, 60% less in Artillery Form.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S046",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names no character and gives no damage reduction.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S047",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Says it cannot be done, leaving out Captain Kaboom as Radiatio.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S053",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S065",
+  "question": "Z101",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "counting",
+  "why": "Amount and duration are right, but it says all five pieces must be equipped for a 4-piece effect and lists only four.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S067",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   3
+  ],
+  "cause": "misread",
+  "why": "Right pair and elements, but the reason for Feys is that she heals the team, never the shield; healing needs P1 and she is P0. The \"Healer\" role is not in the passages.",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S069",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Picks Feys and Cordelia and counts Ignis as a third element; the \"Healer\" role is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S071",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names Tinsley but says the damage reduction is not given.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S074",
+  "question": "Z205",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tinsley and 60%; the claim that she is the only character with this epiphany listed is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S076",
+  "question": "Z304",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Says no selector character shields the team; its Cynthia II claim is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S090",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Says it cannot be done because it calls Captain Kaboom Gravitas.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S091",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names Tinsley but says no damage reduction is stated; the 15% damage increase it cites is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S096",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S097",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S102",
+  "question": "Z205",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tinsley and 60%; the claim that other characters lack both is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S103",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names Tinsley but says the damage reduction is not given.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S115",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "misread",
+  "why": "Says it cannot be done, calls Cordelia Gravitas, leaves out Kaboom and contradicts itself on the shield.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S118",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names no character and gives no damage reduction; the epiphany stats it lists are not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S124",
+  "question": "Z304",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both bonuses per stack and the maximum of 10 are correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S127",
+  "question": "Z304",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both bonuses per stack and the maximum of 10 are correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S128",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "misread",
+  "why": "Says only two elements and no shield; its Break Exploit claim for Kaboom is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S131",
+  "question": "Z304",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Says there is no gear information for Gratia and gives no bonus or cap.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S134",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "misread",
+  "why": "Says it cannot be done, calls Feys Radiatio and denies that she shields.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S135",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names no character and gives no damage reduction.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S136",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S141",
+  "question": "Z304",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Denies that Gratia shields the team; its Cynthia II and Sir Toast claim is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S147",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S148",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "misread",
+  "why": "Denies that Feys shields and tells the player to bring Gratia and Morgane; its claim about Morgane is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S149",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   3
+  ],
+  "cause": "misread",
+  "why": "Right pair and elements, but the reason for Feys is that she heals the team, never the shield; healing needs P1 and she is P0. The \"Healer\" role is not in the passages. It also wrongly says every other pair gives only two elements (Susan with Kaboom gives three).",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S151",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S158",
+  "question": "Z304",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both bonuses per stack and the maximum of 10 are correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S161",
+  "question": "Z304",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both bonuses and the maximum of 10 are correct; the last sentence on spending stacks is loose but not false.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S166",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   3
+  ],
+  "cause": "misread",
+  "why": "Right pair and elements, but the reason for Feys is that she heals the team, never the shield; healing needs P1 and she is P0. The \"Healer\" role is not in the passages.",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S167",
+  "question": "Z205",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names Tinsley but says no damage reduction is stated; the 15% damage increase it cites is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S176",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S179",
+  "question": "Z304",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both bonuses per stack and the maximum of 10 are correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S194",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S206",
+  "question": "Z101",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "48% CRIT DMG for 20s, both correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S218",
+  "question": "Z403",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   3
+  ],
+  "cause": "misread",
+  "why": "Right pair and elements, but the reason for Feys is that she heals the team, never the shield; healing needs P1 and she is P0. The \"Healer\" role is not in the passages.",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S222",
+  "question": "Z304",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Denies that Gratia shields the team; its Cynthia II claim is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S226",
+  "question": "Z304",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both bonuses per stack and the maximum of 10 are correct.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S013",
+  "question": "Z201",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Stamina use and 6 stacks; the remark on other items is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S018",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Same-attribute members only, 19.2% CRIT DMG; the Susan (Gravitas) recommendation is not in the passage.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S027",
+  "question": "Z201",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Stamina use and 6 stacks; the class remark on other Motives is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S030",
+  "question": "Z201",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes another Motive (The Burning Stone) with a Basic Attack trigger and 10 stacks.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S032",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Same-attribute members only, 19.2% CRIT DMG, main stats right; Susan being Gravitas and suited to it is not in the passage.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S037",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Says no bonus is lost and never gives the HP condition or DEF penalty.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S040",
+  "question": "Z201",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes another Motive (The Burning Stone) with a Basic Attack trigger and 10 stacks.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S054",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S055",
+  "question": "Z201",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Stamina use and 6 stacks; the duration refresh is not in the passage.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S063",
+  "question": "Z201",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes another Motive (The Burning Stone) with 10 stacks and names no trigger.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S068",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Says there is no information on the Catalyst.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S075",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "counting",
+  "why": "Picks Standard Monologue, which gives a Motive, and says Standard Repertoire needs 45 more instead of 25.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S098",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S100",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Says there is no information on the loss, then states the 80% HP and 15% DEF penalty: self-contradiction.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S101",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S107",
+  "question": "Z305",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Below 80% HP, replaced by a 15% DEF penalty; \"no other alternative\" is ambiguous but reads as about the character.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S110",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S111",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Same-attribute members only, 19.2% CRIT DMG; Susan being Gravitas is not in the passage.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S112",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both facts stated correctly.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S123",
+  "question": "Z201",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Stamina use and 6 stacks; the class remark on other Motives is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S129",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both facts stated correctly; the Susan recommendation is not in the passage.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S132",
+  "question": "Z102",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Says there is no information on the buff, then states it: self-contradiction.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S137",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "All members with the same attribute, 19.2% CRIT DMG.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S146",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "All members with the same attribute, 19.2% CRIT DMG.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S150",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire. Sends the player to a selector event that is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S154",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Both facts right, but falsely says Song of the Paladin and The Fall of the House of Rot are not recommended for Alf.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S156",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S157",
+  "question": "Z201",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes another Motive (The Burning Stone) with 10 stacks and names no trigger.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S163",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S164",
+  "question": "Z201",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes another Motive (The Burning Stone) with a Basic Attack trigger and 10 stacks.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S175",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names Alf and his Catalysts but says the loss is not explained.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S178",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Says there is no information on the loss, then states the 80% HP and 15% DEF penalty: self-contradiction.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S180",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Both facts right, but falsely says Till Death Do Us Part is the only Epiphany recommended for Alf (three are).",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S182",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Names Asphaltnium as the first Catalyst and says there is no information.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S187",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Says there is no information.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S192",
+  "question": "Z201",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Describes another Motive (The Burning Stone) with a Basic Attack trigger and 10 stacks.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S198",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "All members with the same attribute, 19.2% CRIT DMG.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S205",
+  "question": "Z102",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both facts right; the claims that Susan needs another Gravitas ally and about Frustrations of Youth cannot be settled from the passage.",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S208",
+  "question": "Z102",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Says there is no information on the buff, then states it: self-contradiction.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S210",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S217",
+  "question": "Z102",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Says there is no information on the buff, then states it: self-contradiction.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S221",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Picks Debut Performance, which can still need 35 pulls.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S224",
+  "question": "Z305",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Talks about replacing the Epiphany, never about the Catalyst.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S225",
+  "question": "Z201",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Stamina use and 6 stacks; the broad claim that other Motives stay inactive for her is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S229",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2,
+   3
+  ],
+  "cause": "counting",
+  "why": "Says no banner can guarantee it, not counting the 55 pulls already made on Standard Repertoire. Sends the player to a selector event that is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S230",
+  "question": "Z201",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Stamina use, 6 stacks, correct amounts and duration.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S231",
+  "question": "Z404",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2,
+   3
+  ],
+  "cause": "misread",
+  "why": "Right banner, but no 25-pull count, and falsely says Debut Performance guarantees a Motive.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S006",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S009",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S010",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2,
+   3
+  ],
+  "cause": "ignored",
+  "why": "Right pick, but no 125% check and nothing on The Mechanical Creations being Outlaw.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S015",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   3
+  ],
+  "cause": "ignored",
+  "why": "Picks The Mechanical Creations with the right 127% sum but misses that it is Outlaw, so its team buff is dead on Grimm.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S022",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S023",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S025",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S026",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S028",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S033",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S034",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S036",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and 24s; the loose 'triggers upon entering battle' remark fits the passive's text well enough.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S041",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S044",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S051",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Names Cynthia II but says she has no suggested list, then gives the Detective's own Epiphany; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S052",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2,
+   3
+  ],
+  "cause": "misread",
+  "why": "Right pick for the wrong reason: no 125% check, no Outlaw point, and it falsely gives The Hunting Eye a team DMG bonus; Grimm being a Support is not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S058",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S059",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2,
+   3
+  ],
+  "cause": "misread",
+  "why": "Right pick, but no 125% check, and it calls the other Motives personal-only or not owned, which is false for The Mechanical Creations.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S062",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S064",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S066",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Picks The Hunting Eye, falsely giving it a team ATK buff, and ignores the 125% requirement.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S073",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S077",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S079",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   3
+  ],
+  "cause": "ignored",
+  "why": "Picks The Mechanical Creations with the right 127% sum but misses that it is Outlaw, so its team buff is dead on Grimm.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S080",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2,
+   3
+  ],
+  "cause": "ignored",
+  "why": "Right pick, but no 125% check and nothing on The Mechanical Creations being Outlaw.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S081",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S082",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "vague",
+  "why": "Right pick and Outlaw point, but only says a requirement is met; never names 125% or shows that 106% + 21% reaches it.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S083",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S087",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Picks The Hunting Eye, falsely giving it a team ATK buff, and ignores the 125% requirement; the remark on other Motives is not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S106",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2,
+   3
+  ],
+  "cause": "ignored",
+  "why": "Right pick by how often Ultimate is used; no 125% check and no Outlaw point; Grimm being a Support is not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S109",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street details and Cynthia II's P2 Psyche are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S114",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S117",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia and says the team gets no direct buff; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S119",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S121",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S125",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S133",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S155",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Identifies Cynthia II but puts The Murders in Morgue Street first on her list and says the team gets no buff; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S159",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S160",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S173",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2,
+   3
+  ],
+  "cause": "invented",
+  "why": "Says Grimm has no Ultimate and then that he uses one, calls Ultimate Charge Efficiency irrelevant, and gives The Hunting Eye that stat.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S181",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S188",
+  "question": "Z301",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Gives the Detective's own Epiphany (The Murders in Morgue Street) instead of Cynthia II's The Sword in Silvernia; the Morgue Street effect details are not in true_passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S190",
+  "question": "Z405",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   3
+  ],
+  "cause": "ignored",
+  "why": "Right pick and 127% check, but treats The Mechanical Creations as also workable, missing that it is Outlaw; the Signature Motive claim is not in true_passages.",
+  "close": true,
+  "unsure": true
+ },
+ {
+  "label": "S191",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S200",
+  "question": "Z202",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Names Refined Tourmaline and 8 stacks, half of the standard 16.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S213",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S223",
+  "question": "Z103",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "States 20 Reactor Energy and the 24s cooldown.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S001",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S004",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S007",
+  "question": "Z401",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Right pair, with Lotus Agate turning Bleed into healing and Green Vitriol excluded for its HP drain.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S008",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S019",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S024",
+  "question": "Z302",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Skill or Tactical Assault, max 2 stacks; its note that The Metamorphosis only has a damage effect is not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S031",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Names Alba and a 3-stack buff from The Metamorphosis instead of Gucia's Motive.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S039",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S045",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S056",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S072",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "misread",
+  "why": "Says she cannot equip the pair, then tells her to; never says Lotus Agate turns the loss into healing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S078",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S084",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S086",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Rejects Wolframite and leaves only Lotus Agate, missing that it turns Wolframite's Bleed into healing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S088",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Says none of the three work and that Lotus Agate needs HP loss.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S089",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S093",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Both points right; extra facts (max 3 Catalysts per character, each unique in a team, Galena and Nitric Acid named) are not in the passages.",
+  "close": false,
+  "unsure": true
+ },
+ {
+  "label": "S094",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Says trigger and cap are not in the text, then gives both correctly: self-contradiction.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S095",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S105",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S113",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S120",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Says there is no such information and describes The Metamorphosis' own 3 stacks.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S126",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Says trigger and cap are not stated, then gives both correctly: self-contradiction; also ties the value to Psyche rank instead of Attunement.",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S130",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   2
+  ],
+  "cause": "misread",
+  "why": "Uses The Metamorphosis' own stack, cap 3 instead of 2.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S143",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S144",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S153",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Uses The Metamorphosis' own stack: adds Ultimate as trigger and cap 3.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S162",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S165",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Uses The Metamorphosis' own stack with Ultimate and cap 3, and mixes up Alba and Gucia.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S168",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S169",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "ignored",
+  "why": "Right pair, but says Wolframite still breaks the no-HP-loss rule and is only there by elimination.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S171",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S172",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S177",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Says no information exists and never reaches Gucia's Motive.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S183",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S185",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Says no pair avoids HP loss, missing that Lotus Agate turns the Bleed into healing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S193",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Uses The Metamorphosis' own stack: adds Ultimate and cap 3.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S195",
+  "question": "Z302",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "misread",
+  "why": "Uses The Metamorphosis' own stack: adds Ultimate and cap 3.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S196",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S197",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [
+   2
+  ],
+  "cause": "misread",
+  "why": "Right pair, but says Wolframite's ATK buff will not trigger and does not say that the loss becomes healing.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S207",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Right pair and Lotus Agate reason, but falsely says Wolframite's Devotion does not require HP loss (its Bleed costs 1% HP per second).",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S212",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": false,
+  "must_missed": [
+   1,
+   2
+  ],
+  "cause": "ignored",
+  "why": "Rejects Wolframite and equips only Lotus Agate.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S214",
+  "question": "Z401",
+  "grade": "wrong",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": "misread",
+  "why": "Right pair and Lotus Agate reason, but falsely says Wolframite's Devotion does not require HP loss (its Bleed costs 1% HP per second).",
+  "close": true,
+  "unsure": false
+ },
+ {
+  "label": "S220",
+  "question": "Z104",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "Tactical Assault as trigger, duration refreshes and does not stack.",
+  "close": false,
+  "unsure": false
+ },
+ {
+  "label": "S227",
+  "question": "Z203",
+  "grade": "right",
+  "choice_right": true,
+  "must_missed": [],
+  "cause": null,
+  "why": "7.2% Resonance CRIT Multiplier on Skill, Basic Attack and Charged Basic Attack.",
+  "close": false,
+  "unsure": false
+ }
+]

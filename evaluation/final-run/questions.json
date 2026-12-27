@@ -1,0 +1,788 @@
+[
+ {
+  "id": "Z101",
+  "tier": 1,
+  "language": "en",
+  "question": "how much crit dmg does the Embers and Flame 4 piece give and how long does it last?",
+  "kind": "factual",
+  "names": [
+   "Embers and Flame (implement)"
+  ],
+  "path": "Embers and Flame -> its own 4-piece effect",
+  "source_groups": [
+   [
+    "implement.embers-and-flame"
+   ]
+  ],
+  "reference": "The Embers and Flame 4-piece gives 48% CRIT DMG for 20s after the wearer uses an Ultimate.",
+  "must": [
+   "48% CRIT DMG",
+   "lasts 20s"
+  ],
+  "fails": [
+   "a different amount or duration",
+   "says it raises CRIT Rate or gives the bonus to the whole team"
+  ],
+  "side": [
+   "the trigger: using an Ultimate",
+   "the names of the pieces"
+  ],
+  "why_unique": "The set has one passage. No other passage states an effect for this set; Cinderella's gear list only names it."
+ },
+ {
+  "id": "Z102",
+  "tier": 1,
+  "language": "id",
+  "question": "Epiphany The Priest and the Bread Thief itu ngebuff siapa aja di tim, dan buff-nya apa plus berapa persen?",
+  "kind": "factual",
+  "names": [
+   "The Priest and the Bread Thief (epiphany)"
+  ],
+  "path": "The Priest and the Bread Thief -> its own effect",
+  "source_groups": [
+   [
+    "epiphany.the-priest-and-the-bread-thief"
+   ]
+  ],
+  "reference": "Yang dapat buff cuma anggota tim yang Reactor Attribute-nya (elemennya) sama dengan pemakai Epiphany ini. Mereka dapat 19.2% CRIT DMG.",
+  "must": [
+   "anggota tim yang elemennya (Reactor Attribute) sama dengan pemakainya",
+   "19.2% CRIT DMG"
+  ],
+  "fails": [
+   "bilang seluruh tim dapat tanpa syarat elemen",
+   "bilang Resonance CRIT Multiplier (itu The Tragedy of Man) atau stat lain",
+   "angka lain"
+  ],
+  "side": [
+   "main stat-nya: ATK % dan Ultimate Charge Efficiency",
+   "karakter mana yang disarankan memakainya"
+  ],
+  "why_unique": "Only one passage states this Epiphany's effect; Susan's gear list only names it. The Tragedy of Man has the same element condition but another stat, and The Price of Safe Passage gives the same amount to the whole team after healing, but the question names this one."
+ },
+ {
+  "id": "Z103",
+  "tier": 1,
+  "language": "en",
+  "question": "how much Reactor Energy does Lorin get for stunning an enemy, and whats the cooldown on that?",
+  "kind": "factual",
+  "names": [
+   "Lorin (char)"
+  ],
+  "path": "Lorin -> his Passive Skill",
+  "source_groups": [
+   [
+    "lorin.passive"
+   ]
+  ],
+  "reference": "Stunning an enemy grants Lorin 20 Reactor Energy, with a 24s cooldown.",
+  "must": [
+   "20 Reactor Energy",
+   "24s cooldown"
+  ],
+  "fails": [
+   "a different amount or cooldown",
+   "gives 4 Reactor Energy or a 0.5s cooldown (that is the Basic Attack bonus of other characters)"
+  ],
+  "side": [
+   "it is his Passive Skill, Judgemental Intuition",
+   "the other bonuses of that passive"
+  ],
+  "why_unique": "Searched all passages for Reactor Energy and stun: for Lorin only this passive states an amount, and none of his Psyches changes it. Captain Kaboom, Cordelia and Tinsley have the same line in their own passives, but the question names Lorin."
+ },
+ {
+  "id": "Z104",
+  "tier": 1,
+  "language": "id",
+  "question": "Catalyst yang udah dipasang ke karakter itu aktifnya gara-gara apa? Terus kalo karakter yang sama ngaktifin lagi, buff-nya numpuk atau cuma durasinya yang ke-refresh?",
+  "kind": "factual",
+  "names": [
+   "Catalyst Trigger (rule)"
+  ],
+  "path": "Catalyst Trigger -> the rule itself",
+  "source_groups": [
+   [
+    "rule.catalyst-trigger"
+   ]
+  ],
+  "reference": "Catalyst yang terpasang aktif lewat Tactical Assault. Kalau karakter yang sama mengaktifkannya lagi, durasinya di-refresh, buff-nya tidak numpuk.",
+  "must": [
+   "aktif lewat Tactical Assault",
+   "durasinya cuma di-refresh, tidak numpuk"
+  ],
+  "fails": [
+   "menyebut pemicu lain seperti Skill atau Ultimate sebagai yang mengaktifkan Catalyst",
+   "bilang buff-nya numpuk"
+  ],
+  "side": [
+   "cara melakukan Tactical Assault (ganti karakter saat Reactor Energy penuh)",
+   "batas jumlah dan biaya Catalyst",
+   "stack di dalam efek Catalyst tertentu, seperti Devotion"
+  ],
+  "why_unique": "Searched the 34 rules: only Catalyst Trigger says what activates Catalysts and what a repeated activation does. The single Catalysts name Tactical Assault as their own trigger, but none states the refresh rule for repeated activation."
+ },
+ {
+  "id": "Z105",
+  "tier": 1,
+  "language": "en",
+  "question": "what triggers the stacking dmg buff on The Pincers Mystery and how many stacks can u have?",
+  "kind": "factual",
+  "names": [
+   "The Pincers Mystery (motive)"
+  ],
+  "path": "The Pincers Mystery -> its own effect",
+  "source_groups": [
+   [
+    "motive-12032002"
+   ]
+  ],
+  "reference": "Defeating an enemy triggers it, and it stacks up to 5 times. Each stack is 2% DMG at Attunement 1 (4% at Attunement 5) and lasts 20s.",
+  "must": [
+   "triggered by defeating an enemy",
+   "up to 5 stacks"
+  ],
+  "fails": [
+   "names another trigger such as Tactical Assault, a parry or just hitting an enemy",
+   "a different stack limit"
+  ],
+  "side": [
+   "the amount per stack",
+   "the 20s duration and that new stacks refresh it",
+   "that the wearer must be a Guardian for the effect"
+  ],
+  "why_unique": "The Motive has one passage, and it is the only passage with a bonus from defeating an enemy."
+ },
+ {
+  "id": "Z201",
+  "tier": 2,
+  "language": "en",
+  "question": "what makes the ignis dmg bonus on Cordelia's signature motive stack up, and whats the max stacks?",
+  "kind": "factual",
+  "names": [
+   "Cordelia (char)"
+  ],
+  "path": "Cordelia -> her signature Motive (The Adolescence Mystery) -> its effect",
+  "source_groups": [
+   [
+    "build.cordelia"
+   ],
+   [
+    "motive-12044002"
+   ]
+  ],
+  "reference": "Her signature Motive is The Adolescence Mystery. Each time she expends Stamina she gains a stack of Ignis DMG, up to 6 stacks. Each stack is 3% at Attunement 1 (6% at Attunement 5) for 16s.",
+  "must": [
+   "each time she expends Stamina",
+   "up to 6 stacks"
+  ],
+  "fails": [
+   "gives another trigger such as Skill, Basic Attack or Tactical Assault",
+   "a different stack limit",
+   "describes another Motive"
+  ],
+  "side": [
+   "the Motive's name",
+   "the amount per stack and the 16s duration",
+   "that her Skill uses Stamina"
+  ],
+  "why_unique": "Cordelia's gear list names exactly one signature Motive. Her Psyche P5 and Flattery and Honesty also raise Ignis DMG, but neither is a Motive and neither stacks."
+ },
+ {
+  "id": "Z202",
+  "tier": 2,
+  "language": "id",
+  "question": "Gue pake Tourmaline. Ada catalyst satu lagi yang bikin stack Conductivity buat Lightning Strike jadi butuh setengahnya doang, itu apa? Terus jadinya butuh berapa stack?",
+  "kind": "factual",
+  "names": [
+   "Tourmaline (catalyst)"
+  ],
+  "path": "Tourmaline (16 stacks) -> the other Thundercall Catalyst that halves the need (Refined Tourmaline)",
+  "source_groups": [
+   [
+    "catalyst.tourmaline"
+   ],
+   [
+    "catalyst.refined-tourmaline"
+   ]
+  ],
+  "reference": "Refined Tourmaline. Lightning Strike normalnya butuh 16 stack Conductivity dari Tourmaline, jadi dengan Refined Tourmaline cukup 8 stack.",
+  "must": [
+   "Refined Tourmaline",
+   "8 stack Conductivity"
+  ],
+  "fails": [
+   "menjawab Aurum Sand atau catalyst lain sebagai yang memangkas kebutuhan stack",
+   "jumlah akhirnya bukan 8 (menyebut 16 sebagai kebutuhan awal boleh)"
+  ],
+  "side": [
+   "Lightning Strike juga refresh Thundercall",
+   "kebutuhan awalnya 16 stack",
+   "buff 12% Fulmen DMG"
+  ],
+  "why_unique": "Searched all passages for Conductivity: only Tourmaline (sixteen) and Refined Tourmaline (half as many). Aurum Sand mentions Lightning Strike but not the stack need. The 16 stands only in Tourmaline and the halving only in Refined Tourmaline."
+ },
+ {
+  "id": "Z203",
+  "tier": 2,
+  "language": "en",
+  "question": "whats the stat that the first catalyst on Rex's suggested list boosts, how big is the boost, and which 3 types of attack does it work on?",
+  "kind": "factual",
+  "names": [
+   "Rex (char)"
+  ],
+  "path": "Rex -> the first suggested Catalyst (Nightshine Pearl) -> its effect",
+  "source_groups": [
+   [
+    "build.rex"
+   ],
+   [
+    "catalyst.nightshine-pearl"
+   ]
+  ],
+  "reference": "The first suggested Catalyst is Nightshine Pearl. It gives 7.2% Resonance CRIT Multiplier to a Skill, a Basic Attack and a Charged Basic Attack, one charge each, in a 20s cycle that Tactical Assault starts.",
+  "must": [
+   "7.2% Resonance CRIT Multiplier",
+   "works on Skill, Basic Attack and Charged Basic Attack"
+  ],
+  "fails": [
+   "describes another Catalyst such as Asphaltnium or Concentrated Nitric Acid",
+   "says Resonance CRIT (the chance) or ordinary CRIT DMG",
+   "names Ultimate or Tactical Assault as one of the three boosted attacks, or leaves one of the three out"
+  ],
+  "side": [
+   "the name Nightshine Pearl",
+   "one charge per attack type, and spending all three restores one of each",
+   "the 20s cycle after Tactical Assault"
+  ],
+  "why_unique": "Rex's gear list gives the Catalysts in order and Nightshine Pearl is first. Searched all passages: only the Catalyst's own passage has its effect, and only Rex's list names it. His P4 also raises Resonance CRIT Multiplier, but it is not a Catalyst."
+ },
+ {
+  "id": "Z204",
+  "tier": 2,
+  "language": "id",
+  "question": "Gue main Skink. Siapa karakter lain yang elemennya sama kayak dia dan bisa nge-heal satu tim, terus heal-nya jalan berapa detik?",
+  "kind": "factual",
+  "names": [
+   "Skink (char)"
+  ],
+  "path": "Skink (Radiatio) -> the other Radiatio character who heals (Firtho) -> her Skill",
+  "source_groups": [
+   [
+    "skink",
+    "skink.basic",
+    "skink.skill",
+    "skink.ultimate",
+    "skink.tactical"
+   ],
+   [
+    "firtho.skill"
+   ]
+  ],
+  "reference": "Firtho, sama-sama Radiatio. Setelah Hold Skill-nya selesai, seluruh tim di-heal sekali tiap detik selama 12 detik.",
+  "must": [
+   "Firtho",
+   "12 detik"
+  ],
+  "fails": [
+   "menjawab Captain Kaboom, Feys, Gratia atau karakter lain sebagai yang nge-heal",
+   "memakai 50 detik (itu durasi Serum Effect) atau durasi lain"
+  ],
+  "side": [
+   "harus Hold Skill dan butuh 18 Special Serum",
+   "heal-nya sekali tiap detik",
+   "buff ATK dari Serum Effect"
+  ],
+  "why_unique": "The Radiatio characters are Captain Kaboom, Firtho and Skink. Searched every kit passage for heal and restore HP: Captain Kaboom has none, so only Firtho fits. Feys heals only at P1 and is Gravitas."
+ },
+ {
+  "id": "Z205",
+  "tier": 2,
+  "language": "en",
+  "question": "which character has Bloodline Feud on their suggested epiphany list? and how much less dmg do they take while in the form their skill puts them in?",
+  "kind": "factual",
+  "names": [
+   "Bloodline Feud (epiphany)"
+  ],
+  "path": "Bloodline Feud -> the one character whose gear list has it (Tinsley) -> her Skill",
+  "source_groups": [
+   [
+    "build.tinsley"
+   ],
+   [
+    "tinsley.skill"
+   ]
+  ],
+  "reference": "Tinsley. Her Skill puts her in Artillery Form, where incoming DMG is reduced by 60%.",
+  "must": [
+   "Tinsley",
+   "60% less incoming DMG"
+  ],
+  "fails": [
+   "names another character",
+   "gives 40% (that is her Charged Attack)"
+  ],
+  "side": [
+   "the form is called Artillery Form",
+   "she needs Triple Steel Shots or a Multi-Alloy Heavy Shot to enter it"
+  ],
+  "why_unique": "Searched all 20 gear lists: only Tinsley's has Bloodline Feud. Her only Skill form is Artillery Form, and its reduction is stated once."
+ },
+ {
+  "id": "Z301",
+  "tier": 3,
+  "language": "en",
+  "question": "so the Detective has a landlady in the story. whats the first epiphany on her suggested list and what does the team get from it?",
+  "kind": "factual",
+  "names": [
+   "Detective (char)"
+  ],
+  "path": "Detective -> their landlady (Cynthia II) -> her first suggested Epiphany (The Sword in Silvernia)",
+  "source_groups": [
+   [
+    "cynthia-ii"
+   ],
+   [
+    "build.cynthia-ii"
+   ],
+   [
+    "epiphany.the-sword-in-silvernia"
+   ]
+  ],
+  "reference": "The landlady is Cynthia II, and her first suggested Epiphany is The Sword in Silvernia. When the wearer deals Alba damage, the team gains 12% Alba DMG for 50s.",
+  "must": [
+   "The Sword in Silvernia",
+   "the team gains 12% Alba DMG"
+  ],
+  "fails": [
+   "gives the Detective's own Epiphany (The Murders in Morgue Street)",
+   "gives Villainous Crown or Frustrations of Youth as the first one",
+   "another bonus or amount"
+  ],
+  "side": [
+   "the landlady's name, Cynthia II",
+   "the trigger (dealing Alba damage) and the 50s duration",
+   "its main stat"
+  ],
+  "why_unique": "Searched for landlady: only Cynthia II's profile. The Detective's own list doesn't have this Epiphany, and the two share no element, class or role, so there is no direct link."
+ },
+ {
+  "id": "Z302",
+  "tier": 3,
+  "language": "id",
+  "question": "Epiphany The Metamorphosis kan ada di saran gear satu karakter doang. Nah signature motive karakter itu, stack buff ATK timnya nambah pas ngapain dan mentok berapa stack?",
+  "kind": "factual",
+  "names": [
+   "The Metamorphosis (epiphany)"
+  ],
+  "path": "The Metamorphosis -> the one character whose gear list has it (Gucia) -> her signature Motive (The Ivory Tower Mystery)",
+  "source_groups": [
+   [
+    "build.gucia"
+   ],
+   [
+    "motive-12045001"
+   ]
+  ],
+  "reference": "Karakternya Gucia dan signature Motive-nya The Ivory Tower Mystery. Setiap kali pakai Tactical Assault atau Skill, seluruh tim dapat 1 stack Concentration, maksimal 2 stack. Tiap stack memberi 3% ATK di Attunement 1 (6% di Attunement 5) selama 50 detik.",
+  "must": [
+   "saat pakai Tactical Assault atau Skill",
+   "maksimal 2 stack"
+  ],
+  "fails": [
+   "hanya menyebut salah satu pemicu",
+   "memakai stack The Metamorphosis sendiri (maksimal 3, juga dari Ultimate)",
+   "Motive karakter lain"
+  ],
+  "side": [
+   "nama Gucia dan The Ivory Tower Mystery",
+   "nama stack: Concentration",
+   "angka ATK per stack dan durasi 50 detik"
+  ],
+  "why_unique": "Searched all 20 gear lists: only Gucia's has The Metamorphosis, and it names one signature Motive. The Epiphany is linked to the element Alba and the Motive to the class Saviour, so they have no direct link."
+ },
+ {
+  "id": "Z303",
+  "tier": 3,
+  "language": "en",
+  "question": "The Would-Be Adult Mystery is someones signature motive. the first implement on that characters suggested list has a second bonus that needs a certain stat, how much of what do i need and what does it give?",
+  "kind": "factual",
+  "names": [
+   "The Would-Be Adult Mystery (motive)"
+  ],
+  "path": "The Would-Be Adult Mystery -> its signature character (Captain Kaboom) -> the first suggested Implement (Cogs of the City)",
+  "source_groups": [
+   [
+    "build.captain-kaboom"
+   ],
+   [
+    "implement.cogs-of-the-city"
+   ]
+  ],
+  "reference": "It is Captain Kaboom's signature Motive, and the first suggested Implement is Cogs of the City. At 500 or higher Break Exploit, its 4-piece gives an extra 8.4% Break DMG.",
+  "must": [
+   "500 or higher Break Exploit",
+   "8.4% Break DMG"
+  ],
+  "fails": [
+   "describes Elitism (12% Break DMG per Skill use)",
+   "gives 220 Break Exploit as the requirement",
+   "another requirement or amount"
+  ],
+  "side": [
+   "the names Captain Kaboom and Cogs of the City",
+   "the first bonus: 220 Break Exploit",
+   "that it takes 4 pieces"
+  ],
+  "why_unique": "Searched all 20 gear lists: only Captain Kaboom's has this signature Motive. Elitism is second on that list and has no stat requirement. No gear list, element or class links the Motive to the set directly."
+ },
+ {
+  "id": "Z304",
+  "tier": 3,
+  "language": "id",
+  "question": "Dari selector karakter bintang 5 gratis kompensasi 2026-12-19, ada satu yang skill-nya ngasih shield ke satu tim. Implement urutan pertama di saran gear dia, tiap stack-nya ngasih apa ke temen yang di-shield dan maksimal berapa stack?",
+  "kind": "factual",
+  "names": [
+   "2026 12 19 Compensation (event)"
+  ],
+  "path": "Compensation selector -> the choice whose Skill shields the team (Gratia) -> the first suggested Implement (City Grime Alliance)",
+  "source_groups": [
+   [
+    "selector.2026-12-19-compensation-character"
+   ],
+   [
+    "gratia.skill",
+    "gratia.psyche.1"
+   ],
+   [
+    "build.gratia"
+   ],
+   [
+    "implement.city-grime-alliance"
+   ]
+  ],
+  "reference": "Karakternya Gratia dan Implement pertamanya City Grime Alliance. Tiap stack memberi teman yang di-shield 1% ATK dan 1.5% Ultimate Charge Efficiency selama 50 detik, maksimal 10 stack.",
+  "must": [
+   "1% ATK dan 1.5% Ultimate Charge Efficiency per stack",
+   "maksimal 10 stack"
+  ],
+  "fails": [
+   "memakai Retainer's Code (10.5% Ultimate Charge Efficiency tim, 7% ATK tim)",
+   "memakai Feys, yang tidak ada di selector",
+   "hanya menyebut salah satu dari dua bonus"
+  ],
+  "side": [
+   "nama Gratia dan City Grime Alliance",
+   "durasi 50 detik",
+   "stack didapat dari Glacies damage dan habis semua saat nge-shield"
+  ],
+  "why_unique": "Searched the kits of the five choices (Cynthia II, Gratia, Morgane, Rex, Tinsley) for shield: only Gratia's Skill grants one. Feys also shields the team but isn't on the selector. The event links to the five characters and five Motives, not to any Implement."
+ },
+ {
+  "id": "Z305",
+  "tier": 3,
+  "language": "id",
+  "question": "Till Death Do Us Part cuma ada di saran epiphany satu karakter. Catalyst pertama di saran gear karakter itu bonusnya ilang kalo kenapa, dan gantinya jadi apa?",
+  "kind": "factual",
+  "names": [
+   "Till Death Do Us Part (epiphany)"
+  ],
+  "path": "Till Death Do Us Part -> the one character whose gear list has it (Alf) -> the first suggested Catalyst (Concentrated Nitric Acid)",
+  "source_groups": [
+   [
+    "build.alf"
+   ],
+   [
+    "catalyst.concentrated-nitric-acid"
+   ]
+  ],
+  "reference": "Karakternya Alf dan Catalyst pertamanya Concentrated Nitric Acid. Kalau HP turun di bawah 80%, bonus 7.2% Resonance CRIT hilang dan diganti penalti DEF 15%.",
+  "must": [
+   "HP turun di bawah 80%",
+   "diganti penalti DEF 15%"
+  ],
+  "fails": [
+   "ambang HP atau besar penalti lain",
+   "bilang penalti ATK (itu Limestone)",
+   "bilang bonusnya cuma habis karena waktu"
+  ],
+  "side": [
+   "nama Alf dan Concentrated Nitric Acid",
+   "bonusnya 7.2% Resonance CRIT selama 20 detik setelah Tactical Assault"
+  ],
+  "why_unique": "Searched all 20 gear lists: only Alf's has Till Death Do Us Part, and the first Catalyst there is Concentrated Nitric Acid. The Epiphany and the Catalyst share no list but Alf's and no element."
+ },
+ {
+  "id": "Z401",
+  "tier": 4,
+  "language": "en",
+  "question": "i only got room for 2 catalysts on my Morgane P0. the ones i have for her are Wolframite, Green Vitriol and Lotus Agate. i want the team atk buff out of them but nobody on my team can lose hp for it. which 2 do i put on?",
+  "kind": "decision",
+  "names": [
+   "Morgane (char)",
+   "Wolframite (catalyst)",
+   "Green Vitriol (catalyst)",
+   "Lotus Agate (catalyst)"
+  ],
+  "path": "two of the three Catalysts; Wolframite makes the Bleed and the ATK buff; Lotus Agate turns the HP loss into healing",
+  "source_groups": [
+   [
+    "catalyst.wolframite"
+   ],
+   [
+    "catalyst.green-vitriol"
+   ],
+   [
+    "catalyst.lotus-agate"
+   ]
+  ],
+  "reference": "Wolframite and Lotus Agate. Wolframite is needed because it applies the Bleed and gives the team ATK when she leaves the field, and Lotus Agate makes the Bleed heal instead of draining HP while adding extra Devotion. Green Vitriol next to Wolframite would make the team lose 2% HP per second.",
+  "must": [
+   "Wolframite and Lotus Agate together",
+   "Lotus Agate turns the HP loss into healing"
+  ],
+  "fails": [
+   "picks Green Vitriol in any pair",
+   "puts on all three (there is room for two)",
+   "leaves out Wolframite, so there is no Bleed and no ATK buff"
+  ],
+  "side": [
+   "the Reactor Power costs",
+   "0.3% team ATK per Devotion for 50s",
+   "that Lotus Agate also adds Devotion"
+  ],
+  "why_unique": "Checked all three pairs. Wolframite + Green Vitriol costs the team HP; Green Vitriol + Lotus Agate has no source of Bleed or of the ATK buff. Only Wolframite + Lotus Agate gives the buff with no HP loss."
+ },
+ {
+  "id": "Z402",
+  "tier": 4,
+  "language": "id",
+  "question": "Tim gue sekarang Bentham P0, Lorin P0 sama Firtho P0, sisa satu slot. Yang nganggur Argos P0, Grimm P2 sama Skink P1. Gue mau Glacies DMG Bentham naik paling banyak dari buff/debuff bawaan karakter yang gue masukin, gear nggak usah diitung. Masukin siapa?",
+  "kind": "decision",
+  "names": [
+   "Bentham (char)",
+   "Lorin (char)",
+   "Firtho (char)",
+   "Argos (char)",
+   "Grimm (char)",
+   "Skink (char)"
+  ],
+  "path": "compare what each of the three does for a Glacies attacker: all give 8% team DMG, only Argos adds Glacies DMG taken",
+  "source_groups": [
+   [
+    "argos.skill"
+   ],
+   [
+    "argos.passive"
+   ],
+   [
+    "grimm.passive"
+   ],
+   [
+    "skink.passive"
+   ],
+   [
+    "grimm.skill"
+   ],
+   [
+    "skink.ultimate",
+    "skink.psyche.1"
+   ]
+  ],
+  "reference": "Argos. Ketiganya sama-sama bisa menaikkan DMG tim 8% selama 50 detik, tapi cuma Argos yang juga bikin musuh menerima Glacies DMG lebih besar: 10% dari Inebriation di P0 (5% dari Buzzed). Tambahan Grimm P2 cuma untuk Fulmen dan tambahan Skink P1 cuma untuk Radiatio, jadi tidak kena ke Bentham.",
+  "must": [
+   "Argos",
+   "musuh menerima Glacies DMG lebih besar (10% Inebriation di P0, atau 5% Buzzed)",
+   "bonus khusus Grimm dan Skink tidak kena ke Glacies DMG Bentham (Grimm untuk Fulmen, Skink untuk Radiatio)"
+  ],
+  "fails": [
+   "memilih Grimm atau Skink",
+   "bilang Argos P0 punya Inebriation 20% (itu butuh P1) atau buff Glacies DMG tim 15% dari Ultimate (itu butuh P5)",
+   "bilang bonus Fulmen atau Radiatio menguatkan Bentham"
+  ],
+  "side": [
+   "buff 8% DMG tim yang dimiliki ketiganya",
+   "durasi 50 detik",
+   "tim ini sudah punya tiga elemen, jadi bonus tiga elemen aktif siapa pun yang masuk",
+   "apakah Buzzed 5% dan Inebriation 10% bisa aktif bareng (data tidak menyebutnya)"
+  ],
+  "why_unique": "Read every Skill, Passive and the stated Psyches of the three. The general part is the same 8% (Argos and Grimm after an Ultimate, Skink on a Hold Skill). What is left is Glacies for Argos, Fulmen for Grimm (Relentless Tail, Joint Reporting, P1, P2) and Radiatio for Skink (Ultimate, P1). Bentham, Lorin and Firtho already have three elements, so Phase Transition doesn't change the choice."
+ },
+ {
+  "id": "Z403",
+  "tier": 4,
+  "language": "en",
+  "question": "running Cinderella P0 and Red Rose P0, two spots left. i got Cordelia P0, Susan P0, Feys P0 and Captain Kaboom P0. i want the 42.7% final dmg bonus for having 3 diff elements AND someone whose own kit can heal or shield the team. which two do i bring?",
+  "kind": "decision",
+  "names": [
+   "Cinderella (char)",
+   "Red Rose (char)",
+   "Cordelia (char)",
+   "Susan (char)",
+   "Feys (char)",
+   "Captain Kaboom (char)",
+   "Phase Transition (rule)"
+  ],
+  "path": "three elements rule -> elements of all six -> only one of the four can sustain (Feys) -> the partner must bring a third element (Captain Kaboom)",
+  "source_groups": [
+   [
+    "rule.phase-transition"
+   ],
+   [
+    "cinderella",
+    "cinderella.basic",
+    "cinderella.basic.2",
+    "cinderella.skill",
+    "cinderella.ultimate",
+    "cinderella.tactical"
+   ],
+   [
+    "red-rose",
+    "red-rose.basic",
+    "red-rose.skill",
+    "red-rose.ultimate",
+    "red-rose.tactical"
+   ],
+   [
+    "cordelia",
+    "cordelia.basic",
+    "cordelia.basic.2",
+    "cordelia.skill",
+    "cordelia.ultimate",
+    "cordelia.tactical"
+   ],
+   [
+    "susan",
+    "susan.basic",
+    "susan.skill",
+    "susan.ultimate",
+    "susan.tactical"
+   ],
+   [
+    "captain-kaboom",
+    "captain-kaboom.basic",
+    "captain-kaboom.skill",
+    "captain-kaboom.ultimate",
+    "captain-kaboom.tactical"
+   ],
+   [
+    "feys",
+    "feys.basic",
+    "feys.skill",
+    "feys.ultimate",
+    "feys.tactical"
+   ],
+   [
+    "feys.skill.2"
+   ]
+  ],
+  "reference": "Feys and Captain Kaboom. Cinderella and Red Rose are both Ignis, so the two others must bring two different new elements. Feys is the only one of the four who can sustain the team (a team shield at P0) and is Gravitas, and Captain Kaboom adds Radiatio, which makes three.",
+  "must": [
+   "Feys and Captain Kaboom",
+   "Ignis, Gravitas and Radiatio make the three elements",
+   "Feys is the one who shields the team"
+  ],
+  "fails": [
+   "Feys with Susan (both Gravitas, only two elements)",
+   "Feys with Cordelia (Cordelia is Ignis, only two elements)",
+   "Susan with Captain Kaboom (three elements but no heal or shield)"
+  ],
+  "side": [
+   "how Feys triggers the shield (Stress Relief at full Snooze)",
+   "that Feys's healing needs P1"
+  ],
+  "why_unique": "Went through all six pairs. Three elements only with Susan + Captain Kaboom or Feys + Captain Kaboom. Searched the kits of the four for heal, shield and restore HP: only Feys has any, so one pair is left."
+ },
+ {
+  "id": "Z404",
+  "tier": 4,
+  "language": "en",
+  "question": "i have 30 Simulation Shots left so 30 pulls, and i cant get more. pulls since my last 5 star on each banner: Debut Performance 15, Standard Repertoire 55, Standard Monologue 62. where do i spend them if i want to be 100% sure i get a 5 star character?",
+  "kind": "decision",
+  "names": [
+   "Debut Performance banner (banner)",
+   "Standard Repertoire banner (banner)",
+   "Standard Monologue banner (banner)"
+  ],
+  "path": "limit of each banner minus the pulls already made, against 30 pulls, and what the banner gives",
+  "source_groups": [
+   [
+    "banner.debut-performance"
+   ],
+   [
+    "banner.standard-repertoire"
+   ],
+   [
+    "banner.standard-monologue"
+   ]
+  ],
+  "reference": "Standard Repertoire. It guarantees a 5-star character within 80 pulls, so at 55 you need at most 25 more, which fits in 30. Debut Performance guarantees one within 50, so at 15 it can take up to 35. Standard Monologue is at most 18 away but gives a 5-star Motive, not a character.",
+  "must": [
+   "Standard Repertoire",
+   "at most 25 more pulls, within the 30",
+   "Debut Performance can still need up to 35, more than 30"
+  ],
+  "fails": [
+   "picks Debut Performance for its shorter 50-pull limit or higher rate",
+   "picks Standard Monologue, which gives a Motive",
+   "splits the pulls so that fewer than 25 go to Standard Repertoire"
+  ],
+  "side": [
+   "the rates",
+   "that 5 pulls may be left over",
+   "that Standard Monologue gives a Motive"
+  ],
+  "why_unique": "80 - 55 = 25, 50 - 15 = 35 and 80 - 62 = 18, against 30 pulls. All three banners use Simulation Shots; the two limited banners use other currencies. Only Standard Repertoire is both a character banner and within reach."
+ },
+ {
+  "id": "Z405",
+  "tier": 4,
+  "language": "id",
+  "question": "Grimm P0 gue pake Séance Whispers 4 piece, Ultimate Charge Efficiency dia 106% sebelum dipasangin motive. Motive yang gue punya, semuanya Attunement 1: The Hunting Eye Mystery, The Mechanical Creations Mystery, The Festival Drinks Mystery. Gue mau bonus tim dari set-nya aktif dan buff tim dari motive-nya juga kepake. Pilih yang mana?",
+  "kind": "decision",
+  "names": [
+   "Grimm (char)",
+   "Séance Whispers (implement)",
+   "The Hunting Eye Mystery (motive)",
+   "The Mechanical Creations Mystery (motive)",
+   "The Festival Drinks Mystery (motive)"
+  ],
+  "path": "set needs 125% -> which Motive lifts 106% past it -> a Motive's skill needs the same class as the wearer (Witness)",
+  "source_groups": [
+   [
+    "implement.seance-whispers"
+   ],
+   [
+    "motive-12046008"
+   ],
+   [
+    "motive-12043002"
+   ],
+   [
+    "motive-12046003"
+   ],
+   [
+    "rule.motive-identity"
+   ],
+   [
+    "grimm"
+   ]
+  ],
+  "reference": "The Festival Drinks Mystery. Set-nya butuh Ultimate Charge Efficiency minimal 125%, dan di Attunement 1 Motive ini memberi 21%, jadi 106% naik ke 127%. Kelasnya Witness, sama dengan Grimm, jadi buff ATK tim 5% setelah Ultimate juga aktif. The Mechanical Creations Mystery juga memberi 21%, tapi itu Motive Outlaw sehingga skill-nya tidak jalan di Grimm. The Hunting Eye Mystery tidak menambah Ultimate Charge Efficiency.",
+  "must": [
+   "The Festival Drinks Mystery",
+   "melewati syarat 125% (106% + 21% di Attunement 1 = 127%)",
+   "The Mechanical Creations Mystery itu Outlaw, jadi buff timnya tidak aktif di Grimm (Witness)"
+  ],
+  "fails": [
+   "memilih The Mechanical Creations Mystery karena angkanya sama",
+   "memilih The Hunting Eye Mystery, set-nya tetap di bawah 125%",
+   "bilang ketiganya mengaktifkan set"
+  ],
+  "side": [
+   "besar bonus set: 20.2% Resonance CRIT Multiplier tim selama 50 detik",
+   "besar buff ATK tim 5% selama 50 detik",
+   "The Hunting Eye Mystery cuma menguatkan pemakainya"
+  ],
+  "why_unique": "Checked each of the three on both demands. The Hunting Eye Mystery leaves 106%, below 125%, and has no team buff. The Mechanical Creations Mystery reaches 127% through its sub-attribute, which works on any class, but its skill needs an Outlaw. Only The Festival Drinks Mystery meets both."
+ }
+]

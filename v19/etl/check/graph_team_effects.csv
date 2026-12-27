@@ -1,0 +1,97 @@
+﻿record,source,needs,helps_with,reaches,text,in_graph
+gratia.skill,Base kit,nothing (P0),shield,team,granting a shield to all characters in the team,no
+gratia.ultimate,Base kit,nothing (P0),damage,team,DMG is amplified for all characters in the team by 8%,yes
+gratia.passive,Base kit,nothing (P0),ultimate charge,team,Ultimate Charge Efficiency is increased by 45% for all characters,no
+firtho.skill,Base kit,nothing (P0),ATK,team,Serum Effect: Increases ATK by 1.5% for 50s,no
+firtho.skill,Base kit,nothing (P0),healing,team,heal all characters in the team,no
+firtho.passive,Base kit,nothing (P0),ultimate charge,team,30% increased Ultimate Charge Efficiency,no
+cynthia-ii.basic,Base kit,nothing (P0),enemy takes more damage,enemy,Sweetness Overload: Increases DMG taken by 15%,no
+cynthia-ii.skill,Base kit,nothing (P0),damage,team,Fluffy: Amplifies DMG by 12%,no
+argos.skill,Base kit,nothing (P0),enemy takes more damage,enemy,Buzzed: Increases Glacies DMG taken by 5%,no
+argos.skill,Base kit,nothing (P0),enemy takes more damage,enemy,Inebriation: Increases Glacies DMG taken by 10%,no
+argos.passive,Base kit,nothing (P0),damage,team,DMG dealt by all characters in the team is amplified by 8%,yes
+grimm.skill,Base kit,nothing (P0),enemy takes more damage,enemy,Relentless Tail: Increases the target's Fulmen DMG taken by 10%,no
+grimm.skill,Base kit,nothing (P0),damage,one teammate,Joint Reporting: Increases Fulmen DMG by 5%,no
+grimm.passive,Base kit,nothing (P0),damage,team,DMG is amplified for all characters in the team by 8%,yes
+red-rose.skill,Base kit,nothing (P0),damage,team,amplifies DMG for all characters in the team by 20%,yes
+red-rose.ultimate,Base kit,nothing (P0),CRIT,team,the CRIT DMG of all characters in the team is increased by 40%,no
+red-rose.passive,Base kit,nothing (P0),damage,team,Ignis DMG dealt by all characters in the team increases by 2%,yes
+gucia.skill,Base kit,nothing (P0),enemy takes more damage,enemy,Enemies hit take 10% more Alba DMG,no
+gucia.ultimate,Base kit,nothing (P0),damage,team,amplifies DMG dealt by all characters in the team by 8%,yes
+skink.ultimate,Base kit,nothing (P0),damage,team,Radiatio DMG dealt by all characters in the team is increased by 15%,yes
+skink.passive,Base kit,nothing (P0),damage,team,amplify DMG dealt by all characters in the team by 8%,yes
+susan.ultimate,Base kit,nothing (P0),damage,team,Gravitas DMG dealt by all characters in the team is increased by 15%,yes
+susan.tactical,Base kit,nothing (P0),damage,team,DMG for all characters in the team is amplified by 8%,yes
+feys.skill,Base kit,nothing (P0),shield,team,granting all characters in the team a shield,no
+feys.passive,Base kit,nothing (P0),ATK,team,increases the ATK of all characters in the team by 8%,no
+feys.passive,Base kit,nothing (P0),ultimate charge,team,Ultimate Charge Efficiency of all characters in the team is increased by 30%,no
+morgane.ultimate,Base kit,nothing (P0),damage,team,Truth Undenied: Amplifies DMG by 12%,no
+morgane.passive,Base kit,nothing (P0),CRIT,team,Resonance CRIT of all characters in the team is increased by 18%,no
+gratia.psyche.1,Psyche,P1,shield,team,increases the shield's strength by 20%,no
+gratia.psyche.2,Psyche,P2,enemy takes more damage,enemy,they take an additional 4% DMG,no
+gratia.psyche.5,Psyche,P5,ATK,team,increases the ATK of all characters in the team by 20%,no
+detective.psyche.5,Psyche,P5,ATK,team,increases the ATK of all characters in the team by 15%,no
+alf.psyche.5,Psyche,P5,damage,team,Ignis DMG for all characters in the team by 15%,yes
+cinderella.psyche.5,Psyche,P5,damage,team,Ignis DMG for all characters in the team by 15%,yes
+firtho.psyche.5,Psyche,P5,damage,team,Radiatio DMG for all characters in the team by 10%,yes
+cynthia-ii.psyche.1,Psyche,P1,enemy takes more damage,enemy,DMG taken by an additional 15%,no
+cynthia-ii.psyche.2,Psyche,P2,enemy takes more damage,enemy,continuously applies Sweetness Overload,no
+cynthia-ii.psyche.3,Psyche,P3,ATK,team,ATK of all characters in the team by 15%,no
+cynthia-ii.psyche.5,Psyche,P5,damage,team,DMG for all characters in the team by 15%,yes
+lorin.psyche.5,Psyche,P5,damage,team,Fulmen DMG for all characters in the team by 10%,yes
+argos.psyche.1,Psyche,P1,enemy takes more damage,enemy,additional Glacies DMG taken by enemies,no
+argos.psyche.3,Psyche,P3,ATK,team,ATK of all characters in the team by 10%,no
+argos.psyche.5,Psyche,P5,damage,team,Glacies DMG for all characters in the team by 15%,yes
+rex.psyche.5,Psyche,P5,CRIT,team,Resonance CRIT of all characters in the team by 18%,no
+grimm.psyche.1,Psyche,P1,enemy takes more damage,enemy,effect of Relentless Tail by 10%,no
+grimm.psyche.2,Psyche,P2,damage,one teammate,effect of Joint Reporting by 10%,no
+grimm.psyche.5,Psyche,P5,damage,team,Fulmen DMG for all characters in the team by 10%,yes
+red-rose.psyche.1,Psyche,P1,damage,team,bonus from Red Rose's Passive by 50%,no
+red-rose.psyche.2,Psyche,P2,enemy defence,team,ignore 10% of the enemy's DEF,no
+red-rose.psyche.5,Psyche,P5,CRIT,team,CRIT Rate of all characters in the team by 18%,no
+red-rose.psyche.6,Psyche,P6,damage,team,Ignis DMG for all characters in the team by 18%,yes
+captain-kaboom.psyche.5,Psyche,P5,damage,team,Radiatio DMG for all characters in the team by 10%,yes
+gucia.psyche.1,Psyche,P1,CRIT,team,Resonance CRIT Multiplier of all characters in the team by 24%,no
+gucia.psyche.2,Psyche,P2,damage,team,DMG for all characters in the team by 10%,yes
+gucia.psyche.5,Psyche,P5,ATK,team,ATK of all characters in the team by 10%,no
+bentham.psyche.5,Psyche,P5,damage,team,Glacies DMG for all characters in the team by 15%,yes
+cordelia.psyche.5,Psyche,P5,damage,team,Ignis DMG for all characters in the team by 15%,yes
+skink.psyche.1,Psyche,P1,damage,team,Radiatio DMG for all characters in the team by 10%,yes
+skink.psyche.3,Psyche,P3,ultimate charge,team,Ultimate Charge Efficiency of all characters in the team by 15%,no
+skink.psyche.5,Psyche,P5,enemy defence,enemy,reduces the Radiatio RES of enemies by 15%,no
+tinsley.psyche.5,Psyche,P5,damage,team,Alba DMG for all characters in the team by 15%,yes
+susan.psyche.1,Psyche,P1,enemy defence,enemy,Reduces the Gravitas RES of enemies hit by 10%,no
+susan.psyche.3,Psyche,P3,damage,team,Skill DMG for all characters in the team by 14%,no
+susan.psyche.5,Psyche,P5,damage,team,Gravitas DMG for all characters in the team by 15%,yes
+feys.psyche.1,Psyche,P1,healing,team,Restores to all characters in the team HP,no
+feys.psyche.2,Psyche,P2,ATK,team,ATK of all characters in the team by 10%,no
+feys.psyche.5,Psyche,P5,damage,team,Gravitas DMG dealt by all characters in the team by 10%,yes
+morgane.psyche.1,Psyche,P1,CRIT,team,Resonance CRIT Multiplier of all characters in the team by 36%,no
+morgane.psyche.2,Psyche,P2,enemy defence,team,Resonance RES Penetration of all characters in the team by 7.5%,no
+morgane.psyche.3,Psyche,P3,damage,team,Grants all characters in the team Truth Undenied,no
+morgane.psyche.5,Psyche,P5,CRIT,team,Resonance CRIT Multiplier of all characters in the team by 36%,no
+motive-12052001,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 5,no
+motive-12052001,Motive,matching wearer,ultimate charge,team,the Ultimate Charge Efficiency is increased by 5,no
+motive-12054001,Motive,matching wearer,ATK,team,ATK of all characters in the team by 4,no
+motive-12055001,Motive,matching wearer,damage,team,Ignis DMG of all characters in the team by 10,yes
+motive-12055002,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 2,no
+motive-12055003,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 8,no
+motive-12056001,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 10,no
+motive-12056002,Motive,matching wearer,damage,team,DMG of all other characters in the team is increased by 8,yes
+motive-12041008,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 5,no
+motive-12042001,Motive,matching wearer,ATK,team,all characters in the team gain 1/1.25/1.5/1.75/2% ATK,no
+motive-12042001,Motive,matching wearer,ultimate charge,team,1.6/2/2.4/2.8/3.2% Ultimate Charge Efficiency,no
+motive-12042003,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 5,no
+motive-12042005,Motive,matching wearer,damage,team,Gravitas DMG of all characters in the team is increased by 3,yes
+motive-12043002,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 5,no
+motive-12043005,Motive,matching wearer,damage,team,more Radiatio DMG for 50s,yes
+motive-12044001,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 1,no
+motive-12044003,Motive,matching wearer,ATK,team,all characters in the team gain 5/6.25/7.5/8.75/10% ATK,no
+motive-12045001,Motive,matching wearer,ATK,team,Each stack increases each character's ATK by 3,no
+motive-12045003,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 5,no
+motive-12046001,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 3,no
+motive-12046002,Motive,matching wearer,damage,team,Fulmen DMG of all characters in the team is increased by 3,yes
+motive-12046003,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 5,no
+motive-12046004,Motive,matching wearer,ultimate charge,team,all characters in the team gain 4/5/6/7/8% Ultimate Charge Efficiency,no
+motive-12046004,Motive,matching wearer,ATK,team,ATK of all characters in the team is increased by 3,no
+motive-12046005,Motive,matching wearer,ATK,team,Other characters in the team gain 1,no

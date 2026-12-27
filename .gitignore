@@ -8,3 +8,7 @@ refresh/
 results*/
 ~$*
 .ipynb_checkpoints/
+v19/jalan/
+v19/etl-hasil/
+v19/ragas/
+v19/etl/output*/

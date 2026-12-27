@@ -1,0 +1,29 @@
+{"name":"White Beast of the Deep","main_stats":["ATK %","DMG Bonus"],"effect":"Ultimate grants ATK for 16s equal to 1% per 1% CRIT Rate, capped at 16% ATK."}
+{"name":"Resurrected Monstrosity","main_stats":["ATK %","Break Exploit"],"effect":"Gain 200 Break Exploit. Each point above 180 adds 0.12% CRIT Rate, up to 9.6%."}
+{"name":"The Priest and the Bread Thief","main_stats":["ATK %","Ultimate Charge Efficiency"],"effect":"Team members matching the wearer's Reactor Attribute gain 19.2% CRIT DMG."}
+{"name":"The Price of Safe Passage","main_stats":["ATK %","HP %"],"effect":"At 140% or higher Ultimate Charge Efficiency, healing grants the team 19.2% CRIT DMG for 50s."}
+{"name":"The Count of the Cavern","main_stats":["ATK %","DMG Bonus"],"effect":"Tactical Assault grants 19.2% Resonance CRIT for 16s."}
+{"name":"Bloodline Feud","main_stats":["ATK %","Break Exploit"],"effect":"Gain 200 Break Exploit. Each point above 300 adds 0.24% Resonance CRIT, capped at 19.2%."}
+{"name":"The Tragedy of Man","main_stats":["Ultimate Charge Efficiency"],"effect":"Team members matching the wearer's Reactor Attribute gain 19.2% Resonance CRIT Multiplier."}
+{"name":"The Hero's Shoulder Blades","main_stats":["HP %"],"effect":"At 140% or higher Ultimate Charge Efficiency, healing grants the team 19.2% Resonance CRIT Multiplier for 50s."}
+{"name":"The Last Leaf","main_stats":["ATK %","DMG Bonus"],"effect":"Skill hits mark enemies with Pessimism for 8s. Marked targets take 57.6% more CRIT DMG. Off-field damage by the wearer refreshes the mark."}
+{"name":"The Fall of the House of Rot","main_stats":["HP %","Break Exploit"],"effect":"Ultimate Ferrugo damage grants 2% team ATK for 50s per stack, up to six."}
+{"name":"Frustrations of Youth","main_stats":["Ultimate Charge Efficiency"],"effect":"Gravitas allies gain 1% Gravitas DMG per 100 ATK gained by the wearer, capped at 12%."}
+{"name":"Diamond Necklace","main_stats":["DEF %","HP %"],"effect":"Tactical Assault grants 10% team Ultimate Charge Efficiency for 50s. Shielding a teammate while on field gives the team 10% ATK for 50s."}
+{"name":"Flattery and Honesty","main_stats":["Break DMG","DMG Bonus"],"effect":"Spending Stamina grants 24% Ignis DMG for 16s."}
+{"name":"Song of the Paladin","main_stats":["ATK %","Break Exploit"],"effect":"Charged hits mark enemies for 20s. Skill hits against marked targets grant 3% Alba DMG for 10s per stack, up to eight."}
+{"name":"Villainous Crown","main_stats":["ATK %","Ultimate Charge Efficiency"],"effect":"Each Radiatio team member adds 3% Radiatio DMG for Radiatio characters."}
+{"name":"Cinderella","main_stats":["ATK %"],"effect":"Ultimate damage marks the enemy with Miracle Fade for 15s. Critical hits against the marked enemy increase Ignis DMG by 24%."}
+{"name":"Till Death Do Us Part","main_stats":["ATK %"],"effect":"Using a Skill grants 8% Ignis DMG for 16s per stack, up to three."}
+{"name":"The Murders in Morgue Street","main_stats":["ATK %"],"effect":"Tactical Assault grants Black Cat (10% Gravitas DMG for 16s). Every third Skill grants Crimson Mask (7% Skill DMG for 16s, up to two stacks). Ultimate gains 5% Ultimate DMG per active stack of either buff for 5s, capped at 15%."}
+{"name":"The Castaway's Tale","main_stats":["ATK %","HP %"],"effect":"Tactical Assault hits mark the target for 20s. Charged hits on marked targets grant 4% Radiatio DMG for 5s per stack, up to six."}
+{"name":"The Cursed Hound","main_stats":["ATK %","DMG Bonus"],"effect":"Gain 12% ATK. Thunderclap adds 0.012% DMG per 10 HP lost, capped at 12%. Thunderous Fury changes the basis to Max HP with the same cap."}
+{"name":"Thunderous Strike","main_stats":["ATK %"],"effect":"Basic hits grant one stack. A successful dodge or parry grants five. Five stacks trigger 24% Fulmen DMG for 8s."}
+{"name":"Killing That Which You Love","main_stats":["ATK %"],"effect":"Basic Attack or Skill grants 3% Glacies DMG per stack for 16s, up to five. Reaching five also grants 8% DMG for 16s."}
+{"name":"Farewell, Chivalrous Age","main_stats":["ATK %","HP %"],"effect":"Shielding grants 10% team ATK for 50s. Shield recipients consume Kite Shield on Ultimate to regain 5 Ultimate Energy."}
+{"name":"The Red Shoes","main_stats":["ATK %","Ultimate Charge Efficiency"],"effect":"Ultimate Ignis damage grants each team member 4% Ignis DMG for 50s per stack, up to three."}
+{"name":"The Sword in Silvernia","main_stats":["Ultimate Charge Efficiency"],"effect":"Dealing Alba damage grants the team 12% Alba DMG for 50s."}
+{"name":"Death of a Clerk","main_stats":["HP %","Ultimate Charge Efficiency"],"effect":"Ultimate Fulmen damage grants the team 12% ATK for 50s."}
+{"name":"Return From the Underworld","main_stats":["HP %","Ultimate Charge Efficiency"],"effect":"Tactical Assault grants 15% team Ultimate Charge Efficiency for 50s. Healing gives the recipient 2% ATK for 50s per stack, up to five."}
+{"name":"The Metamorphosis","main_stats":["ATK %","Ultimate Charge Efficiency"],"effect":"Skill, Tactical Assault or Ultimate grants one stack for 10s, up to three. Alba damage spends all stacks for 4% team ATK per stack for 50s."}
+{"name":"The Barber of Meadow","main_stats":["HP %"],"effect":"Off-field Glacies damage grants the team 4% ATK per stack for 50s, up to three."}

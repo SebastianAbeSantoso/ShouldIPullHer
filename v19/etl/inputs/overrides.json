@@ -1,0 +1,560 @@
+{
+ "what": "The 29 texts where one reading had to be chosen or written by hand. Without an entry here the Qwen3.5 9B reading counts.",
+ "fields": {
+  "use": "which reading counts, or 'by hand'",
+  "drop": "numbers of effects left out of the chosen reading, counted from 1",
+  "effects_by_hand": "effects written out after reading the text",
+  "result": "what the graph gets for others than the character itself",
+  "checked_by_abe": "null means not checked yet"
+ },
+ "label": "qwen/qwen3.5-9b, differences with qwen/qwen4-35b-a3b settled by reading (proposed, waiting for Abe)",
+ "texts": [
+  {
+   "record": "gratia.ultimate",
+   "title": "Gratia, Ultimate: Spear of Glory",
+   "reading_qwen35_9b": [
+    "whole team: damage dealt up (Glacies), 8%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: damage dealt up, 8%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: damage dealt up, 8%"
+   ],
+   "reason": "8% is for all damage",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "cinderella.ultimate",
+   "title": "Cinderella, Ultimate: Carriage of Conflagration",
+   "reading_qwen35_9b": [
+    "enemies: damage taken up (Ignis), once per second [left out by the check: duration not in the quotes]"
+   ],
+   "reading_qwen4_35b": [],
+   "use": "qwen4-35b",
+   "result": [],
+   "reason": "this is her own attack",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "firtho.skill",
+   "title": "Firtho, Skill: Second Heart",
+   "reading_qwen35_9b": [
+    "whole team: ATK up (Radiatio), 1.5%",
+    "whole team: damage taken down, Negate incoming damage",
+    "whole team: healing up, 1 time every second"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: ATK up, 1.5%",
+    "whole team: healing up"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: ATK up, 1.5%",
+    "whole team: healing up"
+   ],
+   "reason": "ATK has no element",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "cynthia-ii.basic",
+   "title": "Cynthia II, Standard Attack: Plushie Vassals",
+   "reading_qwen35_9b": [
+    "enemies: damage taken up (Alba), 15% [left out by the check: quote not in the text]"
+   ],
+   "reading_qwen4_35b": [
+    "enemies: damage taken up, 15%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "enemies: damage taken up, 15%"
+   ],
+   "reason": "15% is for all damage taken",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "argos.skill",
+   "title": "Argos, Skill: Celebratory Champagne",
+   "reading_qwen35_9b": [
+    "enemies: damage taken up (Glacies), 5%",
+    "enemies: damage taken up (Glacies), 10%"
+   ],
+   "reading_qwen4_35b": [
+    "enemies: resistance down (Glacies), 5%",
+    "enemies: resistance down (Glacies), 10%"
+   ],
+   "use": "qwen3.5-9b",
+   "result": [
+    "enemies: damage taken up (Glacies), 5%",
+    "enemies: damage taken up (Glacies), 10%"
+   ],
+   "reason": "the text says DMG taken, not resistance",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "grimm.skill",
+   "title": "Grimm, Skill: Explosive Scoop",
+   "reading_qwen35_9b": [
+    "enemies: damage taken up (Fulmen), 10%",
+    "teammates except self: damage dealt up (Fulmen), 5%"
+   ],
+   "reading_qwen4_35b": [
+    "enemies: damage taken up (Fulmen), 10%",
+    "one teammate: damage dealt up (Fulmen), 5%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "enemies: damage taken up (Fulmen), 10%",
+    "one teammate: damage dealt up (Fulmen), 5%"
+   ],
+   "reason": "one character gets it",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "red-rose.skill",
+   "title": "Red Rose, Skill: War of the Roses",
+   "reading_qwen35_9b": [
+    "whole team: damage dealt up (Ignis), 20%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: damage dealt up, 20%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: damage dealt up, 20%"
+   ],
+   "reason": "20% is for all damage",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "red-rose.ultimate",
+   "title": "Red Rose, Ultimate: Grand Finale",
+   "reading_qwen35_9b": [
+    "whole team: CRIT up (Ignis), 40% + (ATK/100)%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: CRIT up, 40%",
+    "whole team: CRIT up, For every 100 ATK she has, this bonus increases by a further 1%, up to an additional 20% in total [left out by the check: duration not in the quotes]"
+   ],
+   "use": "qwen4-35b",
+   "drop": [
+    2
+   ],
+   "result": [
+    "whole team: CRIT up, 40%"
+   ],
+   "reason": "CRIT DMG of any element",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "gucia.ultimate",
+   "title": "Gucia, Ultimate: Unknown Species Detected",
+   "reading_qwen35_9b": [
+    "whole team: damage dealt up (Alba), 8%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: damage dealt up, 8%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: damage dealt up, 8%"
+   ],
+   "reason": "8% is for all damage",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "susan.tactical",
+   "title": "Susan, Tactical Assault: Urgent Delivery",
+   "reading_qwen35_9b": [
+    "whole team: damage dealt up (Gravitas), 8%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: damage dealt up, 8%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: damage dealt up, 8%"
+   ],
+   "reason": "8% is for all damage",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "feys.skill",
+   "title": "Feys, Skill: Sub-Maximum Effort",
+   "reading_qwen35_9b": [
+    "whole team: shield up (Gravitas), based on the character's DEF"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: shield up, based on the character's DEF"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: shield up, based on the character's DEF"
+   ],
+   "reason": "a shield has no element here",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "morgane.ultimate",
+   "title": "Morgane, Ultimate: The End Draws Nigh",
+   "reading_qwen35_9b": [
+    "enemies: damage dealt up (Ferrugo), 1 instance [left out by the check: amount not in the quotes]",
+    "enemies: damage dealt up (Ferrugo), AoE",
+    "whole team: damage dealt up, 12%"
+   ],
+   "reading_qwen4_35b": [
+    "enemies: damage taken up, 12%"
+   ],
+   "use": "qwen3.5-9b",
+   "drop": [
+    1,
+    2
+   ],
+   "result": [
+    "whole team: damage dealt up, 12%"
+   ],
+   "reason": "the team deals 12% more, the enemy line is wrong",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "gratia.psyche.1",
+   "title": "Gratia, Psyche upgrade: Bewildered Bunny Knight",
+   "reading_qwen35_9b": [],
+   "reading_qwen4_35b": [
+    "whole team: shield up, 20%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: shield up, 20%"
+   ],
+   "reason": "the shield covers the team",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "cinderella.psyche.6",
+   "title": "Cinderella, Psyche upgrade: Forged in Tears and Flame",
+   "reading_qwen35_9b": [
+    "enemies: DEF down, 55%"
+   ],
+   "reading_qwen4_35b": [],
+   "use": "qwen4-35b",
+   "result": [],
+   "reason": "only her own attacks ignore DEF",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "cynthia-ii.psyche.2",
+   "title": "Cynthia II, Psyche upgrade: To the Moonlit Court",
+   "reading_qwen35_9b": [
+    "enemies: other down"
+   ],
+   "reading_qwen4_35b": [],
+   "use": "by hand",
+   "effects_by_hand": [
+    {
+     "receiver": "enemies",
+     "changes": "damage taken",
+     "direction": "up",
+     "element": "",
+     "amount": "15%",
+     "trigger": "During her Ultimate, on every enemy hit (Sweetness Overload)",
+     "duration": "40s",
+     "stacks": "",
+     "quotes": [
+      "she continuously applies Sweetness Overload to all enemies hit"
+     ],
+     "problems": []
+    }
+   ],
+   "result": [
+    "enemies: damage taken up, 15%"
+   ],
+   "reason": "the effect is named, but its content stands in another text",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "argos.psyche.5",
+   "title": "Argos, Psyche upgrade: Old Reserves",
+   "reading_qwen35_9b": [
+    "whole team: damage dealt up, 15%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: damage dealt up (Glacies), 15%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: damage dealt up (Glacies), 15%"
+   ],
+   "reason": "Glacies only",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "grimm.psyche.6",
+   "title": "Grimm, Psyche upgrade: True Accounts",
+   "reading_qwen35_9b": [
+    "enemies: damage dealt up (Basic Attacks), 50%"
+   ],
+   "reading_qwen4_35b": [],
+   "use": "qwen4-35b",
+   "result": [],
+   "reason": "this is his own attack",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "red-rose.psyche.2",
+   "title": "Red Rose, Psyche upgrade: Sanguine Mark",
+   "reading_qwen35_9b": [
+    "whole team: DEF down, 10%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: other up, 10%"
+   ],
+   "use": "qwen3.5-9b",
+   "result": [
+    "whole team: DEF down, 10%"
+   ],
+   "reason": "names what drops: the enemy's DEF",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "gucia.psyche.1",
+   "title": "Gucia, Psyche upgrade: Supernatural Enthusiast",
+   "reading_qwen35_9b": [
+    "whole team: CRIT up, 24%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: CRIT up (Resonance), 24%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: CRIT up (Resonance), 24%"
+   ],
+   "reason": "Resonance CRIT only",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "gucia.psyche.6",
+   "title": "Gucia, Psyche upgrade: To Life Unknown",
+   "reading_qwen35_9b": [],
+   "reading_qwen4_35b": [
+    "enemies: resistance down (Alba), 18%"
+   ],
+   "use": "qwen3.5-9b",
+   "result": [],
+   "reason": "only her own attacks ignore the RES",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "bentham.psyche.5",
+   "title": "Bentham, Psyche upgrade: The Invisible Hand",
+   "reading_qwen35_9b": [
+    "whole team: damage dealt up, 15%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: damage dealt up (Glacies), 15%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: damage dealt up (Glacies), 15%"
+   ],
+   "reason": "Glacies only",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "tinsley.psyche.5",
+   "title": "Tinsley, Psyche upgrade: A Voyage Inward",
+   "reading_qwen35_9b": [
+    "whole team: damage dealt up, 15%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: damage dealt up (Alba), 15%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: damage dealt up (Alba), 15%"
+   ],
+   "reason": "Alba only",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "susan.psyche.3",
+   "title": "Susan, Psyche upgrade: Lost In the Tide's Roar",
+   "reading_qwen35_9b": [
+    "whole team: damage dealt up, 14%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: damage dealt up (Skill), 14%"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: damage dealt up (Skill), 14%"
+   ],
+   "reason": "Skill DMG only",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "feys.psyche.1",
+   "title": "Feys, Psyche upgrade: Beaming Service",
+   "reading_qwen35_9b": [
+    "whole team: HP up, 35 + 4.15% of their own DEF"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: healing up, 35 + 4.15% of their own DEF every second"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "whole team: healing up, 35 + 4.15% of their own DEF every second"
+   ],
+   "reason": "restoring HP is healing",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "morgane.psyche.2",
+   "title": "Morgane, Psyche upgrade: Duality of Insight",
+   "reading_qwen35_9b": [
+    "whole team: Resonance up, 7.5%"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: resistance up (Resonance), 7.5%"
+   ],
+   "use": "by hand",
+   "effects_by_hand": [
+    {
+     "receiver": "whole team",
+     "changes": "resistance",
+     "direction": "down",
+     "element": "Resonance",
+     "amount": "7.5%",
+     "trigger": "Morgane uses a Tactical Assault",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Increases the Resonance RES Penetration of all characters in the team by 7.5%"
+     ],
+     "problems": []
+    }
+   ],
+   "result": [
+    "whole team: resistance down (Resonance), 7.5%"
+   ],
+   "reason": "RES Penetration lowers what the enemy resists",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "morgane.psyche.3",
+   "title": "Morgane, Psyche upgrade: Until the Soul Perishes",
+   "reading_qwen35_9b": [
+    "whole team: other up (Truth Undenied), 1 stack [left out by the check: quote not in the text, amount not in the quotes, stacks not in the quotes]"
+   ],
+   "reading_qwen4_35b": [
+    "whole team: other up"
+   ],
+   "use": "by hand",
+   "effects_by_hand": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "12%",
+     "trigger": "Morgane uses an Ultimate (Truth Undenied)",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Grants all characters in the team Truth Undenied when Morgane uses an Ultimate"
+     ],
+     "problems": []
+    }
+   ],
+   "result": [
+    "whole team: damage dealt up, 12%"
+   ],
+   "reason": "the effect is named, but its content stands in another text",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "motive-12052002",
+   "title": "The Cinderella Mystery, an item worn by one character",
+   "reading_qwen35_9b": [
+    "enemies: damage taken down, 20/25/30/35/40%"
+   ],
+   "reading_qwen4_35b": [],
+   "use": "qwen4-35b",
+   "result": [],
+   "reason": "the wearer deals more",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "motive-12045004",
+   "title": "The Empty Armour Mystery, an item worn by one character",
+   "reading_qwen35_9b": [],
+   "reading_qwen4_35b": [
+    "one teammate: ATK up, 5/6.25/7.5/8.75/10% ATK"
+   ],
+   "use": "qwen4-35b",
+   "result": [
+    "one teammate: ATK up, 5/6.25/7.5/8.75/10% ATK"
+   ],
+   "reason": "whoever uses the Tactical Assault gets it",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  },
+  {
+   "record": "gratia.skill",
+   "title": "Gratia, Skill: Flowing Shield",
+   "reading_qwen35_9b": [],
+   "reading_qwen4_35b": [],
+   "use": "by hand",
+   "effects_by_hand": [
+    {
+     "receiver": "whole team",
+     "changes": "shield",
+     "direction": "up",
+     "element": "",
+     "amount": "",
+     "trigger": "Skill, expends all Muscle Memory",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "granting a shield to all characters in the team for 50s"
+     ],
+     "problems": []
+    }
+   ],
+   "result": [
+    "whole team: shield up"
+   ],
+   "reason": "neither reading listed the shield",
+   "decided_by": "Claude",
+   "checked_by_abe": null
+  }
+ ]
+}
