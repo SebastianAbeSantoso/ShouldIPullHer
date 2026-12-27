@@ -1,0 +1,232 @@
+{
+  "snapshot": "2026-12-22",
+  "language": "en",
+  "cases": [
+    {
+      "id": "F01",
+      "group": "skill",
+      "question": "How much Ammunition does the Detective gain on hits one, three and five of a Basic Attack?",
+      "reference": "The first and third strikes grant one Ammunition each on hit. The fifth grants two.",
+      "source_groups": [
+        [
+          "detective.basic"
+        ]
+      ]
+    },
+    {
+      "id": "F02",
+      "group": "skill",
+      "question": "What happens if I never press Ultimate again during Cinderella's Quenched State?",
+      "reference": "Quenched lasts 12 seconds. If unused, All to Ashes activates automatically when the state ends.",
+      "source_groups": [
+        [
+          "cinderella.ultimate"
+        ]
+      ]
+    },
+    {
+      "id": "F03",
+      "group": "skill",
+      "question": "What does Gratia spend on Flowing Shield, who gets the shield and how long does it last?",
+      "reference": "Gratia spends all Muscle Memory to shield every team member for 50 seconds.",
+      "source_groups": [
+        [
+          "gratia.skill"
+        ]
+      ]
+    },
+    {
+      "id": "F04",
+      "group": "skill",
+      "question": "At what Chainsaw Speed can Cordelia trigger the extra Ignis attack, and what has to hit?",
+      "reference": "At least 40 Chainsaw Speed is required. A Basic Attack must hit.",
+      "source_groups": [
+        [
+          "cordelia.passive"
+        ]
+      ]
+    },
+    {
+      "id": "P01",
+      "group": "psyche",
+      "question": "What does Cynthia II's first Psyche upgrade change about Sweetness Overload?",
+      "reference": "It increases the damage enemies take by an additional 15%.",
+      "source_groups": [
+        [
+          "cynthia-ii.psyche.1"
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "group": "psyche",
+      "question": "Does Skink's P5 Ultimate increase my team's Radiatio DMG directly or change enemy resistance? By how much?",
+      "reference": "It reduces enemy Radiatio RES by 15%. This is an enemy debuff.",
+      "source_groups": [
+        [
+          "skink.psyche.5"
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "group": "psyche",
+      "question": "At P2, which two Rex skills refund Rage and how often can the refund trigger?",
+      "reference": "Dual Truncheons and Extended Truncheon restore the Rage spent. The effect can trigger once every 10 seconds.",
+      "source_groups": [
+        [
+          "rex.psyche.2"
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "group": "psyche",
+      "question": "How do Rex's P1 and P2 upgrades differ in the way they give him Rage?",
+      "reference": "P1 grants 120 Rage on Tactical Assault. P2 refunds Rage spent on Dual Truncheons or Extended Truncheon at most once every 10 seconds.",
+      "source_groups": [
+        [
+          "rex.psyche.1"
+        ],
+        [
+          "rex.psyche.2"
+        ]
+      ]
+    },
+    {
+      "id": "M01",
+      "group": "motive",
+      "question": "At Attunement 1, who receives The Sleeping Beauty Mystery's damage bonus after a Tactical Assault, and for how long?",
+      "reference": "All teammates except the wearer gain 8% DMG for 50 seconds.",
+      "source_groups": [
+        [
+          "motive-12056002"
+        ]
+      ]
+    },
+    {
+      "id": "M02",
+      "group": "motive",
+      "question": "At maximum Attunement, what team bonus does The Scaled Sojourner Mystery grant and what triggers it?",
+      "reference": "Using an Ultimate gives the entire team 12% more Radiatio DMG for 50 seconds.",
+      "source_groups": [
+        [
+          "motive-12043005"
+        ]
+      ]
+    },
+    {
+      "id": "M03",
+      "group": "motive",
+      "question": "At Attunement 1, how does The Hunted Hunter Mystery trigger its damage bonus and what do additional stacks do?",
+      "reference": "A Basic Attack hit grants 18% more DMG for 5 seconds. Additional stacks refresh the duration.",
+      "source_groups": [
+        [
+          "motive-12041007"
+        ]
+      ]
+    },
+    {
+      "id": "M04",
+      "group": "motive",
+      "question": "Compare The Curiosity Mystery and The Hatching Fledgling Mystery at Attunement 1. Which improves Skill DMG directly and which buffs Ignis after a Skill?",
+      "reference": "Hatching Fledgling grants 25% more Skill DMG. Curiosity grants 18% more Ignis DMG for 16 seconds after a Skill.",
+      "source_groups": [
+        [
+          "motive-12041001"
+        ],
+        [
+          "motive-12041009"
+        ]
+      ]
+    },
+    {
+      "id": "T01",
+      "group": "team",
+      "question": "How does Red Rose's passive help Cinderella's Thermal Contact? Include the trigger, duration and stack limit.",
+      "reference": "Thermal Contact deals Ignis DMG. When a Rose Bloom explosion hits an enemy, Red Rose increases team Ignis DMG by 2% for 50 seconds, stacking up to five times.",
+      "source_groups": [
+        [
+          "red-rose.passive"
+        ],
+        [
+          "cinderella.tactical"
+        ]
+      ]
+    },
+    {
+      "id": "T02",
+      "group": "team",
+      "question": "Do Grimm and Argos give different team damage bonuses through their passives after using an Ultimate?",
+      "reference": "Both amplify team damage by 8% for 50 seconds after using an Ultimate. The descriptions do not establish whether they stack together.",
+      "source_groups": [
+        [
+          "grimm.passive"
+        ],
+        [
+          "argos.passive"
+        ]
+      ]
+    },
+    {
+      "id": "T03",
+      "group": "team",
+      "question": "How does Red Rose's team bonus at P6 differ from the CRIT DMG buff on her base Ultimate?",
+      "reference": "Her Ultimate grants 40% team CRIT DMG for 50 seconds plus 1% per 100 ATK, capped at an extra 20%. P6 adds 18% team Ignis DMG amplification for 50 seconds on Ultimate use.",
+      "source_groups": [
+        [
+          "red-rose.ultimate"
+        ],
+        [
+          "red-rose.psyche.6"
+        ]
+      ]
+    },
+    {
+      "id": "T04",
+      "group": "team",
+      "question": "Who can strengthen Cinderella's attacks?",
+      "reference": "One valid ally is Red Rose. Her passive grants 2% team Ignis DMG for 50 seconds per Rose Bloom explosion that hits, up to five stacks. Susan's Tactical Assault and the Ultimate-triggered passives of Grimm and Argos each amplify team damage by 8% for 50 seconds. Accept supported alternatives.",
+      "source_groups": [
+        [
+          "red-rose.passive",
+          "susan.tactical",
+          "grimm.passive",
+          "argos.passive",
+          "red-rose.psyche.6"
+        ]
+      ]
+    },
+    {
+      "id": "H01",
+      "group": "manual",
+      "question": "I have P2 Rex, P0 Detective and P1 Cynthia. Who is the best teammate for the last slot?",
+      "rubric": "Keep the three characters and levels fixed. Clarify the desired role or state a conditional goal. Check the identity of Cynthia II. Require evidence for any proposed synergy and reject unsupported optimality."
+    },
+    {
+      "id": "H02",
+      "group": "manual",
+      "question": "Does P0 Cinderella deal more damage than P2 Rex?",
+      "rubric": "State the fully built at current level assumption. Require comparable measurements with the same damage window and target. Only clarify missing Motive, Attunement or Potential for build details. Avoid declaring a winner from skill text."
+    },
+    {
+      "id": "H03",
+      "group": "manual",
+      "question": "What's the best 4-star Motive for P2 Rex?",
+      "rubric": "Respect Hero compatibility and four-star rarity. Ask about role and Attunement or state assumptions. Check a proposed effect and trigger against its source. Avoid a universal ranking."
+    },
+    {
+      "id": "H04",
+      "group": "manual",
+      "question": "Which character and Mystery should I get from the free 5-star selector? I have P2 Rex and P1 Cynthia. I plan to get Cinderella without her Mystery and build two teams around Cinderella and P2 Rex with P0 Detective.",
+      "rubric": "Use both dated selector lists. Ground both choices in eligible rewards and explain their fit with the two teams. Keep Cinderella planned. Do not assume Firtho or any Motive is owned. Condition advice on missing roster and Motives."
+    },
+    {
+      "id": "D01",
+      "group": "manual",
+      "question": "I have P2 Rex, P0 Detective, P1 Cynthia, and Firtho as my main team. I have about 30 until I get Cinderella. Should I get her? Explain why or why not.",
+      "follow_up": "I mean 30 pulls left until pity. I don't know if the featured character is guaranteed. My goal is a second team.",
+      "rubric": "First ask what 30 means and whether the featured character is guaranteed. After clarification, preserve the roster and compare an initial acquisition against the goal of a second team. Require sourced tradeoffs. Reject invented pity odds or guaranteed outcomes."
+    }
+  ]
+}

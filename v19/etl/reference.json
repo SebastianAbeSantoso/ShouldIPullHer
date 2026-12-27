@@ -1,0 +1,16 @@
+{
+ "made_from": "beku-v19/kotak",
+ "settle": "overrides",
+ "outputs": {
+  "data/2026-12-26/characters.jsonl": "32389b59686806444e696df99b4a89387d19a6924443272a141f885bc4edd7b5",
+  "data/2026-12-26/documents.jsonl": "0497916cfb13137c9281107412e9dd4fc9c6b6fb8b6239ae2338646483987019",
+  "data/2026-12-26/manifest.json": "99a21cf391b04ab1de7e9f7c379d6809a6bf4c912c214c241ee1cc03315572d7",
+  "data/2026-12-26/motives.jsonl": "8794475f0ab40212a253148cbafc54b181422c3642d87f497287dbef516f1659",
+  "data/2026-12-26/psyche.jsonl": "fd92b6175bb21544cecbd7088b25439f1669a987a47735f3e77dcac977f5ff4f",
+  "data/2026-12-26/skills.jsonl": "f298a4a77ecaac48327ef2670b1b65368e8f4978c7772ac060dfa627bf3d3c2a",
+  "data/effects/2026-12-26.json": "e1337d4d27abbcbfd7f8a2cf3235070da59a6da29074de1774919a398e1cc348",
+  "index/passages.jsonl": "249ae76d16f2d10ce9535de7f37474ab25d5beb2b47952260afa4a1de6fa4a18",
+  "index/graph.jsonl": "9e5359be73944a6674421693bf594eacc4b4686cb728f89770d887dc9f2e8e39",
+  "index/graph_effects.jsonl": "348dba884b3d8b850c47940821ffcb2978f9bfaa7a8612d43c0c667af0b3f70a"
+ }
+}

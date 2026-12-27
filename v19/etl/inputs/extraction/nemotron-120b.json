@@ -1,0 +1,926 @@
+{
+ "prompt": "You read one official description from the game Silver Palace and list its effects as JSON.\nList each effect that changes damage, a stat, survival or Ultimate charging, whoever receives it. Skip plain attacks, movement, and resources the character spends or gains for its own skills. Return an empty list if there are none.\nGive one entry per effect and receiver. If a named state is defined in another sentence, combine both sentences into one entry.\nUse only what the description says. Copy amounts, durations and stack limits as written, including every value of a slash list. Use an empty string for anything the description does not state.\nquotes holds one to three exact passages copied from the description that prove the receiver and the amount.",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "effects"
+  ],
+  "properties": {
+   "effects": {
+    "type": "array",
+    "maxItems": 12,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "receiver",
+      "changes",
+      "direction",
+      "element",
+      "amount",
+      "trigger",
+      "duration",
+      "stacks",
+      "quotes"
+     ],
+     "properties": {
+      "receiver": {
+       "type": "string",
+       "enum": [
+        "self",
+        "whole team",
+        "teammates except self",
+        "one teammate",
+        "enemies"
+       ]
+      },
+      "changes": {
+       "type": "string",
+       "enum": [
+        "damage dealt",
+        "damage taken",
+        "ATK",
+        "DEF",
+        "HP",
+        "CRIT",
+        "Resonance",
+        "Break",
+        "resistance",
+        "Ultimate charge",
+        "shield",
+        "healing",
+        "other"
+       ]
+      },
+      "direction": {
+       "type": "string",
+       "enum": [
+        "up",
+        "down"
+       ]
+      },
+      "element": {
+       "type": "string"
+      },
+      "amount": {
+       "type": "string"
+      },
+      "trigger": {
+       "type": "string"
+      },
+      "duration": {
+       "type": "string"
+      },
+      "stacks": {
+       "type": "string"
+      },
+      "quotes": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 3,
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "catalog": "2026-12-22",
+ "catalog_sha256": "c699d5a8246264c1c79067ef10d78d16829b9de82eded52307c98f9e2120084d",
+ "temperature": 0.2,
+ "model": "nvidia/nemotron-3-super-120b-a12b",
+ "date": "2026-12-27T04:13:59+00:00",
+ "extra": {
+  "top_p": 0.95,
+  "reasoning": {
+   "enabled": false
+  },
+  "provider": {
+   "require_parameters": true
+  }
+ },
+ "seeds": [
+  17,
+  43
+ ],
+ "format": "json_schema",
+ "hosts": {
+  "DeepInfra": 28
+ },
+ "served": [
+  "nvidia/nemotron-3-super-120b-a12b"
+ ],
+ "spent_usd": 0.002978,
+ "records": {
+  "gratia.ultimate": {
+   "title": "Gratia, Ultimate: Spear of Glory",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"Glacies\",\n      \"amount\": \"8%\",\n      \"trigger\": \"using the Ultimate\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"When using the Ultimate, DMG is amplified for all characters in the team by 8% for 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "Glacies",
+     "amount": "8%",
+     "trigger": "using the Ultimate",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "When using the Ultimate, DMG is amplified for all characters in the team by 8% for 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "cinderella.ultimate": {
+   "title": "Cinderella, Ultimate: Carriage of Conflagration",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"enemies\",\n      \"changes\": \"damage taken\",\n      \"direction\": \"up\",\n      \"element\": \"Ignis\",\n      \"amount\": \"once per second\",\n      \"trigger\": \"While in Quenched State\",\n      \"duration\": \"12s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Ultimate Enter the Quenched State for 12s.\",\n        \"While in Quenched State, all enemies take Ignis DMG once per second.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "enemies",
+     "changes": "damage taken",
+     "direction": "up",
+     "element": "Ignis",
+     "amount": "once per second",
+     "trigger": "While in Quenched State",
+     "duration": "12s",
+     "stacks": "",
+     "quotes": [
+      "Ultimate Enter the Quenched State for 12s.",
+      "While in Quenched State, all enemies take Ignis DMG once per second."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "firtho.skill": {
+   "title": "Firtho, Skill: Second Heart",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"ATK\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"1.5%\",\n      \"trigger\": \"expend HP every 0.2s to grant all characters in the team 1 stack of Serum Effect each time\",\n      \"duration\": \"50s\",\n      \"stacks\": \"8\",\n      \"quotes\": [\n        \"expend HP every 0.2s to grant all characters in the team 1 stack of Serum Effect each time\",\n        \"Serum Effect: Increases ATK by 1.5% for 50s.\",\n        \"Effect stacks up to 8 times.\"\n      ]\n    },\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"healing\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"\",\n      \"trigger\": \"When the skill ends, heal all characters in the team 1 time every second for 12s\",\n      \"duration\": \"12s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"When the skill ends, heal all characters in the team 1 time every second for 12s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "ATK",
+     "direction": "up",
+     "element": "",
+     "amount": "1.5%",
+     "trigger": "expend HP every 0.2s to grant all characters in the team 1 stack of Serum Effect each time",
+     "duration": "50s",
+     "stacks": "8",
+     "quotes": [
+      "expend HP every 0.2s to grant all characters in the team 1 stack of Serum Effect each time",
+      "Serum Effect: Increases ATK by 1.5% for 50s.",
+      "Effect stacks up to 8 times."
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "whole team",
+     "changes": "healing",
+     "direction": "up",
+     "element": "",
+     "amount": "",
+     "trigger": "When the skill ends, heal all characters in the team 1 time every second for 12s",
+     "duration": "12s",
+     "stacks": "",
+     "quotes": [
+      "When the skill ends, heal all characters in the team 1 time every second for 12s."
+     ],
+     "problems": [
+      "quote not in the text"
+     ]
+    }
+   ]
+  },
+  "cynthia-ii.basic": {
+   "title": "Cynthia II, Standard Attack: Plushie Vassals",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"enemies\",\n      \"changes\": \"damage taken\",\n      \"direction\": \"up\",\n      \"element\": \"Alba\",\n      \"amount\": \"15%\",\n      \"trigger\": \"Sweetness Overload applied\",\n      \"duration\": \"40s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Sweetness Overload: Increases DMG taken by 15% for 40s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "enemies",
+     "changes": "damage taken",
+     "direction": "up",
+     "element": "Alba",
+     "amount": "15%",
+     "trigger": "Sweetness Overload applied",
+     "duration": "40s",
+     "stacks": "",
+     "quotes": [
+      "Sweetness Overload: Increases DMG taken by 15% for 40s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "argos.skill": {
+   "title": "Argos, Skill: Celebratory Champagne",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"enemies\",\n      \"changes\": \"damage taken\",\n      \"direction\": \"up\",\n      \"element\": \"Glacies\",\n      \"amount\": \"5%\",\n      \"trigger\": \"Buzzed applied\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Buzzed: Increases Glacies DMG taken by 5% for 50s.\"\n      ]\n    },\n    {\n      \"receiver\": \"enemies\",\n      \"changes\": \"damage taken\",\n      \"direction\": \"up\",\n      \"element\": \"Glacies\",\n      \"amount\": \"10%\",\n      \"trigger\": \"Inebriation applied\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Inebriation: Increases Glacies DMG taken by 10% for 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "enemies",
+     "changes": "damage taken",
+     "direction": "up",
+     "element": "Glacies",
+     "amount": "5%",
+     "trigger": "Buzzed applied",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Buzzed: Increases Glacies DMG taken by 5% for 50s."
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "enemies",
+     "changes": "damage taken",
+     "direction": "up",
+     "element": "Glacies",
+     "amount": "10%",
+     "trigger": "Inebriation applied",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Inebriation: Increases Glacies DMG taken by 10% for 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "grimm.skill": {
+   "title": "Grimm, Skill: Explosive Scoop",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"enemies\",\n      \"changes\": \"damage taken\",\n      \"direction\": \"up\",\n      \"element\": \"Fulmen\",\n      \"amount\": \"10%\",\n      \"trigger\": \"Relentless Tail applied via Skill Signature Move\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Relentless Tail: Increases the target's Fulmen DMG taken by 10% for 50s.\",\n        \"Reapplying this effect refreshes its duration.\"\n      ]\n    },\n    {\n      \"receiver\": \"teammates except self\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"Fulmen\",\n      \"amount\": \"5%\",\n      \"trigger\": \"Joint Reporting granted via Focusing Frame\",\n      \"duration\": \"20s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Joint Reporting: Increases Fulmen DMG by 5% for 20s.\",\n        \"Reapplying this effect refreshes its duration.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "enemies",
+     "changes": "damage taken",
+     "direction": "up",
+     "element": "Fulmen",
+     "amount": "10%",
+     "trigger": "Relentless Tail applied via Skill Signature Move",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Relentless Tail: Increases the target's Fulmen DMG taken by 10% for 50s.",
+      "Reapplying this effect refreshes its duration."
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "teammates except self",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "Fulmen",
+     "amount": "5%",
+     "trigger": "Joint Reporting granted via Focusing Frame",
+     "duration": "20s",
+     "stacks": "",
+     "quotes": [
+      "Joint Reporting: Increases Fulmen DMG by 5% for 20s.",
+      "Reapplying this effect refreshes its duration."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "red-rose.skill": {
+   "title": "Red Rose, Skill: War of the Roses",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"20%\",\n      \"trigger\": \"Using Crimson Bloom\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"amplifies DMG for all characters in the team by 20% for 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "20%",
+     "trigger": "Using Crimson Bloom",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "amplifies DMG for all characters in the team by 20% for 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "red-rose.ultimate": {
+   "title": "Red Rose, Ultimate: Grand Finale",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"CRIT\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"40%\",\n      \"trigger\": \"using her Ultimate\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"When using her Ultimate, the CRIT DMG of all characters in the team is increased by 40% for 50s.\"\n      ]\n    },\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"CRIT\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"up to an additional 20%\",\n      \"trigger\": \"For every 100 ATK she has, this bonus increases by a further 1%\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"For every 100 ATK she has, this bonus increases by a further 1%, up to an additional 20% in total.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "CRIT",
+     "direction": "up",
+     "element": "",
+     "amount": "40%",
+     "trigger": "using her Ultimate",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "When using her Ultimate, the CRIT DMG of all characters in the team is increased by 40% for 50s."
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "whole team",
+     "changes": "CRIT",
+     "direction": "up",
+     "element": "",
+     "amount": "up to an additional 20%",
+     "trigger": "For every 100 ATK she has, this bonus increases by a further 1%",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "For every 100 ATK she has, this bonus increases by a further 1%, up to an additional 20% in total."
+     ],
+     "problems": [
+      "duration not in the quotes"
+     ]
+    }
+   ]
+  },
+  "gucia.ultimate": {
+   "title": "Gucia, Ultimate: Unknown Species Detected",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"8%\",\n      \"trigger\": \"Using the Ultimate\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Using the Ultimate amplifies DMG dealt by all characters in the team by 8% for 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "8%",
+     "trigger": "Using the Ultimate",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Using the Ultimate amplifies DMG dealt by all characters in the team by 8% for 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "susan.tactical": {
+   "title": "Susan, Tactical Assault: Urgent Delivery",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"8%\",\n      \"trigger\": \"When Tactical Assault is used\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"When Tactical Assault is used, DMG for all characters in the team is amplified by 8% for 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "8%",
+     "trigger": "When Tactical Assault is used",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "When Tactical Assault is used, DMG for all characters in the team is amplified by 8% for 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "feys.skill": {
+   "title": "Feys, Skill: Sub-Maximum Effort",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"damage taken\",\n      \"direction\": \"down\",\n      \"element\": \"\",\n      \"amount\": \"50%\",\n      \"trigger\": \"when attacked in Shooting state\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"when attacked in this state, expend Stamina to reduce DMG taken by 50%\"\n      ]\n    },\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"shield\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"based on the character's DEF\",\n      \"trigger\": \"Stress Relief (at full Snooze, attack to unleash Stress Relief)\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"This also triggers Relaxed Mind, granting all characters in the team a shield based on the character's DEF for 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "self",
+     "changes": "damage taken",
+     "direction": "down",
+     "element": "",
+     "amount": "50%",
+     "trigger": "when attacked in Shooting state",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "when attacked in this state, expend Stamina to reduce DMG taken by 50%"
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "whole team",
+     "changes": "shield",
+     "direction": "up",
+     "element": "",
+     "amount": "based on the character's DEF",
+     "trigger": "Stress Relief (at full Snooze, attack to unleash Stress Relief)",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "This also triggers Relaxed Mind, granting all characters in the team a shield based on the character's DEF for 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "morgane.ultimate": {
+   "title": "Morgane, Ultimate: The End Draws Nigh",
+   "needs": "",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"12%\",\n      \"trigger\": \"flower explosion\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"granting Truth Undenied to all characters in the team. Truth Undenied: Amplifies DMG by 12% for 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "12%",
+     "trigger": "flower explosion",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "granting Truth Undenied to all characters in the team. Truth Undenied: Amplifies DMG by 12% for 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "gratia.psyche.1": {
+   "title": "Gratia, Psyche upgrade: Bewildered Bunny Knight",
+   "needs": "P1",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"shield\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"20%\",\n      \"trigger\": \"When Gratia's Skill has granted a shield to all characters in the team\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"When Gratia's Skill has granted a shield to all characters in the team, increases the shield's strength by 20%.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "shield",
+     "direction": "up",
+     "element": "",
+     "amount": "20%",
+     "trigger": "When Gratia's Skill has granted a shield to all characters in the team",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "When Gratia's Skill has granted a shield to all characters in the team, increases the shield's strength by 20%."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "cinderella.psyche.6": {
+   "title": "Cinderella, Psyche upgrade: Forged in Tears and Flame",
+   "needs": "P6",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"Ultimate charge\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"9\",\n      \"trigger\": \"Enhanced Charged Attack is unleashed\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Grants an additional 9 Ultimate Energy when an Enhanced Charged Attack is unleashed.\"\n      ]\n    },\n    {\n      \"receiver\": \"enemies\",\n      \"changes\": \"DEF\",\n      \"direction\": \"down\",\n      \"element\": \"\",\n      \"amount\": \"55%\",\n      \"trigger\": \"While in the Quenched State\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"While in the Quenched State, ignores 55% of the enemy's DEF\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "self",
+     "changes": "Ultimate charge",
+     "direction": "up",
+     "element": "",
+     "amount": "9",
+     "trigger": "Enhanced Charged Attack is unleashed",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "Grants an additional 9 Ultimate Energy when an Enhanced Charged Attack is unleashed."
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "enemies",
+     "changes": "DEF",
+     "direction": "down",
+     "element": "",
+     "amount": "55%",
+     "trigger": "While in the Quenched State",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "While in the Quenched State, ignores 55% of the enemy's DEF"
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "cynthia-ii.psyche.2": {
+   "title": "Cynthia II, Psyche upgrade: To the Moonlit Court",
+   "needs": "P2",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"Ultimate charge\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"30%\",\n      \"trigger\": \"Psyche upgrade: To the Moonlit Court\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Increases Cynthia's Ultimate Charge Efficiency by 30%\"\n      ]\n    },\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"\",\n      \"trigger\": \"continuously applies Sweetness Overload to all enemies hit\",\n      \"duration\": \"8s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Her Ultimate duration is increased to 8s, and she continuously applies Sweetness Overload to all enemies hit.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "self",
+     "changes": "Ultimate charge",
+     "direction": "up",
+     "element": "",
+     "amount": "30%",
+     "trigger": "Psyche upgrade: To the Moonlit Court",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "Increases Cynthia's Ultimate Charge Efficiency by 30%"
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "self",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "",
+     "trigger": "continuously applies Sweetness Overload to all enemies hit",
+     "duration": "8s",
+     "stacks": "",
+     "quotes": [
+      "Her Ultimate duration is increased to 8s, and she continuously applies Sweetness Overload to all enemies hit."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "argos.psyche.5": {
+   "title": "Argos, Psyche upgrade: Old Reserves",
+   "needs": "P5",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"Glacies\",\n      \"amount\": \"15%\",\n      \"trigger\": \"when Argos uses his Ultimate\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Increases Glacies DMG for all characters in the team by 15% for the next 50s when Argos uses his Ultimate.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "Glacies",
+     "amount": "15%",
+     "trigger": "when Argos uses his Ultimate",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Increases Glacies DMG for all characters in the team by 15% for the next 50s when Argos uses his Ultimate."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "grimm.psyche.6": {
+   "title": "Grimm, Psyche upgrade: True Accounts",
+   "needs": "P6",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"100%\",\n      \"trigger\": \"Ultimate\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Increases Grimm's Ultimate DMG by 100%\"\n      ]\n    },\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"50%\",\n      \"trigger\": \"Basic Attacks hit a target affected by Relentless Tail\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Basic Attacks deal 50% more DMG when they hit a target affected by Relentless Tail\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "self",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "100%",
+     "trigger": "Ultimate",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "Increases Grimm's Ultimate DMG by 100%"
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "self",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "50%",
+     "trigger": "Basic Attacks hit a target affected by Relentless Tail",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "Basic Attacks deal 50% more DMG when they hit a target affected by Relentless Tail"
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "red-rose.psyche.2": {
+   "title": "Red Rose, Psyche upgrade: Sanguine Mark",
+   "needs": "P2",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"10%\",\n      \"trigger\": \"Red Rose uses her Ultimate\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Allows all characters in the team to ignore 10% of the enemy's DEF for the next 50s when Red Rose uses her Ultimate.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "10%",
+     "trigger": "Red Rose uses her Ultimate",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Allows all characters in the team to ignore 10% of the enemy's DEF for the next 50s when Red Rose uses her Ultimate."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "gucia.psyche.1": {
+   "title": "Gucia, Psyche upgrade: Supernatural Enthusiast",
+   "needs": "P1",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"CRIT\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"24%\",\n      \"trigger\": \"When Gucia unleashes her Ultimate\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"When Gucia unleashes her Ultimate, increases the Resonance CRIT Multiplier of all characters in the team by 24% for 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "CRIT",
+     "direction": "up",
+     "element": "",
+     "amount": "24%",
+     "trigger": "When Gucia unleashes her Ultimate",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "When Gucia unleashes her Ultimate, increases the Resonance CRIT Multiplier of all characters in the team by 24% for 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "gucia.psyche.6": {
+   "title": "Gucia, Psyche upgrade: To Life Unknown",
+   "needs": "P6",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"Alba\",\n      \"amount\": \"18%\",\n      \"trigger\": \"Skills and Ultimate\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Allows Gucia's Skills and Ultimate to ignore 18% of the enemy's Alba RES.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "self",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "Alba",
+     "amount": "18%",
+     "trigger": "Skills and Ultimate",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "Allows Gucia's Skills and Ultimate to ignore 18% of the enemy's Alba RES."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "bentham.psyche.5": {
+   "title": "Bentham, Psyche upgrade: The Invisible Hand",
+   "needs": "P5",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"Glacies\",\n      \"amount\": \"15%\",\n      \"trigger\": \"Bentham triggers a Resonance Effect\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Increases Glacies DMG for all characters in the team by 15% for 50s when Bentham triggers a Resonance Effect.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "Glacies",
+     "amount": "15%",
+     "trigger": "Bentham triggers a Resonance Effect",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Increases Glacies DMG for all characters in the team by 15% for 50s when Bentham triggers a Resonance Effect."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "tinsley.psyche.5": {
+   "title": "Tinsley, Psyche upgrade: A Voyage Inward",
+   "needs": "P5",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"Alba\",\n      \"amount\": \"15%\",\n      \"trigger\": \"Using Multi-Alloy Heavy Shot\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Using Multi-Alloy Heavy Shot increases Alba DMG for all characters in the team by 15% for the next 50s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "Alba",
+     "amount": "15%",
+     "trigger": "Using Multi-Alloy Heavy Shot",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Using Multi-Alloy Heavy Shot increases Alba DMG for all characters in the team by 15% for the next 50s."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "susan.psyche.3": {
+   "title": "Susan, Psyche upgrade: Lost In the Tide's Roar",
+   "needs": "P3",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"14%\",\n      \"trigger\": \"When battle begins\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"When battle begins, increases Skill DMG for all characters in the team by 14%.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "14%",
+     "trigger": "When battle begins",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "When battle begins, increases Skill DMG for all characters in the team by 14%."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "feys.psyche.1": {
+   "title": "Feys, Psyche upgrade: Beaming Service",
+   "needs": "P1",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"HP\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"35 + 4.15% of their own DEF\",\n      \"trigger\": \"when Relaxed Mind is triggered\",\n      \"duration\": \"10s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Restores to all characters in the team HP equal to 35 + 4.15% of their own DEF every second for 10s when Relaxed Mind is triggered.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "HP",
+     "direction": "up",
+     "element": "",
+     "amount": "35 + 4.15% of their own DEF",
+     "trigger": "when Relaxed Mind is triggered",
+     "duration": "10s",
+     "stacks": "",
+     "quotes": [
+      "Restores to all characters in the team HP equal to 35 + 4.15% of their own DEF every second for 10s when Relaxed Mind is triggered."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "morgane.psyche.2": {
+   "title": "Morgane, Psyche upgrade: Duality of Insight",
+   "needs": "P2",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"whole team\",\n      \"changes\": \"resistance\",\n      \"direction\": \"down\",\n      \"element\": \"\",\n      \"amount\": \"7.5%\",\n      \"trigger\": \"Morgane uses a Tactical Assault\",\n      \"duration\": \"50s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Increases the Resonance RES Penetration of all characters in the team by 7.5% for the next 50s when Morgane uses a Tactical Assault.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "whole team",
+     "changes": "resistance",
+     "direction": "down",
+     "element": "",
+     "amount": "7.5%",
+     "trigger": "Morgane uses a Tactical Assault",
+     "duration": "50s",
+     "stacks": "",
+     "quotes": [
+      "Increases the Resonance RES Penetration of all characters in the team by 7.5% for the next 50s when Morgane uses a Tactical Assault."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "morgane.psyche.3": {
+   "title": "Morgane, Psyche upgrade: Until the Soul Perishes",
+   "needs": "P3",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"42%\",\n      \"trigger\": \"Charged Attack detonation\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"increases Morgane's Charged Attack detonation Final DMG by 42%\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "self",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "42%",
+     "trigger": "Charged Attack detonation",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "increases Morgane's Charged Attack detonation Final DMG by 42%"
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "motive-12052002": {
+   "title": "The Cinderella Mystery, an item worn by one character",
+   "needs": "matching wearer",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"ATK\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"14/17.5/21/24.5/28%\",\n      \"trigger\": \"using this Motive\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"The character using this Motive gains 14/17.5/21/24.5/28% ATK.\"\n      ]\n    },\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"damage dealt\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"20/25/30/35/40%\",\n      \"trigger\": \"dealing damage to enemies with HP below 50%\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"They deal 20/25/30/35/40% increased DMG to enemies with HP below 50%.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "self",
+     "changes": "ATK",
+     "direction": "up",
+     "element": "",
+     "amount": "14/17.5/21/24.5/28%",
+     "trigger": "using this Motive",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "The character using this Motive gains 14/17.5/21/24.5/28% ATK."
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "self",
+     "changes": "damage dealt",
+     "direction": "up",
+     "element": "",
+     "amount": "20/25/30/35/40%",
+     "trigger": "dealing damage to enemies with HP below 50%",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "They deal 20/25/30/35/40% increased DMG to enemies with HP below 50%."
+     ],
+     "problems": []
+    }
+   ]
+  },
+  "motive-12045004": {
+   "title": "The Empty Armour Mystery, an item worn by one character",
+   "needs": "matching wearer",
+   "raw": [
+    "{\n  \"effects\": [\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"Ultimate charge\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"21/26.25/31.5/36.75/42%\",\n      \"trigger\": \"using this Motive\",\n      \"duration\": \"\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"The character using this Motive gains 21/26.25/31.5/36.75/42% Ultimate Charge Efficiency.\"\n      ]\n    },\n    {\n      \"receiver\": \"self\",\n      \"changes\": \"other\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"4\",\n      \"trigger\": \"After using a Tactical Assault\",\n      \"duration\": \"\",\n      \"stacks\": \"stacks\",\n      \"quotes\": [\n        \"After using a Tactical Assault, gain 4 stacks of Soulless and Heartless.\"\n      ]\n    },\n    {\n      \"receiver\": \"one teammate\",\n      \"changes\": \"ATK\",\n      \"direction\": \"up\",\n      \"element\": \"\",\n      \"amount\": \"5/6.25/7.5/8.75/10%\",\n      \"trigger\": \"Whenever a character uses a Tactical Assault, expend 1 stack of Soulless and Heartless\",\n      \"duration\": \"20s\",\n      \"stacks\": \"\",\n      \"quotes\": [\n        \"Whenever a character uses a Tactical Assault, expend 1 stack of Soulless and Heartless to grant that character 5/6.25/7.5/8.75/10% ATK for 20s.\"\n      ]\n    }\n  ]\n}"
+   ],
+   "effects": [
+    {
+     "receiver": "self",
+     "changes": "Ultimate charge",
+     "direction": "up",
+     "element": "",
+     "amount": "21/26.25/31.5/36.75/42%",
+     "trigger": "using this Motive",
+     "duration": "",
+     "stacks": "",
+     "quotes": [
+      "The character using this Motive gains 21/26.25/31.5/36.75/42% Ultimate Charge Efficiency."
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "self",
+     "changes": "other",
+     "direction": "up",
+     "element": "",
+     "amount": "4",
+     "trigger": "After using a Tactical Assault",
+     "duration": "",
+     "stacks": "stacks",
+     "quotes": [
+      "After using a Tactical Assault, gain 4 stacks of Soulless and Heartless."
+     ],
+     "problems": []
+    },
+    {
+     "receiver": "one teammate",
+     "changes": "ATK",
+     "direction": "up",
+     "element": "",
+     "amount": "5/6.25/7.5/8.75/10%",
+     "trigger": "Whenever a character uses a Tactical Assault, expend 1 stack of Soulless and Heartless",
+     "duration": "20s",
+     "stacks": "",
+     "quotes": [
+      "Whenever a character uses a Tactical Assault, expend 1 stack of Soulless and Heartless to grant that character 5/6.25/7.5/8.75/10% ATK for 20s."
+     ],
+     "problems": []
+    }
+   ]
+  }
+ }
+}

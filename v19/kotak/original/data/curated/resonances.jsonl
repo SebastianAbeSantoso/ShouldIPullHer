@@ -1,0 +1,7 @@
+{"attribute":"Ignis","name":"Extreme Heat","trigger":"Full Ignis Resonance","effect":"Explosion hits the target plus one area hit."}
+{"attribute":"Glacies","name":"Zero Degrees","trigger":"Full Glacies Resonance","effect":"Five damage instances on the target."}
+{"attribute":"Fulmen","name":"Superconductivity","trigger":"Full Fulmen Resonance","effect":"Overloaded adds damage on each hit to the target, up to five triggers."}
+{"attribute":"Gravitas","name":"Dark Star","trigger":"Full Gravitas Resonance","effect":"Gravity Field deals a large area hit followed by smaller damage over one second."}
+{"attribute":"Radiatio","name":"Decay","trigger":"Full Radiatio Resonance","effect":"Decay Zone deals minor area damage for one second."}
+{"attribute":"Alba","name":"Purification","trigger":"Full Alba Resonance","effect":"Two area hits around the target one second apart."}
+{"attribute":"Ferrugo","name":"Disintegration","trigger":"Full Ferrugo Resonance","effect":"Up to three small periodic hits followed by one large hit."}
